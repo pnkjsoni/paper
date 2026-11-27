@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patent Agent Paper II Revision Guide</title>
+<style>
+  :root{
+    --fg:#17222e;
+    --muted:#55626f;
+    --accent:#1d4fa8;
+    --line:#d5dce4;
+    --soft:#eef3f9;
+    --soft2:#e3ecfa;
+    --hook:#8a5a00;
+    --hook-soft:#fbf0d9;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0 auto;
+    padding:18px 16px 56px;
+    max-width:880px;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .kicker{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 8px;
+  }
+
+  h1{
+    font-size:1.5rem;
+    line-height:1.25;
+    margin:0 0 12px;
+    padding-bottom:14px;
+    border-bottom:3px solid var(--accent);
+    letter-spacing:-0.01em;
+  }
+
+  .lede{
+    margin:0 0 18px;
+    color:var(--muted);
+    font-size:0.96rem;
+  }
+
+  h2{
+    font-size:1.15rem;
+    line-height:1.35;
+    margin:32px 0 10px;
+    padding:9px 12px;
+    background:var(--soft);
+    border-left:5px solid var(--accent);
+    border-radius:4px;
+    letter-spacing:-0.005em;
+  }
+
+  .part{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:34px 0 0;
+  }
+  .part + h2{margin-top:4px;}
+
+  h3{
+    font-size:1.02rem;
+    line-height:1.4;
+    margin:24px 0 8px;
+  }
+
+  p{margin:0 0 13px;}
+  .sub{color:var(--muted);}
+
+  ul,ol{
+    margin:0 0 14px;
+    padding-left:22px;
+  }
+  ul ul{margin:7px 0 7px;padding-left:20px;}
+  li{margin:0 0 8px;}
+  li:last-child{margin-bottom:0;}
+
+  strong{font-weight:700;}
+
+  /* ---------- Callouts ---------- */
+  .hook{
+    background:var(--hook-soft);
+    border-left:4px solid var(--hook);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+  .hook p{margin:0 0 9px;}
+  .hook p:last-child,.hook ul:last-child,.hook ol:last-child{margin-bottom:0;}
+  .hook p:first-child strong{
+    color:var(--hook);
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .hook ol,.hook ul{margin-bottom:9px;}
+
+  .note{
+    background:var(--soft);
+    border-left:4px solid var(--accent);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+
+  /* ---------- Tables ---------- */
+  .tbl-wrap{
+    width:100%;
+    margin:0 0 18px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .trap-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+  }
+  .trap-table th,
+  .trap-table td{
+    border-bottom:1px solid var(--line);
+    padding:10px 11px;
+    text-align:left;
+    vertical-align:top;
+  }
+  .trap-table thead th{
+    background:var(--accent);
+    color:#fff;
+    font-size:0.72rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-bottom:0;
+  }
+  .trap-table tbody tr:nth-child(even) td{background:#f7fafd;}
+  .trap-table tbody tr:last-child td{border-bottom:0;}
+  .trap-table td:first-child{font-weight:600;width:24%;}
+
+  /* Scrollable comparison matrix (claim chart) */
+  .matrix{
+    width:100%;
+    overflow-x:auto;
+    margin:0 0 18px;
+    border:1px solid var(--line);
+    border-radius:8px;
+  }
+  .matrix table{
+    border-collapse:collapse;
+    min-width:720px;
+    width:100%;
+    font-size:0.86rem;
+  }
+  .matrix th,
+  .matrix td{
+    border-bottom:1px solid var(--line);
+    padding:9px 11px;
+    text-align:left;
+    vertical-align:top;
+  }
+  .matrix thead th{
+    background:var(--soft2);
+    font-size:0.75rem;
+    font-weight:600;
+  }
+  .matrix tbody tr:last-child td{border-bottom:0;}
+  .matrix td:first-child{font-weight:600;}
+
+  /* ---------- Pre / template ---------- */
+  pre{
+    background:#f7f9fc;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px;
+    margin:0 0 18px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12.5px;
+    line-height:1.55;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+    overflow-x:auto;
+  }
+
+  /* ---------- Claims ---------- */
+  .claim{
+    border-left:3px solid var(--line);
+    padding-left:12px;
+    margin:0 0 12px;
+    max-width:78ch;
+  }
+
+  /* ---------- Mobile stacked tables ---------- */
+  @media (max-width:720px){
+    body{padding:14px 13px 48px;}
+    h1{font-size:1.28rem;}
+    h2{font-size:1.06rem;margin-top:28px;}
+    .part{margin-top:30px;}
+
+    .tbl-wrap{border:0;background:transparent;overflow:visible;border-radius:0;}
+
+    .trap-table,
+    .trap-table tbody,
+    .trap-table tr,
+    .trap-table td{display:block;width:100%;}
+
+    .trap-table thead{display:none;}
+
+    .trap-table tr{
+      margin-bottom:14px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .trap-table tbody tr:nth-child(even) td{background:#fff;}
+    .trap-table tbody tr:last-child td{border-bottom:1px solid var(--line);}
+    .trap-table tbody tr:last-child td:last-child{border-bottom:0;}
+
+    .trap-table td{
+      border:0;
+      border-bottom:1px solid var(--line);
+      padding:11px 13px;
+      font-size:0.92rem;
+    }
+    .trap-table td:last-child{border-bottom:0;}
+
+    .trap-table td:first-child{
+      width:auto;
+      background:var(--soft2) !important;
+      font-weight:700;
+    }
+
+    .trap-table td::before{
+      content:attr(data-label);
+      display:block;
+      font-size:10px;
+      letter-spacing:.07em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:4px;
+    }
+
+    .trap-table td:first-child::before{color:#3c5a86;}
+
+    .matrix{border-radius:8px;}
+    .matrix table{min-width:680px;}
+    pre{font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+
+<p class="kicker">Patent Agent Examination · Paper II · Patents Act 1970</p>
+<h1>Paper II Revision Guide</h1>
+<p class="lede">A checklist of sections, rules, forms, time limits and fees for the scenario questions, followed by a drafting template with a worked specification. Fees are e-filing, shown as reduced rate / full rate in ₹.</p>
+
+<!-- ================= HOW TO USE ================= -->
+<h2>How to use this guide</h2>
+<p>For every scenario answer, state the section, then the rule, then the form, then the time limit, then the fee. Fees are e-filing fees from the Patents (Amendment) Rules 2024, shown as <strong>reduced rate / full rate</strong>. The reduced rate applies to natural persons, startups, small entities and educational institutions. Physical filing costs about 10% more.</p>
+<div class="note">Confirm every fee and time limit against the current First Schedule before the exam. They come from the 2024 gazette in your project files and from memory of later changes.</div>
+
+<!-- ================= CHANGES ================= -->
+<h2>Changes to remember (2024-2026)</h2>
+<ul>
+  <li><strong>Request for examination (r.24B):</strong> 31 months from priority or filing date, down from 48 months.</li>
+  <li><strong>Form 3 (r.12):</strong> due within 3 months of the first statement of objections. Under s.8(2) the Controller can ask for a fresh Form 3 within 2 months. A delay of up to 3 months can be condoned on Form 4.</li>
+  <li><strong>Rule 138:</strong> extension or condonation of up to 6 months on Form 4, repeatable within the 6 months. Rule 137(2) lists the deadlines it does not cover.</li>
+  <li><strong>Further applications (r.13(2A)):</strong> a divisional can be filed voluntarily, including from an earlier divisional.</li>
+  <li><strong>Grace period (s.31):</strong> claimed on Form 31 under r.29A, fee 500 / 2,500.</li>
+  <li><strong>Form 27:</strong> filed once per block of three financial years, within 6 months of the block ending, no fee. It now asks whether the patent is available for licensing.</li>
+  <li><strong>Pre-grant opposition (r.55):</strong> the Controller takes a prima facie view within 1 month; the applicant's reply period is 2 months.</li>
+  <li><strong>Advance renewal (r.80(3)):</strong> 10% reduction when 4 or more years are prepaid electronically.</li>
+  <li><strong>Certificate of inventorship:</strong> Form 8A, r.70A, fee 900 for the reduced category.</li>
+  <li><strong>Penalties (Jan Vishwas Act 2023):</strong> fines under ss.120, 122, 123 became penalties and s.121 was omitted. Adjudication is under s.124A and appeal under s.124B (60 days), on Form 32 (complaint) and Form 33 (appeal), Rules 107A-107G (Amendment Rules 2025).</li>
+  <li><strong>Appeals:</strong> the Appellate Board is gone, so appeals under s.117A go to the High Court within 3 months.</li>
+  <li><strong>Section 4:</strong> atomic-energy inventions are now patentable, subject to the SHANTI Act 2025, which replaced the old Atomic Energy Act bar.</li>
+</ul>
+
+<!-- ================= PART 1A ================= -->
+<p class="part">Part 1A</p>
+<h2>Filing, specification and priority</h2>
+<p class="sub">Feeds every drafting answer and every priority-date question.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Topic</th><th>Section</th><th>Rule / Form</th><th>Time limit</th><th>Fee</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Topic">Application for patent</td>
+      <td data-label="Section">6, 7</td>
+      <td data-label="Rule / Form">Form 1, r.20(1)</td>
+      <td data-label="Time limit">At filing</td>
+      <td data-label="Fee">1,600 / 8,000; extra 160 / 800 per sheet over 30; extra 320 / 1,600 per claim over 10</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Complete after provisional</td>
+      <td data-label="Section">9(1)</td>
+      <td data-label="Rule / Form">Form 2</td>
+      <td data-label="Time limit">Within 12 months of filing, else deemed abandoned</td>
+      <td data-label="Fee">No fee if up to 30 pages and 10 claims</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">One complete for cognate provisionals</td>
+      <td data-label="Section">9(2)</td>
+      <td data-label="Rule / Form">Form 2</td>
+      <td data-label="Time limit">12 months from the earliest provisional</td>
+      <td data-label="Fee">As above</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Treat complete as provisional</td>
+      <td data-label="Section">9(3)</td>
+      <td data-label="Rule / Form">Request</td>
+      <td data-label="Time limit">Within 12 months of filing</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Post-dating</td>
+      <td data-label="Section">9(4), 17(1)</td>
+      <td data-label="Rule / Form">Request</td>
+      <td data-label="Time limit">Not beyond 6 months; before grant</td>
+      <td data-label="Fee">800 / 4,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Proof of right (assignee applicant)</td>
+      <td data-label="Section">7(2)</td>
+      <td data-label="Rule / Form">Form 1 declaration or assignment</td>
+      <td data-label="Time limit">With filing or within the prescribed period</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Declaration of inventorship</td>
+      <td data-label="Section">10(6)</td>
+      <td data-label="Rule / Form">Form 5, r.13(6)</td>
+      <td data-label="Time limit">Within 1 month of filing (extendable on Form 4)</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Foreign filing statement</td>
+      <td data-label="Section">8</td>
+      <td data-label="Rule / Form">Form 3, r.12</td>
+      <td data-label="Time limit">With filing or within 3 months of the first statement of objections</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Convention application</td>
+      <td data-label="Section">135-138</td>
+      <td data-label="Rule / Form">Form 1 + priority document, r.21</td>
+      <td data-label="Time limit">12 months from the earliest basic application</td>
+      <td data-label="Fee">As Form 1</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">PCT national phase</td>
+      <td data-label="Section">7(1A), 138</td>
+      <td data-label="Rule / Form">Form 1, r.20(4)</td>
+      <td data-label="Time limit">31 months from priority date</td>
+      <td data-label="Fee">As Form 1; examination fee r.20(4)(ii) 5,600 / 28,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Divisional / further application</td>
+      <td data-label="Section">16, r.13(2A)</td>
+      <td data-label="Rule / Form">Form 1</td>
+      <td data-label="Time limit">Any time before grant; takes the parent's filing date</td>
+      <td data-label="Fee">As Form 1</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Patent of addition</td>
+      <td data-label="Section">54-56</td>
+      <td data-label="Rule / Form">Form 1</td>
+      <td data-label="Time limit">Not before the main application; granted only after the main patent</td>
+      <td data-label="Fee">Form 1 fee less 50%; no renewal fee</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Sequence listing</td>
+      <td data-label="Section">10, r.9(3)</td>
+      <td data-label="Rule / Form">Electronic file</td>
+      <td data-label="Time limit">With the specification</td>
+      <td data-label="Fee">160 / 800 per page, capped at 24,000 / 120,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Biological material</td>
+      <td data-label="Section">10(4)(ii), (d)</td>
+      <td data-label="Rule / Form">Budapest deposit</td>
+      <td data-label="Time limit">Deposit by the filing date; source and origin disclosed in the specification</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Small entity or startup status</td>
+      <td data-label="Section">r.2</td>
+      <td data-label="Rule / Form">Form 28</td>
+      <td data-label="Time limit">With filing</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Grace period</td>
+      <td data-label="Section">31</td>
+      <td data-label="Rule / Form">Form 31, r.29A</td>
+      <td data-label="Time limit">Application within 12 months of the first disclosure</td>
+      <td data-label="Fee">500 / 2,500</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Priority-date rules (s.11)</h3>
+<ol>
+  <li>A claim fairly based on the provisional gets the provisional's date.</li>
+  <li>With several provisionals, a claim drawn from both takes the <strong>later</strong> date.</li>
+  <li>A claim in the complete specification only gets the complete's date.</li>
+  <li>A claim with two possible dates takes the earlier.</li>
+</ol>
+
+<div class="hook">
+  <p><strong>Exam hook</strong> · 2026 Q8, Japan filing on 01.01.2025</p>
+  <p>The s.135 window runs to 01.01.2026, so he can still file in India claiming priority. The Japanese publication (06.06.2025) and the Techno-fair display (03.07.2025) both fall after the priority date, so they do not anticipate a claim entitled to priority. The risks are claims that go beyond the Japanese disclosure, which take the Indian filing date, and missing the 12-month deadline. If he loses priority, the Japanese publication becomes prior art and s.31 grace does not rescue it, because s.31 covers only notified exhibitions, learned societies and unauthorised use. Also cover Form 1 with the priority declaration, the certified priority document (r.21), Form 3 and Form 5.</p>
+</div>
+
+<!-- ================= PART 1B ================= -->
+<p class="part">Part 1B</p>
+<h2>Publication, examination and prosecution</h2>
+<p class="sub">A typical question gives a timeline and asks what the applicant must do and by when. Work it forward from the priority date.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Step</th><th>Section</th><th>Rule / Form</th><th>Time limit</th><th>Fee</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Step">Publication</td>
+      <td data-label="Section">11A(1)</td>
+      <td data-label="Rule / Form">Automatic</td>
+      <td data-label="Time limit">18 months from priority or filing; not published if secrecy applies, abandoned, or withdrawn 3 months before</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Early publication</td>
+      <td data-label="Section">11A(2)</td>
+      <td data-label="Rule / Form">Form 9, r.24A</td>
+      <td data-label="Time limit">Any time; published within about 1 month</td>
+      <td data-label="Fee">2,500 / 12,500</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Request for examination</td>
+      <td data-label="Section">11B</td>
+      <td data-label="Rule / Form">Form 18, r.24B</td>
+      <td data-label="Time limit">31 months from priority or filing (applicant or any interested person); deemed withdrawn if missed</td>
+      <td data-label="Fee">4,000 / 20,000</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Expedited examination</td>
+      <td data-label="Section">11B, r.24C</td>
+      <td data-label="Rule / Form">Form 18A</td>
+      <td data-label="Time limit">Any time before examination; startup, small entity, female applicant, Government, PCT with India as ISA/IPEA, and similar grounds</td>
+      <td data-label="Fee">8,000 / 60,000, e-filing only; converting a Form 18 request 4,000 / 40,000</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Withdrawal</td>
+      <td data-label="Section">11B(4) proviso</td>
+      <td data-label="Rule / Form">Form 29, r.7(4A), r.26</td>
+      <td data-label="Time limit">Before grant</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Step">First examination report</td>
+      <td data-label="Section">12, 13, 14</td>
+      <td data-label="Rule / Form">Controller to applicant</td>
+      <td data-label="Time limit">Reply within the period below</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Putting application in order</td>
+      <td data-label="Section">21(1)</td>
+      <td data-label="Rule / Form">r.24B(5)</td>
+      <td data-label="Time limit"><strong>6 months</strong> from the first statement of objections, extendable by up to 3 months on Form 4 (r.24B(6)); else deemed abandoned</td>
+      <td data-label="Fee">Form 4: 1,000 / 4,000 per month</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Hearing</td>
+      <td data-label="Section">14, 80</td>
+      <td data-label="Rule / Form">Request at least 10 days before the deadline; notice of attendance under r.62(2)</td>
+      <td data-label="Time limit">As fixed</td>
+      <td data-label="Fee">1,500 / 7,500</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Refusal or amendment direction</td>
+      <td data-label="Section">15</td>
+      <td data-label="Rule / Form">Order</td>
+      <td data-label="Time limit">Appeal under s.117A to the High Court within 3 months</td>
+      <td data-label="Fee">Per High Court rules</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Anticipation by prior filings</td>
+      <td data-label="Section">13, 18</td>
+      <td data-label="Rule / Form">Reply</td>
+      <td data-label="Time limit">Show a priority date earlier than the cited document, or amend</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Substitution of applicant</td>
+      <td data-label="Section">20(1)</td>
+      <td data-label="Rule / Form">Form 6</td>
+      <td data-label="Time limit">Before grant</td>
+      <td data-label="Fee">800 / 4,000</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Review or setting aside ex parte order</td>
+      <td data-label="Section">77(1)(f), (g)</td>
+      <td data-label="Rule / Form">Form 24, r.130</td>
+      <td data-label="Time limit">Within the r.130 period (verify the current text); extension possible on Form 4</td>
+      <td data-label="Fee">1,600 / 8,000</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Extension of time generally</td>
+      <td data-label="Section">81, r.138</td>
+      <td data-label="Rule / Form">Form 4</td>
+      <td data-label="Time limit">Up to 6 months, repeatable; no appeal lies against an extension order (s.81)</td>
+      <td data-label="Fee">10,000 / 50,000 per month</td>
+    </tr>
+    <tr>
+      <td data-label="Step">Adjournment of hearing</td>
+      <td data-label="Section">r.129A</td>
+      <td data-label="Rule / Form">Request under r.129A, each adjournment</td>
+      <td data-label="Time limit">Before the hearing date</td>
+      <td data-label="Fee">1,000 / 5,000 per adjournment</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note"><strong>Opposition link:</strong> once an application is published, a pre-grant representation (s.25(1), Form 7A) can be filed at any time before grant. See Part 1C.</div>
+
+<h3>Structure of an objection reply</h3>
+<ol>
+  <li>State the objection and the date of the report.</li>
+  <li>Argue each cited document against the claim features.</li>
+  <li>Offer an amendment under s.57 (within the s.59 limits) as a fallback.</li>
+  <li>Request a hearing under s.14 and s.80 in time.</li>
+  <li>Note the deadline and the Form 4 extension.</li>
+</ol>
+
+<!-- ================= PART 1C ================= -->
+<p class="part">Part 1C</p>
+<h2>Opposition, inventorship and grant</h2>
+<p class="sub">Opposition and inventorship scenarios appeared in 2016, 2023, 2024, 2025 and 2026. Rehearse until the forms are automatic.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Topic</th><th>Section</th><th>Form / Rule</th><th>Who and when</th><th>Fee</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Topic">Pre-grant opposition</td>
+      <td data-label="Section">25(1)</td>
+      <td data-label="Form / Rule">Form 7A, r.55</td>
+      <td data-label="Who and when">Any person; after publication and before grant</td>
+      <td data-label="Fee">4,000 / 20,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Post-grant opposition</td>
+      <td data-label="Section">25(2)</td>
+      <td data-label="Form / Rule">Form 7, rr.56-58</td>
+      <td data-label="Who and when">Any person interested; within 1 year of publication of grant</td>
+      <td data-label="Fee">8,000 / 40,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Opposition Board</td>
+      <td data-label="Section">25(3), r.56</td>
+      <td data-label="Form / Rule">Constituted on a notice</td>
+      <td data-label="Who and when">Recommendation to the Controller within 2 months; the Controller then hears both sides and orders to maintain, amend or revoke (s.25(4))</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Wrongful obtaining: patent in opponent's name</td>
+      <td data-label="Section">26(1)(a)</td>
+      <td data-label="Form / Rule">Form 12</td>
+      <td data-label="Who and when">Opponent requests after revocation, within 3 months of the order</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Wrongful obtaining: grant to petitioner after court revocation</td>
+      <td data-label="Section">52</td>
+      <td data-label="Form / Rule">Form 12</td>
+      <td data-label="Who and when">After High Court order under s.64(1)(b), (c)</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Mention of inventor, joint request</td>
+      <td data-label="Section">28(2)</td>
+      <td data-label="Form / Rule">Form 8</td>
+      <td data-label="Who and when">Applicant plus inventor, before grant (s.28(4))</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Mention of inventor, claim by a person</td>
+      <td data-label="Section">28(3)</td>
+      <td data-label="Form / Rule">Form 8</td>
+      <td data-label="Who and when">Claimant, before grant; the Controller notifies the applicant and hears the parties (s.28(6))</td>
+      <td data-label="Fee">800 / 4,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Removal of wrongly named inventor</td>
+      <td data-label="Section">28(7)</td>
+      <td data-label="Form / Rule">Form 8</td>
+      <td data-label="Who and when">Any person who alleges they should not be named; the Controller issues a certificate and rectifies the register</td>
+      <td data-label="Fee">800 / 4,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Certificate of inventorship</td>
+      <td data-label="Section">r.70A</td>
+      <td data-label="Form / Rule">Form 8A</td>
+      <td data-label="Who and when">Inventor of a patent in force; duplicate if lost</td>
+      <td data-label="Fee">900 (reduced only)</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Grant and publication of grant</td>
+      <td data-label="Section">43</td>
+      <td data-label="Form / Rule">Automatic</td>
+      <td data-label="Who and when">Fact of grant published; the file opens to inspection</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Patent to deceased applicant</td>
+      <td data-label="Section">44</td>
+      <td data-label="Form / Rule">Form 10</td>
+      <td data-label="Who and when">Substitute the right person</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Co-owners' directions</td>
+      <td data-label="Section">50, 51</td>
+      <td data-label="Form / Rule">Form 11</td>
+      <td data-label="Who and when">Controller directs on sale, licence, exercise of rights</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Term</td>
+      <td data-label="Section">53(1)</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Who and when">20 years from filing date; PCT: international filing date</td>
+      <td data-label="Fee">Renewal fees apply</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Date of patent</td>
+      <td data-label="Section">45</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Who and when">Date of filing; no infringement suit before publication of the application</td>
+      <td data-label="Fee">-</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Grounds in s.25(1) and s.25(2)</h3>
+<ol type="a">
+  <li>wrongful obtaining</li>
+  <li>prior publication</li>
+  <li>prior claim in an Indian filing</li>
+  <li>public knowledge or use in India</li>
+  <li>obviousness</li>
+  <li>not an invention or not patentable (ss.3, 4)</li>
+  <li>insufficient description</li>
+  <li>non-disclosure of s.8 information</li>
+  <li>convention filing beyond 12 months</li>
+  <li>biological source or origin not disclosed or wrongly stated</li>
+  <li>anticipation by traditional knowledge</li>
+</ol>
+
+<h3>Pre-grant versus post-grant</h3>
+<ul>
+  <li><strong>Who:</strong> any person (pre) versus any person interested (post).</li>
+  <li><strong>When:</strong> before grant (pre) versus 1 year from publication of grant (post).</li>
+  <li><strong>Fee and form:</strong> lower fee and Form 7A (pre) versus higher fee and Form 7 (post).</li>
+  <li><strong>Process:</strong> the Controller decides on a representation without a Board in pre-grant; the Opposition Board examines in post-grant.</li>
+  <li><strong>Ground (j) caution:</strong> the 2025 Paper I key treats missing source disclosure as a ground for pre-grant, post-grant and revocation (s.64(1)(p)), but not as a ground for the Controller to revoke suo motu.</li>
+</ul>
+
+<div class="hook">
+  <p><strong>Exam hook</strong> · 2026 Part B Q9, three inventorship scenarios</p>
+  <ol>
+    <li>Joint request by applicant and Mr Raj: Form 8, s.28(2), no fee, before grant, Controller decides.</li>
+    <li>Dr Nina acting alone: Form 8, s.28(3), fee 800 / 4,000, notice to the applicant, and a hearing if required.</li>
+    <li>Dr Nina alleging fraud against Mr Raj: s.28(7); the Controller can certify and rectify the register after hearing those interested.</li>
+  </ol>
+</div>
+
+<!-- ================= PART 1D ================= -->
+<p class="part">Part 1D</p>
+<h2>Amendment, correction, register and assignment</h2>
+<p class="sub">Examiners use these to test whether you pick the right form. The 2024 optimum-angle question and the 2024 university-as-applicant question both come from here.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Topic</th><th>Section</th><th>Form / Rule</th><th>Key points</th><th>Fee</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Topic">Amendment of application or specification, before grant</td>
+      <td data-label="Section">57, 59</td>
+      <td data-label="Form / Rule">Form 13</td>
+      <td data-label="Key points">Only by disclaimer, correction or explanation; no new matter; every amended claim must fall wholly within the scope of an original claim</td>
+      <td data-label="Fee">800 / 4,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Amendment after grant</td>
+      <td data-label="Section">57(3), (4)</td>
+      <td data-label="Form / Rule">Form 13</td>
+      <td data-label="Key points">May be published; any person interested can oppose in the prescribed period on Form 14</td>
+      <td data-label="Fee">1,600 / 8,000; opposition 2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Change of name, address, nationality or address for service</td>
+      <td data-label="Section">57</td>
+      <td data-label="Form / Rule">Form 13</td>
+      <td data-label="Key points">Use this form, not Form 16, for a mere change of details</td>
+      <td data-label="Fee">320 / 1,600</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Amendment stayed</td>
+      <td data-label="Section">57(1) proviso</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points">The Controller cannot decide an amendment while an infringement suit or a High Court revocation case is pending</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Amendment before the High Court</td>
+      <td data-label="Section">58, 64</td>
+      <td data-label="Form / Rule">Court procedure</td>
+      <td data-label="Key points">Allowed instead of revocation; notice to the Controller (s.58(2))</td>
+      <td data-label="Fee">Per court rules</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Amendment of priority date</td>
+      <td data-label="Section">57(5)</td>
+      <td data-label="Form / Rule">Form 13</td>
+      <td data-label="Key points">An amendment may include the priority date of a claim</td>
+      <td data-label="Fee">As above</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Correction of clerical error</td>
+      <td data-label="Section">78</td>
+      <td data-label="Form / Rule">Written request</td>
+      <td data-label="Key points">Controller may act on request or suo motu; notice to those affected if it changes meaning</td>
+      <td data-label="Fee">800 / 4,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Substitution of applicant before grant</td>
+      <td data-label="Section">20</td>
+      <td data-label="Form / Rule">Form 6</td>
+      <td data-label="Key points">See Part 1B</td>
+      <td data-label="Fee">800 / 4,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Assignment, licence, mortgage: validity</td>
+      <td data-label="Section">68</td>
+      <td data-label="Form / Rule">Written deed</td>
+      <td data-label="Key points">Must be in writing, with all terms in one document, and duly executed</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Registration of title or interest after grant</td>
+      <td data-label="Section">69</td>
+      <td data-label="Form / Rule">Form 16, r.90</td>
+      <td data-label="Key points">Without registration the document is not admitted as evidence of title (s.69(5))</td>
+      <td data-label="Fee">1,600 / 8,000 per patent</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Rectification of register</td>
+      <td data-label="Section">71</td>
+      <td data-label="Form / Rule">High Court petition</td>
+      <td data-label="Key points">By any person aggrieved; notice to the Controller</td>
+      <td data-label="Fee">Per court rules</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Alteration of an entry in the register</td>
+      <td data-label="Section">r.94(1)</td>
+      <td data-label="Form / Rule">Application</td>
+      <td data-label="Key points">For minor changes</td>
+      <td data-label="Fee">320 / 1,600</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Inspection of register</td>
+      <td data-label="Section">72, r.27</td>
+      <td data-label="Form / Rule">Request</td>
+      <td data-label="Key points">Register is open to inspection and certified copies</td>
+      <td data-label="Fee">320 / 1,600 inspection; 1,000 per 30 pages certified</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Information on a patent</td>
+      <td data-label="Section">153, r.134</td>
+      <td data-label="Form / Rule">Request</td>
+      <td data-label="Key points">Information on matters prescribed</td>
+      <td data-label="Fee">480 / 2,400</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Duplicate patent</td>
+      <td data-label="Section">154, r.132</td>
+      <td data-label="Form / Rule">Application</td>
+      <td data-label="Key points">If lost or destroyed</td>
+      <td data-label="Fee">1,600 / 8,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Effect of amendment</td>
+      <td data-label="Section">59(2), 111(3)</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points">Amendment forms part of the specification; no damages before the amendment is allowed unless the original was framed in good faith</td>
+      <td data-label="Fee">-</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Which form?</h3>
+<ol>
+  <li>Applicant changes <strong>before grant</strong> (assignment): Form 6 under s.20.</li>
+  <li>Title change <strong>after grant</strong> (assignment, transmission, licence): Form 16 under s.69.</li>
+  <li>Changes to the <strong>specification or the applicant's address or name</strong>: Form 13 under s.57.</li>
+  <li>Patent granted to a <strong>dead applicant</strong>: Form 10 under s.44.</li>
+  <li>Co-owner dispute: Form 11 under s.51.</li>
+</ol>
+
+<div class="hook">
+  <p><strong>Exam hook</strong> · 2024 Q3</p>
+  <p>A university becomes applicant on an already granted patent: Form 16, s.69, with the deed of assignment from Mr Chandra and Professor Chanakya (s.68), and an updated entry in the register. It is not Form 6, because the patent is already granted.</p>
+</div>
+
+<div class="hook">
+  <p><strong>Exam hook</strong> · 2024 Q2, optimum range 70-73° versus the original 50-60°</p>
+  <p>The original claim cannot be widened, because s.59(1) bars new matter. If only a provisional is on file, the complete specification can add developments (s.10(7)) within 12 months. Otherwise the options are a <strong>new</strong> application for the improvement with its own date, or a patent of addition under s.54 if the main patent is held by the same patentee. A mere amendment to 70-73° is not allowed.</p>
+</div>
+
+<!-- ================= PART 1E ================= -->
+<p class="part">Part 1E</p>
+<h2>Renewal, restoration, surrender and revocation</h2>
+<p class="sub">The 2024 renewal question (missed by 5, 14 and 25 months) is the model for date-based scenarios. Work out the dates first, then pick the remedy.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Topic</th><th>Section</th><th>Form / Rule</th><th>Time limit</th><th>Fee</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Topic">Renewal</td>
+      <td data-label="Section">53(2), r.80</td>
+      <td data-label="Form / Rule">Payment</td>
+      <td data-label="Time limit">Before the end of the 2nd year from the patent date for year 3, and each year after</td>
+      <td data-label="Fee">Years 3-6: 800 / 4,000; 7-10: 2,400 / 12,000; 11-15: 4,800 / 24,000; 16-20: 8,000 / 40,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Late renewal</td>
+      <td data-label="Section">53(2), r.80(1A)</td>
+      <td data-label="Form / Rule">Form 4</td>
+      <td data-label="Time limit">Up to 6 months extension</td>
+      <td data-label="Fee">480 / 2,400 per month</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Advance renewal</td>
+      <td data-label="Section">r.80(3)</td>
+      <td data-label="Form / Rule">Payment</td>
+      <td data-label="Time limit">Two or more years together; 10% reduction for 4+ years paid electronically</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Renewal where grant is late</td>
+      <td data-label="Section">142(4)</td>
+      <td data-label="Form / Rule">Payment</td>
+      <td data-label="Time limit">If grant comes more than 2 years after filing, accrued fees can be paid within 3 months of recording the patent, extendable to 9 months</td>
+      <td data-label="Fee">Form 4 fee on extension</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Patent of addition</td>
+      <td data-label="Section">55(2)</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Time limit">No renewal fee while it remains a patent of addition</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Restoration</td>
+      <td data-label="Section">60</td>
+      <td data-label="Form / Rule">Form 15, r.84</td>
+      <td data-label="Time limit">Within <strong>18 months</strong> of the date the patent ceased</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Additional fee on restoration</td>
+      <td data-label="Section">61(3), r.86</td>
+      <td data-label="Form / Rule">Payment</td>
+      <td data-label="Time limit">When the Controller restores</td>
+      <td data-label="Fee">4,800 / 24,000 plus unpaid renewal fees</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Opposition to restoration</td>
+      <td data-label="Section">61(1)</td>
+      <td data-label="Form / Rule">Form 14</td>
+      <td data-label="Time limit">After publication; grounds: failure to pay not unintentional, or undue delay</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Protection of those who used the invention</td>
+      <td data-label="Section">62</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Time limit">No infringement suit for acts between lapse and publication of the restoration application (s.62(2))</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Surrender</td>
+      <td data-label="Section">63</td>
+      <td data-label="Form / Rule">Notice to the Controller</td>
+      <td data-label="Time limit">Any time by the patentee; Controller publishes and notifies those on the register</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Opposition to surrender</td>
+      <td data-label="Section">63(3)</td>
+      <td data-label="Form / Rule">Form 14</td>
+      <td data-label="Time limit">Any person interested, within the prescribed period</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Revocation in High Court</td>
+      <td data-label="Section">64</td>
+      <td data-label="Form / Rule">Petition or counter-claim</td>
+      <td data-label="Time limit">Person interested or Central Government; grounds in s.64(1)(a)-(q)</td>
+      <td data-label="Fee">Per court rules</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Revocation for non-working</td>
+      <td data-label="Section">85</td>
+      <td data-label="Form / Rule">Form 19, r.96</td>
+      <td data-label="Time limit">After 2 years from the first compulsory licence order; Central Government or person interested; decided within a year</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Revocation: atomic energy (older text)</td>
+      <td data-label="Section">65</td>
+      <td data-label="Form / Rule">Controller on Government direction</td>
+      <td data-label="Time limit">Notice and hearing; or amend instead of revoking. Check s.4 as amended in 2025</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Revocation in public interest</td>
+      <td data-label="Section">66</td>
+      <td data-label="Form / Rule">Central Government</td>
+      <td data-label="Time limit">After hearing the patentee, by gazette declaration; deemed revoked</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Revocation for contravening ss.35, 39</td>
+      <td data-label="Section">40, 64(1)(n)</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Time limit">Application deemed abandoned; granted patent liable to revocation</td>
+      <td data-label="Fee">-</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Date check for the 2024 renewal question</h3>
+<p>Filed 19/05/2012, granted and recorded 19/02/2016, three-month payment window missed.</p>
+<ol>
+  <li><strong>5 months late</strong> (about 19/10/2016): the three-month window under s.142(4) ended 19/05/2016, but the extension allowed up to nine months from recording (to 19/11/2016) is still open, so file Form 4 with the fees.</li>
+  <li><strong>14 months late</strong> (about 19/07/2017): the extended period is over and the patent has ceased, so file Form 15 for restoration (s.60) with the unpaid fees and the additional fee (s.61(3)). The 18-month window then runs to about 19/05/2018.</li>
+  <li><strong>25 months late</strong> (about 19/06/2018): the 18-month restoration window has closed, so the patent cannot be revived (s.53(4)).</li>
+</ol>
+<div class="note">These dates are working notes, not an official model answer. Check how the examiner counts the 18 months from cessation.</div>
+<p><strong>Consequence of non-payment:</strong> the patent ceases, the subject matter gets no protection (s.53(4)), and a court may refuse damages for any infringement after the failure (s.111(2)).</p>
+
+<!-- ================= PART 1F ================= -->
+<p class="part">Part 1F</p>
+<h2>Working, compulsory licences and Government use</h2>
+<p class="sub">The most frequent source of 10-mark scenarios after drafting. Learn the grounds, the s.84(7) deemed-unmet tests and the s.90 terms.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Topic</th><th>Section</th><th>Form / Rule</th><th>Key points and time limits</th><th>Fee</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Topic">Principles of working</td>
+      <td data-label="Section">83</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Patents encourage working in India on a commercial scale; not a monopoly for importation; consider public health and affordability</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Compulsory licence (ordinary)</td>
+      <td data-label="Section">84(1)</td>
+      <td data-label="Form / Rule">Form 17, r.96</td>
+      <td data-label="Key points and time limits">Any person interested, <strong>after 3 years from grant</strong>. Grounds: (a) public requirements not met, (b) not at reasonably affordable price, (c) not worked in India</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Matters the Controller weighs</td>
+      <td data-label="Section">84(6)</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Nature of invention, ability and capacity of applicant, and efforts to get a licence on reasonable terms; a 'reasonable period' is ordinarily 6 months (waived for emergencies, public non-commercial use, anti-competitive practice)</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Deemed unmet requirements</td>
+      <td data-label="Section">84(7)</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Includes prejudice to trade, unmet demand, export market unsupplied, tie-in conditions, exclusive grant-back, preventing challenges to validity, coercive package licensing, inadequate working, hindrance by imports</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Procedure</td>
+      <td data-label="Section">86, 87</td>
+      <td data-label="Form / Rule">Notice of opposition on Form 14</td>
+      <td data-label="Key points and time limits">Prima facie case first; applicant serves the patentee; opponent notice within the prescribed time; hearing; adjournment up to 12 months where working is not yet possible (s.86)</td>
+      <td data-label="Fee">2,400 / 12,000 (opposition)</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Terms of licence</td>
+      <td data-label="Section">88, 90</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Non-exclusive, non-assignable, for the balance of the term, reasonable royalty, mainly for the Indian market; export where s.84(7)(a)(iii) or anti-competitive practice</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Revision of terms</td>
+      <td data-label="Section">88(4)</td>
+      <td data-label="Form / Rule">Form 20</td>
+      <td data-label="Key points and time limits">After 12 months of working; once only</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Related patents</td>
+      <td data-label="Section">91</td>
+      <td data-label="Form / Rule">Form 17</td>
+      <td data-label="Key points and time limits">Licence under a dominant patent so the other can be worked</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">National emergency or extreme urgency</td>
+      <td data-label="Section">92</td>
+      <td data-label="Form / Rule">Form 17, notification by Central Government</td>
+      <td data-label="Key points and time limits">The Controller need not follow the s.87 procedure (s.92(3)); the patentee is informed afterwards</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Export of pharmaceuticals</td>
+      <td data-label="Section">92A</td>
+      <td data-label="Form / Rule">Form 17</td>
+      <td data-label="Key points and time limits">To a country with insufficient manufacturing capacity that has granted a CL or allowed imports; terms published by the Controller</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Termination</td>
+      <td data-label="Section">94</td>
+      <td data-label="Form / Rule">Form 21</td>
+      <td data-label="Key points and time limits">By the patentee when the circumstances have gone and will not recur; the licensee may object</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Revocation for non-working</td>
+      <td data-label="Section">85</td>
+      <td data-label="Form / Rule">Form 19</td>
+      <td data-label="Key points and time limits">See Part 1E</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Working statement</td>
+      <td data-label="Section">146(2)</td>
+      <td data-label="Form / Rule">Form 27, r.131</td>
+      <td data-label="Key points and time limits">Once per 3 financial years, within 6 months of the block ending; the Controller can call for information in 2 months under s.146(1)</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Failure to supply information</td>
+      <td data-label="Section">122</td>
+      <td data-label="Form / Rule">Adjudication under s.124A</td>
+      <td data-label="Key points and time limits">Penalty up to ₹1 lakh plus ₹1,000 a day; false information: lesser of 0.5% of turnover or ₹5 crore</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Restrictive licence conditions</td>
+      <td data-label="Section">140</td>
+      <td data-label="Form / Rule">Contract law</td>
+      <td data-label="Key points and time limits">Tie-ins and bans on rival articles or processes are void; so are exclusive grant-back, no-challenge and package-licensing clauses</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Government use</td>
+      <td data-label="Section">99-101</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Central Government or its authorised person may use any invention; royalty-free if the invention was recorded or tested by the Government before the priority date; otherwise agreed or fixed by the High Court (s.103)</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Acquisition</td>
+      <td data-label="Section">102</td>
+      <td data-label="Form / Rule">Notification</td>
+      <td data-label="Key points and time limits">Central Government may acquire a patent for a public purpose; compensation by agreement, else by the High Court under s.103 considering expenditure, term and working</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Experimental, regulatory, vessel, farmer exceptions</td>
+      <td data-label="Section">47, 49, 107A</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Own use by Government; research and teaching; foreign vessels temporarily in India; Bolar exemption and importation from an authorised source</td>
+      <td data-label="Fee">-</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="hook">
+  <p><strong>Exam hook</strong> · 2016 Q2 and 2024 Q7</p>
+  <ul>
+    <li><strong>2016:</strong> a condition that bars the licensee from buying non-patent items elsewhere is a tie-in under s.140(1)(a); an exclusive grant-back is s.140(1)(d). Both are void. Advise Y to drop both.</li>
+    <li><strong>2024:</strong> the Central Government can use or acquire the algae-glass patent. For acquisition, give notice, publish the notification, pay agreed compensation, and Dr Ranjit can refer a dispute to the High Court under s.103.</li>
+  </ul>
+</div>
+
+<!-- ================= PART 1G ================= -->
+<p class="part">Part 1G</p>
+<h2>Secrecy, foreign filing, infringement, penalties, appeals and agents</h2>
+<p class="sub">These sections generate the shorter advisory questions, including the 2025 threat-letter and secrecy-direction questions.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Topic</th><th>Section</th><th>Form / Rule</th><th>Key points and time limits</th><th>Fee</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Topic">Secrecy direction</td>
+      <td data-label="Section">35</td>
+      <td data-label="Form / Rule">Controller order</td>
+      <td data-label="Key points and time limits">For inventions relevant to defence; the Controller notifies the Central Government, which decides whether publication would prejudice defence</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Review of secrecy</td>
+      <td data-label="Section">36</td>
+      <td data-label="Form / Rule">Request (reasonable grounds)</td>
+      <td data-label="Key points and time limits">The Central Government reconsiders every <strong>6 months</strong>, or earlier on the applicant's request; revoke if no longer prejudicial or already published abroad</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Consequences of secrecy</td>
+      <td data-label="Section">37, 38, 41</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">No order of refusal and no appeal; application can proceed to grant stage but is not published or granted; Government use as if patented; solatium possible; no renewal fee while in force; time extended after revocation; orders final</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Contravention</td>
+      <td data-label="Section">40, 118</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Application deemed abandoned, patent liable to revocation, imprisonment up to 2 years or fine or both</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Permission to file abroad</td>
+      <td data-label="Section">39</td>
+      <td data-label="Form / Rule">Form 25, r.71</td>
+      <td data-label="Key points and time limits">Resident in India needs a permit unless an Indian application was filed at least 6 weeks earlier with no secrecy direction; not needed for first filings abroad by non-residents</td>
+      <td data-label="Fee">1,600 / 8,000</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Foreign application details</td>
+      <td data-label="Section">8</td>
+      <td data-label="Form / Rule">Form 3</td>
+      <td data-label="Key points and time limits">See Part 1A</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Infringement suit</td>
+      <td data-label="Section">104</td>
+      <td data-label="Form / Rule">Plaint</td>
+      <td data-label="Key points and time limits">District court or higher; a counter-claim for revocation sends the suit to the High Court</td>
+      <td data-label="Fee">Court fee</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Burden of proof</td>
+      <td data-label="Section">104A</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">For a process giving a new product, or where the identical product is likely made by the patented process and the patentee cannot find the process, the defendant shows its process differs</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Declaration of non-infringement</td>
+      <td data-label="Section">105</td>
+      <td data-label="Form / Rule">Suit after written request to the patentee</td>
+      <td data-label="Key points and time limits">Plaintiff first asks the patentee in writing for acknowledgment with full particulars, and the patentee refuses or neglects</td>
+      <td data-label="Fee">Court fee</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Groundless threats</td>
+      <td data-label="Section">106</td>
+      <td data-label="Form / Rule">Suit</td>
+      <td data-label="Key points and time limits">Declaration that threats are unjustifiable, injunction, damages; defence only if the defendant proves infringement; a mere notification that a patent exists is not a threat</td>
+      <td data-label="Fee">Court fee</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Defences</td>
+      <td data-label="Section">107</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Every s.64 revocation ground; s.47 conditions</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Reliefs</td>
+      <td data-label="Section">108</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Injunction, damages <strong>or</strong> account of profits, seizure, forfeiture or destruction of infringing goods</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Innocent infringer</td>
+      <td data-label="Section">111</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">No damages if unaware and without reasonable grounds to believe a patent existed; the word 'patented' alone does not prove knowledge unless the patent number accompanies it</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Exclusive licensee, CL licensee</td>
+      <td data-label="Section">109, 110</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Same right to sue; patentee added as defendant without costs liability; CL licensee can ask the patentee to sue and act after 2 months</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Validity certificate, partial validity</td>
+      <td data-label="Section">113, 114</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Certified claims bring full costs in later suits; relief on valid claims</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Scientific advisers</td>
+      <td data-label="Section">115</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Court may appoint, on fact and opinion; not on interpretation of law</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">False claim of patent</td>
+      <td data-label="Section">120</td>
+      <td data-label="Form / Rule">Adjudication, s.124A</td>
+      <td data-label="Key points and time limits">Penalty up to ₹10 lakh plus ₹1,000 a day if continuing</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">False entries</td>
+      <td data-label="Section">119</td>
+      <td data-label="Form / Rule">-</td>
+      <td data-label="Key points and time limits">Imprisonment up to 2 years or fine or both</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Non-registered agent</td>
+      <td data-label="Section">123, 129</td>
+      <td data-label="Form / Rule">Adjudication</td>
+      <td data-label="Key points and time limits">Penalty up to ₹5 lakh plus ₹1,000 a day</td>
+      <td data-label="Fee">-</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Adjudication of penalties</td>
+      <td data-label="Section">124A, r.107A-107G</td>
+      <td data-label="Form / Rule">Form 32 (complaint), electronic</td>
+      <td data-label="Key points and time limits">Show cause notice (at least 7 days), hearing, order within 3 months; no need to follow the Evidence Act</td>
+      <td data-label="Fee">Check First Schedule</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Appeal against adjudicating officer</td>
+      <td data-label="Section">124B</td>
+      <td data-label="Form / Rule">Form 33</td>
+      <td data-label="Key points and time limits">Within 60 days; appellate authority at least one rank higher; decision within 60 days (statute) or ordinarily 6 months (rule); non-compliance after 90 days adds a fine of ₹1 lakh or up to 1 year imprisonment</td>
+      <td data-label="Fee">Check First Schedule</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Appeals to High Court</td>
+      <td data-label="Section">117A</td>
+      <td data-label="Form / Rule">Appeal</td>
+      <td data-label="Key points and time limits">Orders under ss.15-20, 25(4), 28, 51, 54, 57, 60, 61, 63, 66, 69(3), 78, 84(1)-(5), 85, 88, 91, 92, 94; within <strong>3 months</strong></td>
+      <td data-label="Fee">Court fee</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Register of patent agents</td>
+      <td data-label="Section">125-132</td>
+      <td data-label="Form / Rule">Form 22, r.109</td>
+      <td data-label="Key points and time limits">Citizen of India, age 21, science or technology degree, pass the qualifying exam</td>
+      <td data-label="Fee">3,200 (registration); 1,600 (exam application)</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Continuation, restoration of agent's name</td>
+      <td data-label="Section">130</td>
+      <td data-label="Form / Rule">Form 23 for restoration, r.117</td>
+      <td data-label="Key points and time limits">Annual continuation fee due each 1 April</td>
+      <td data-label="Fee">800 per year; restoration 1,600 plus continuation fee</td>
+    </tr>
+    <tr>
+      <td data-label="Topic">Removal of an agent</td>
+      <td data-label="Section">130</td>
+      <td data-label="Form / Rule">Controller</td>
+      <td data-label="Key points and time limits">After a hearing, for error or misrepresentation at registration, conviction or professional misconduct</td>
+      <td data-label="Fee">-</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note"><strong>Startup and small-entity benefits</strong> (2023 Q4, 2025 Q6, 2026 Part A): claim the status on Form 28, no fee. The reduced-rate column applies to natural persons, startups, small entities and educational institutions. Startups and small entities can request expedited examination, and certain fees are lower. A foreign small entity can claim the benefit if it meets the Indian MSME definition; the provisions that matter are the fee provisions of s.142 and the First Schedule.</div>
+
+<div class="hook">
+  <p><strong>Exam hook</strong> · 2025 Q2, Macrocust threat letter</p>
+  <p>Mr Hariharan can sue under s.106 for a declaration that the threats are unjustifiable, an injunction and damages. The court may grant relief unless Macrocust proves the acts are or would be infringement of a valid patent claim. Hariharan can also seek a declaration of non-infringement under s.105 after a written request, and can challenge validity of the patent in defence (s.107).</p>
+</div>
+
+<div class="hook">
+  <p><strong>Exam hook</strong> · 2025 Q4, secrecy</p>
+  <p>State the consequences (s.37), the six-monthly review and the request route (s.36), and revocation when the Government finds no prejudice. Also state the post-revocation time extension (s.38) and the request-for-examination period that runs from the revocation date under r.24B.</p>
+</div>
+
+<!-- ================= PART 2A ================= -->
+<p class="part">Part 2A</p>
+<h2>Template for a complete specification (Form 2)</h2>
+<p>Use this order every time. It satisfies s.10(1)-(5) and r.13, and examiners mark the headings. Spend about 10% of your time on the claims plan before writing anything.</p>
+
+<pre>FORM 2 - THE PATENTS ACT, 1970 (39 of 1970) and THE PATENTS RULES, 2003
+COMPLETE SPECIFICATION (section 10; rule 13)
+
+TITLE: &lt;short, technical, no trade names, no "improved" or "novel"&gt;
+
+Applicant(s): &lt;name, address, nationality&gt; (as given in the question)
+The following specification particularly describes the invention and the
+manner in which it is to be performed.
+
+1. FIELD OF THE INVENTION
+   One or two sentences: the technical field only.
+
+2. BACKGROUND OF THE INVENTION
+   (a) State of the art, citing the prior art in the question (D1, D2) in neutral words.
+   (b) The specific problem and its drawbacks (each as a numbered gap).
+   (c) The need for the present invention. Do not criticise unfairly or make
+       admissions that harm patentability.
+
+3. OBJECTS OF THE INVENTION
+   The main object, then 2-3 secondary objects, each tied to a drawback above.
+
+4. SUMMARY OF THE INVENTION
+   Mirror independent claim 1 in prose, then each other independent claim
+   (the "consistory clause"). Then the main advantage in one sentence.
+
+5. BRIEF DESCRIPTION OF THE DRAWINGS
+   FIG. 1 is ...; FIG. 2 is ... (one line each; use "FIG." consistently).
+
+6. DETAILED DESCRIPTION OF THE INVENTION
+   (a) Overview and definitions of terms.
+   (b) Structure or composition: every claim feature, with reference numerals.
+   (c) Working or method steps in order, with ranges and the best method (s.10(4)(b)).
+   (d) Alternative embodiments and the ranges that support dependent claims.
+   (e) Examples or tables with data (use the data in the question).
+   (f) Advantages and technical effect, backed by the data.
+   (g) Closing: scope not limited to the described embodiments.
+
+7. CLAIMS (new page, begins "We claim:" or "I claim:")
+   Independent claim 1 (product), dependent claims 2-n,
+   independent claim n+1 (process or method), dependent claims.
+
+8. ABSTRACT (new page, not more than 150 words, one paragraph, with the title)
+   Technical field, the problem, the solution in one sentence, the main use.
+   No claims language like "said".
+
+Dated this &lt;date&gt; | Signature | Name of patent agent
+To: The Controller of Patents, &lt;office&gt;</pre>
+
+<h3>Checklist before you stop writing</h3>
+<ol>
+  <li>Every claim term appears in the description, with the same words (claims must be fairly based on the specification, s.10(5)).</li>
+  <li>The best method is described (s.10(4)(b)) and the deposit and source of any biological material are stated (s.10(4)(ii), (d)).</li>
+  <li>Drawings are named FIG. 1, FIG. 2 and described in order; you need not draw them if the exam says so.</li>
+  <li>Claims relate to one invention or one inventive concept (s.10(5)).</li>
+  <li>Anything that falls under s.3 (3(d), 3(i), 3(j), 3(k), 3(c), 3(p)) is reframed as a composition, a product, an apparatus or a technical process.</li>
+  <li>Abstract is under 150 words.</li>
+  <li>The attachments are listed: Form 1, Form 2, Form 3, Form 5, drawings, sequence listing (if any), proof of right, Form 28 if a startup or small entity.</li>
+</ol>
+
+<!-- ================= PART 2B ================= -->
+<p class="part">Part 2B</p>
+<h2>Worked example: anti-glare matrix headlight</h2>
+<p>From 2025 Paper II, Part D2, option 12d. The question supplies a problem, a solution and benefits but no prior art or data, so the specification must invent illustrative detail without overclaiming. The figures below are my illustrative choices, not facts from the question. Use the same shape for any D2 question.</p>
+
+<h3>Title</h3>
+<p>Adaptive matrix headlight system and method for reducing glare to oncoming road users</p>
+
+<h3>Field of the invention</h3>
+<p>The present invention relates to vehicle lighting, and in particular to a headlight system with individually controlled light-emitting diodes whose beam pattern is adjusted in real time according to detected traffic.</p>
+
+<h3>Background of the invention</h3>
+<p>Vehicle headlights must give the driver good forward visibility at night and in poor weather. A conventional high beam lights the road well, but its fixed pattern dazzles drivers of oncoming vehicles and pedestrians, causing momentary blindness, discomfort and a higher risk of collision. To avoid dazzling others, drivers often keep to a low beam, which reduces their own range of vision. A system is needed that gives high-beam illumination wherever it does not dazzle others, and lowers or switches off light only in the directions of other road users.</p>
+
+<h3>Objects of the invention</h3>
+<ol>
+  <li>To reduce glare to oncoming drivers and pedestrians without reducing the driver's own visibility.</li>
+  <li>To adjust the beam pattern automatically in real time as traffic changes.</li>
+  <li>To allow the system to be fitted to new vehicles and, where practicable, retrofitted to existing models.</li>
+</ol>
+
+<h3>Summary of the invention</h3>
+<p>The invention provides an anti-glare headlight system comprising a matrix of individually controllable LED elements, at least one sensor and camera for detecting other road users, and a control unit that selectively dims or switches off the elements whose light would fall on a detected road user, while the remaining elements stay at high-beam intensity. A method of operating the system is also provided. The headlight lights the road ahead fully and dims only the zone directed at oncoming traffic.</p>
+
+<h3>Brief description of the drawings</h3>
+<ul>
+  <li>FIG. 1 is a block diagram of the anti-glare matrix headlight system.</li>
+  <li>FIG. 2 shows the LED matrix and an example beam pattern with a dimmed zone.</li>
+  <li>FIG. 3 is a flow chart of the method.</li>
+</ul>
+
+<h3>Detailed description (outline of what to write)</h3>
+<ol>
+  <li><strong>Structure (FIG. 1):</strong> a headlight housing (1) containing an LED matrix (2) of rows and columns; each element has its own driver (3); at least one camera (4) and one sensor (5) such as radar or light-sensing, facing forward; a control unit (6) connected to both and to the drivers.</li>
+  <li><strong>Working:</strong> the control unit receives frames from the camera, detects vehicles, pedestrians and obstacles, determines their position and distance, maps this onto the matrix, and sets the drive current of the affected elements to a reduced level or off. Elements not mapped stay at full high-beam. The mapping is refreshed at a rate high enough to follow moving vehicles (state an illustrative figure in the exam only if you need one).</li>
+  <li><strong>Matrix (FIG. 2):</strong> show a grid with a shaded block of dimmed elements around a detected oncoming car; say the blocks follow the vehicle across the grid.</li>
+  <li><strong>Weather and night operation:</strong> the system keeps the unaffected region at high beam in fog or rain, improving visibility; sensor input can be combined with ambient-light input.</li>
+  <li><strong>Method (FIG. 3):</strong> capture the scene; detect road users; compute positions; select elements; dim or switch off; keep others at high intensity; repeat continuously.</li>
+  <li><strong>Embodiments:</strong> the matrix can be pixel-level or segment-level; the sensor can be a camera alone or a camera with radar; the unit can be installed during manufacture or added to an existing vehicle through a retrofit kit. This supports the dependent claims.</li>
+  <li><strong>Advantages:</strong> less glare to others, so safer night driving; better visibility and less fatigue for the driver; compliance with regulations limiting glare.</li>
+</ol>
+
+<h3>Claims</h3>
+<p class="claim"><strong>1.</strong> An anti-glare headlight system for a vehicle, comprising: a matrix of individually controllable light-emitting diode elements arranged in a headlight housing; at least one camera and at least one sensor configured to detect other road users ahead of the vehicle; and a control unit connected to the camera, the sensor and the matrix, the control unit being configured to determine, from the detected road users, the elements of the matrix whose light would reach the detected road users, and to reduce the intensity of or switch off only those elements while keeping the remaining elements at high-beam intensity.</p>
+<p class="claim"><strong>2.</strong> The system as claimed in claim 1, wherein the control unit updates the selected elements continuously so that the dimmed region follows the movement of a detected road user across the matrix.</p>
+<p class="claim"><strong>3.</strong> The system as claimed in claim 1, wherein the sensor is a radar sensor or a light sensor, used in combination with the camera.</p>
+<p class="claim"><strong>4.</strong> A method of reducing glare from a vehicle headlight having a matrix of individually controllable light-emitting diode elements, the method comprising: capturing a scene ahead of the vehicle with at least one camera and sensor; detecting other road users in the scene; determining the elements of the matrix whose light would reach the detected road users; reducing the intensity of or switching off only those elements; and maintaining the remaining elements at high-beam intensity.</p>
+<p class="claim"><strong>5.</strong> The method as claimed in claim 4, wherein the steps are repeated continuously so that the dimmed elements change with the position of the detected road users.</p>
+<p class="claim"><strong>6.</strong> The method as claimed in claim 4, wherein the remaining elements are kept at high-beam intensity in fog, rain or other low-visibility conditions.</p>
+
+<h3>Abstract (under 150 words)</h3>
+<p>An anti-glare matrix headlight system for a vehicle has a matrix of individually controlled LED elements, a camera and sensor that detect other road users, and a control unit. The control unit identifies the elements whose light would reach a detected oncoming vehicle or pedestrian and reduces their intensity or switches them off, while the remaining elements stay at high-beam intensity. The beam pattern updates continuously, so the road ahead stays fully lit and glare to others is minimised. A method of operating the system is also disclosed. The system improves night-time safety and driver comfort and can be fitted to new vehicles or retrofitted.</p>
+
+<h3>How the marks are earned</h3>
+<ul>
+  <li><strong>Structure and headings</strong> (Field, Background, Objects, Summary, Drawings, Detailed Description, Claims, Abstract): examiners look for every heading in order.</li>
+  <li><strong>Claims:</strong> two independent claims in different categories, each with at least two dependent claims, using 'comprising' and fair basis in the description.</li>
+  <li><strong>Description:</strong> every claim feature supported, best method stated, advantages tied to the problem.</li>
+  <li><strong>Compliance:</strong> one invention, no s.3 bar, abstract under 150 words.</li>
+</ul>
+
+<!-- ================= PART 2C ================= -->
+<p class="part">Part 2C</p>
+<h2>Claim-drafting rules and the novelty and inventiveness response</h2>
+
+<h3>Claim-drafting rules</h3>
+<ol>
+  <li><strong>Parts of an independent claim:</strong> preamble (what it is), transitional word 'comprising', then the essential features. Use 'characterised in that' only when the question gives a clear prior-art preamble.</li>
+  <li><strong>Categories:</strong> at least one product or system claim and one process or method claim, each independent. Add a 'use' or 'composition' claim only if supported.</li>
+  <li><strong>Dependent claims:</strong> each refers back ('as claimed in claim 1, wherein ...') and adds one specific feature, such as a range, an alternative, a preferred material or an extra step. At least two per category.</li>
+  <li><strong>Scope:</strong> start broad in claim 1, with only features essential to solve the stated problem. Narrow through dependent claims to the best embodiment and to numeric ranges.</li>
+  <li><strong>Language:</strong> use 'said' or 'the' consistently, one sentence per claim, no 'preferably' or 'optionally' inside a claim, no trade names, and no references to the description except where unavoidable.</li>
+  <li><strong>Basis and clarity (s.10(5)):</strong> every term must be supported in the description. Ranges must be supported by examples or data.</li>
+  <li><strong>Single inventive concept:</strong> product and process claims must be linked, for instance a process that makes the claimed product.</li>
+  <li><strong>Section 3 traps:</strong> for pharma use claims on a composition or a formulation with a technical effect, not on mere new forms (3(d)); avoid 'method of treatment' (3(i)); for software add hardware and a technical effect (3(k)); for living things use micro-organisms or processes (3(j)).</li>
+  <li><strong>Chemical and biological claims:</strong> Markush groups for substituents, sequence identifiers for antibodies (CDRs with SEQ ID NOs), cell lines with a Budapest deposit.</li>
+</ol>
+
+<h3>Format for a novelty and inventiveness response</h3>
+<p>Follow this order for any 'justify over D1 and D2' question (2024 Part C2, 2025 Part D1, 2026 Q3).</p>
+<ol>
+  <li><strong>Invention in one paragraph:</strong> the problem and the technical features.</li>
+  <li><strong>Claim chart:</strong> for each claim feature, mark whether D1, D2 (and D3, D4) discloses it. A feature disclosed only generically or in a list does not necessarily anticipate a specific selection.</li>
+  <li><strong>Closest prior art:</strong> the document that shares the most features and the same purpose. Say why.</li>
+  <li><strong>Novelty (s.2(1)(l), s.13):</strong> for each claim state the missing feature or the missing combination. A claim is anticipated if one document shows every feature.</li>
+  <li><strong>Inventive step (s.2(1)(ja)):</strong> list the differences, state the technical problem each solves, and show why a person skilled in the art would not combine D1 and D2 (different problem, no motivation, unexpected effect, teaching away). Cite the data: yields, stability, comparative tests.</li>
+  <li><strong>Amendment fallback (s.57, s.59):</strong> add a feature from a dependent claim or the description (a range, an extra step) to restore novelty, with fair basis in the original text.</li>
+  <li><strong>Conclusion:</strong> the claims as amended are novel and inventive over D1 and D2.</li>
+</ol>
+
+<h3>Worked claim chart: 2026 Part A Q3, ointment</h3>
+<p class="sub">This is my analysis. Check it against the examiner's model if one is published.</p>
+
+<div class="matrix">
+<table>
+  <thead>
+    <tr>
+      <th>Document</th>
+      <th>Ointment X + Y</th>
+      <th>X in microcapsules, Y 1-10% (claim 2)</th>
+      <th>X 30-50% (claim 3)</th>
+      <th>Surfactant and moisturiser from F, G, H (claim 4)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>D1 (X 35%, Y 6%)</td>
+      <td>Yes</td>
+      <td>No (liposome form)</td>
+      <td>Yes</td>
+      <td>Moisturiser F only, so partial</td>
+    </tr>
+    <tr>
+      <td>D2 (X 40%, Y 7%)</td>
+      <td>Yes</td>
+      <td>Microcapsules named among several forms</td>
+      <td>Yes</td>
+      <td>Yes (surfactant 30%, moisturiser 22% chosen from F, G, H)</td>
+    </tr>
+    <tr>
+      <td>D3 (X 28%, Y 5%)</td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>No (28% is below 30%)</td>
+      <td>Moisturiser H only</td>
+    </tr>
+    <tr>
+      <td>D4 (X 45%, Y 0.8%)</td>
+      <td>Yes</td>
+      <td>No (Y below 1%)</td>
+      <td>Yes</td>
+      <td>Moisturiser F + G</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>D2 is the closest prior art</strong>, because it shares the most claim features and the same use. Claim 1 is anticipated by all four documents. Claim 2 is anticipated by D3. Claim 3 is anticipated by D2 if the generic list that includes microcapsules is treated as disclosing them. Argue that the list does not individualise that form. Claim 4 turns on the ranges claimed: if they include D2's 30% and 22%, it is anticipated, so tighten the ranges and add data showing a technical effect. A sensible fallback is to merge claims 3 and 4 into claim 1.</p>
+
+<h3>Practice drills</h3>
+<p>Practise under time: 45 minutes for a specification, 25 for a response.</p>
+<ol>
+  <li>2025 D2 option 12a (antibody ADX-101): product and method claims with CDR sequence identifiers, deposit and sequence listing.</li>
+  <li>2025 D2 option 12b (organotin complexes): compound claim with formulas I and II, plus a microwave process claim.</li>
+  <li>2025 D1 option 11b (seat belt): novelty response over a pretensioner and a comfort adjuster.</li>
+  <li>2026 Q13 (AI air purifier): two independent claims (apparatus and method) and two dependent claims over D1-D3 (sensor-driven fan speed, HEPA, carbon). The inventive feature is the controller selecting filter combination and air-flow path from the detected AQI.</li>
+</ol>
+
+</body>
+</html>
