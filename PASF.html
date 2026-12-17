@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patent Agent Services and Functions — Paper II Revision</title>
+<style>
+  :root{
+    --fg:#17222e;
+    --muted:#55626f;
+    --accent:#1d4fa8;
+    --line:#d5dce4;
+    --soft:#eef3f9;
+    --soft2:#e3ecfa;
+    --hook:#8a5a00;
+    --hook-soft:#fbf0d9;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0 auto;
+    padding:18px 16px 56px;
+    max-width:880px;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .kicker{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 8px;
+  }
+
+  h1{
+    font-size:1.5rem;
+    line-height:1.25;
+    margin:0 0 12px;
+    padding-bottom:14px;
+    border-bottom:3px solid var(--accent);
+    letter-spacing:-0.01em;
+  }
+
+  .lede{
+    margin:0 0 18px;
+    color:var(--muted);
+    font-size:0.96rem;
+  }
+
+  h2{
+    font-size:1.15rem;
+    line-height:1.35;
+    margin:32px 0 10px;
+    padding:9px 12px;
+    background:var(--soft);
+    border-left:5px solid var(--accent);
+    border-radius:4px;
+    letter-spacing:-0.005em;
+  }
+
+  h3{
+    font-size:1.02rem;
+    line-height:1.4;
+    margin:24px 0 8px;
+  }
+
+  p{margin:0 0 13px;}
+  .sub{color:var(--muted);}
+
+  ul,ol{
+    margin:0 0 14px;
+    padding-left:22px;
+  }
+  ul ul{margin:7px 0 7px;padding-left:20px;}
+  li{margin:0 0 8px;}
+  li:last-child{margin-bottom:0;}
+
+  strong{font-weight:700;}
+
+  /* ---------- Callouts ---------- */
+  .hook{
+    background:var(--hook-soft);
+    border-left:4px solid var(--hook);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+  .hook p{margin:0 0 9px;}
+  .hook p:last-child,.hook ul:last-child,.hook ol:last-child{margin-bottom:0;}
+  .hook p:first-child strong{
+    color:var(--hook);
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .hook ol,.hook ul{margin-bottom:9px;}
+
+  .note{
+    background:var(--soft);
+    border-left:4px solid var(--accent);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+
+  /* ---------- Tables ---------- */
+  .tbl-wrap{
+    width:100%;
+    margin:0 0 18px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .trap-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+  }
+  .trap-table th,
+  .trap-table td{
+    border-bottom:1px solid var(--line);
+    padding:10px 11px;
+    text-align:left;
+    vertical-align:top;
+  }
+  .trap-table thead th{
+    background:var(--accent);
+    color:#fff;
+    font-size:0.72rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-bottom:0;
+  }
+  .trap-table tbody tr:nth-child(even) td{background:#f7fafd;}
+  .trap-table tbody tr:last-child td{border-bottom:0;}
+  .trap-table td:first-child{font-weight:600;width:24%;}
+
+  /* ---------- Pre / template ---------- */
+  pre{
+    background:#f7f9fc;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px;
+    margin:0 0 18px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12.5px;
+    line-height:1.55;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+    overflow-x:auto;
+  }
+
+  /* ---------- Mobile stacked tables ---------- */
+  @media (max-width:720px){
+    body{padding:14px 13px 48px;}
+    h1{font-size:1.28rem;}
+    h2{font-size:1.06rem;margin-top:28px;}
+
+    .tbl-wrap{border:0;background:transparent;overflow:visible;border-radius:0;}
+
+    .trap-table,
+    .trap-table tbody,
+    .trap-table tr,
+    .trap-table td{display:block;width:100%;}
+
+    .trap-table thead{display:none;}
+
+    .trap-table tr{
+      margin-bottom:14px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .trap-table tbody tr:nth-child(even) td{background:#fff;}
+    .trap-table tbody tr:last-child td{border-bottom:1px solid var(--line);}
+    .trap-table tbody tr:last-child td:last-child{border-bottom:0;}
+
+    .trap-table td{
+      border:0;
+      border-bottom:1px solid var(--line);
+      padding:11px 13px;
+      font-size:0.92rem;
+    }
+    .trap-table td:last-child{border-bottom:0;}
+
+    .trap-table td:first-child{
+      width:auto;
+      background:var(--soft2) !important;
+      font-weight:700;
+    }
+
+    .trap-table td::before{
+      content:attr(data-label);
+      display:block;
+      font-size:10px;
+      letter-spacing:.07em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:4px;
+    }
+
+    .trap-table td:first-child::before{color:#3c5a86;}
+
+    pre{font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+
+<p class="kicker">Patent Agent Examination · Paper II · Patents Act 1970</p>
+<h1>Patent Agent Services and Functions</h1>
+<p class="lede">The fifteen services a patent agent provides, with the relevant provisions, the forms to be used and the official e-filing fees. Fees are shown as reduced rate / full rate in ₹. The reduced rate applies to natural persons, startups, small entities and educational institutions.</p>
+
+<h2>How to use this guide</h2>
+<p>For a service question, state the <strong>provision</strong>, then the <strong>form</strong>, then the <strong>fee</strong>. Note where there is no prescribed form and where the Patent Office charges nothing. A patent agent may draft, file, prosecute, oppose, renew and advise, but cannot appear before a court merely by virtue of being a patent agent.</p>
+
+<div class="note">Confirm every fee against the current First Schedule before the exam. The figures below are e-filing fees and may change by notification.</div>
+
+<!-- ================= SERVICES TABLE ================= -->
+<h2>The fifteen services</h2>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Service</th><th>Relevant provisions</th><th>Forms</th><th>Official fee (reduced / full)</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Service">1. Patentability assessment</td>
+      <td data-label="Relevant provisions">Sections 2(1)(j), 2(1)(ja), 2(1)(ac), 3 and 4</td>
+      <td data-label="Forms">No prescribed form for preliminary assessment</td>
+      <td data-label="Official fee">No Patent Office fee for advisory assessment</td>
+    </tr>
+    <tr>
+      <td data-label="Service">2. Prior art search</td>
+      <td data-label="Relevant provisions">Sections 2(1)(j), 2(1)(ja), 13 and 18</td>
+      <td data-label="Forms">No prescribed form</td>
+      <td data-label="Official fee">No prescribed Patent Office fee for conducting a search</td>
+    </tr>
+    <tr>
+      <td data-label="Service">3. Patent drafting</td>
+      <td data-label="Relevant provisions">Sections 7, 9, 10 and 59; Rules 13 and 15</td>
+      <td data-label="Forms">Form 1 (application for grant); Form 2 (provisional or complete specification)</td>
+      <td data-label="Official fee">Form 1: 1,600 / 8,000, plus excess page and claim fees. Form 2: generally no separate fee when a complete specification follows a provisional within the prescribed limits</td>
+    </tr>
+    <tr>
+      <td data-label="Service">4. Patent filing</td>
+      <td data-label="Relevant provisions">Sections 6, 7, 8 and 9; Rules 10–20</td>
+      <td data-label="Forms">Form 1, Form 2, Form 3 (foreign filing information and undertaking), Form 5 (declaration as to inventorship), Form 26 (authorisation of patent agent), Form 28 (small entity or startup status)</td>
+      <td data-label="Official fee">Form 1: 1,600 / 8,000. Forms 3, 5, 26 and 28: no separate official fee</td>
+    </tr>
+    <tr>
+      <td data-label="Service">5. FER response</td>
+      <td data-label="Relevant provisions">Sections 12, 14, 15 and 21; Rules 24B, 24C and 28</td>
+      <td data-label="Forms">No separate prescribed form; Form 4 where an extension or condonation is legally available</td>
+      <td data-label="Official fee">No separate fee for an ordinary FER response; Form 4 fees depend on the extension provision and applicant category</td>
+    </tr>
+    <tr>
+      <td data-label="Service">6. Hearing representation</td>
+      <td data-label="Relevant provisions">Sections 14, 15, 77, 79, 127 and 128; Rules 28, 28A and 62</td>
+      <td data-label="Forms">Form 26 for authorisation if required; no separate prescribed form for ordinary hearing submissions</td>
+      <td data-label="Official fee">Hearing-attendance notice fee under Rule 62(2): 1,500 / 7,500</td>
+    </tr>
+    <tr>
+      <td data-label="Service">7. Opposition proceedings</td>
+      <td data-label="Relevant provisions">Section 25(1) pre-grant opposition; Section 25(2) post-grant opposition; Rules 55–63</td>
+      <td data-label="Forms">Form 7A (pre-grant representation); Form 7 (post-grant opposition)</td>
+      <td data-label="Official fee">Form 7A: 4,000 / 20,000. Form 7: 8,000 / 40,000</td>
+    </tr>
+    <tr>
+      <td data-label="Service">8. PCT applications</td>
+      <td data-label="Relevant provisions">Sections 133–139; Rules 18–35</td>
+      <td data-label="Forms">PCT/RO/101 for an international application; Form 1 and Form 2 for the Indian national-phase application</td>
+      <td data-label="Official fee">Indian transmittal fee: 3,200 / 16,000; no transmittal fee for ePCT filing. International filing, search and other fees may also apply</td>
+    </tr>
+    <tr>
+      <td data-label="Service">9. Patent prosecution</td>
+      <td data-label="Relevant provisions">Sections 11A, 11B, 12, 14, 15 and 21; Rules 24A, 24B and 24C</td>
+      <td data-label="Forms">Form 9 (early publication), Form 18 (request for examination), Form 18A (expedited examination), Form 4 (extension or condonation), Form 13 (amendment)</td>
+      <td data-label="Official fee">Form 9: 2,500 / 12,500. Form 18: 4,000 / 20,000. Form 18A: 8,000 / 60,000, subject to eligibility</td>
+    </tr>
+    <tr>
+      <td data-label="Service">10. Patent renewal</td>
+      <td data-label="Relevant provisions">Sections 53 and 142; Rule 80</td>
+      <td data-label="Forms">No separate prescribed form for ordinary renewal payment</td>
+      <td data-label="Official fee">Depends on the year and category; third year: 800 / 4,000</td>
+    </tr>
+    <tr>
+      <td data-label="Service">11. Patent infringement analysis</td>
+      <td data-label="Relevant provisions">Sections 48, 104, 104A, 107 and 108; Section 129(2)(c)</td>
+      <td data-label="Forms">No prescribed form for preliminary infringement analysis</td>
+      <td data-label="Official fee">No Patent Office fee for advisory analysis; court fees and legal expenses are separate. Representation in court must be by an advocate</td>
+    </tr>
+    <tr>
+      <td data-label="Service">12. Patent licensing</td>
+      <td data-label="Relevant provisions">Sections 68, 69 and 70</td>
+      <td data-label="Forms">Form 16 for recording an interest in a patent, including a licence, in the Register of Patents</td>
+      <td data-label="Official fee">Form 16: 1,600 / 8,000 per patent</td>
+    </tr>
+    <tr>
+      <td data-label="Service">13. Patent portfolio management</td>
+      <td data-label="Relevant provisions">Sections 53, 67, 69, 72 and 146</td>
+      <td data-label="Forms">Form 3 (Section 8 information), Form 27 (statement of working), Form 16 (recordal of rights or interests), Form 13 (amendment), as applicable</td>
+      <td data-label="Official fee">Form 27 and Form 3: no official fee; other forms per the First Schedule</td>
+    </tr>
+    <tr>
+      <td data-label="Service">14. Patent commercialisation</td>
+      <td data-label="Relevant provisions">Sections 68–70, 83–90 and 146</td>
+      <td data-label="Forms">Form 16 for recording assignments or licences; Form 17 for an application for compulsory licence, where applicable</td>
+      <td data-label="Official fee">Form 16: 1,600 / 8,000 per patent. Form 17: 2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Service">15. IP awareness and advisory</td>
+      <td data-label="Relevant provisions">Sections 6, 7, 9, 10, 48, 53 and 127</td>
+      <td data-label="Forms">No prescribed form for awareness or general advisory services; relevant forms may be used when an application or proceeding is initiated</td>
+      <td data-label="Official fee">No Patent Office fee for general awareness and advisory services</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= EXAM HOOK ================= -->
+<div class="hook">
+  <p><strong>Exam hook</strong> · What a patent agent may and may not do</p>
+  <p>A patent agent may draft, file, prosecute, oppose, renew and advise. A patent agent cannot appear before a court merely by virtue of being a patent agent: representation in court must be undertaken by an advocate (s.129(2)(c)). Say this when a question asks whether the agent can file an infringement suit for the client.</p>
+</div>
+
+<!-- ================= QUICK RECAP ================= -->
+<h2>Quick recap of forms and fees</h2>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Form</th><th>Purpose</th><th>Fee (reduced / full)</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Form">Form 1</td>
+      <td data-label="Purpose">Application for grant of a patent (s.7)</td>
+      <td data-label="Fee">1,600 / 8,000</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 2</td>
+      <td data-label="Purpose">Provisional or complete specification (s.10)</td>
+      <td data-label="Fee">Nil within the page and claim limits</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 3</td>
+      <td data-label="Purpose">Foreign filing information and undertaking (s.8)</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 4</td>
+      <td data-label="Purpose">Extension or condonation (r.138)</td>
+      <td data-label="Fee">Per the applicable provision and category</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 5</td>
+      <td data-label="Purpose">Declaration as to inventorship (s.10(6))</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 7 / 7A</td>
+      <td data-label="Purpose">Post-grant opposition / pre-grant representation (s.25)</td>
+      <td data-label="Fee">8,000 / 40,000 and 4,000 / 20,000</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 9</td>
+      <td data-label="Purpose">Early publication (s.11A(2))</td>
+      <td data-label="Fee">2,500 / 12,500</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 13</td>
+      <td data-label="Purpose">Amendment (s.57)</td>
+      <td data-label="Fee">800 / 4,000</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 16</td>
+      <td data-label="Purpose">Recordal of an interest, assignment or licence (s.69)</td>
+      <td data-label="Fee">1,600 / 8,000 per patent</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 17</td>
+      <td data-label="Purpose">Compulsory licence (s.84)</td>
+      <td data-label="Fee">2,400 / 12,000</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 18 / 18A</td>
+      <td data-label="Purpose">Request for examination / expedited examination (s.11B)</td>
+      <td data-label="Fee">4,000 / 20,000 and 8,000 / 60,000</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 26</td>
+      <td data-label="Purpose">Authorisation of a patent agent (s.127)</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 27</td>
+      <td data-label="Purpose">Statement of working (s.146(2))</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+    <tr>
+      <td data-label="Form">Form 28</td>
+      <td data-label="Purpose">Claim of startup or small-entity status (r.2)</td>
+      <td data-label="Fee">Nil</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note"><strong>No-fee items to remember:</strong> Forms 3, 5, 26, 27 and 28; preliminary patentability assessment; prior art search; awareness and advisory work; preliminary infringement analysis; and the transmittal fee for ePCT filing.</div>
+
+<!-- ================= SUMMARY ================= -->
+<h2>One-page summary for the exam</h2>
+<ol>
+  <li><strong>Fifteen services:</strong> assessment, search, drafting, filing, FER response, hearing, opposition, PCT, prosecution, renewal, infringement analysis, licensing, portfolio management, commercialisation and awareness.</li>
+  <li><strong>Forms to remember:</strong> Form 1 (application), Form 2 (specification), Form 3 (foreign filing), Form 5 (inventorship), Form 7/7A (opposition), Form 9 (early publication), Form 13 (amendment), Form 16 (recordal), Form 17 (compulsory licence), Form 18/18A (examination), Form 26 (agent authorisation), Form 27 (working), Form 28 (startup or small entity).</li>
+  <li><strong>Fees:</strong> Form 1: 1,600 / 8,000; Form 7A: 4,000 / 20,000; Form 7: 8,000 / 40,000; Form 9: 2,500 / 12,500; Form 16: 1,600 / 8,000 per patent; Form 17: 2,400 / 12,000; Form 18: 4,000 / 20,000; Form 18A: 8,000 / 60,000.</li>
+  <li><strong>No fee:</strong> Forms 3, 5, 26, 27 and 28; advisory assessment; search; awareness; ePCT transmittal fee.</li>
+  <li><strong>Court representation:</strong> a patent agent cannot appear before a court merely by virtue of being a patent agent; an advocate must represent the client (s.129(2)(c)).</li>
+</ol>
+
+</body>
+</html>
