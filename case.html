@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Law Digest — Patent Exclusions, Novelty, Specification and Procedure</title>
+<style>
+  :root{
+    --fg:#17222e;
+    --muted:#55626f;
+    --accent:#1d4fa8;
+    --line:#d5dce4;
+    --soft:#eef3f9;
+    --soft2:#e3ecfa;
+    --hook:#8a5a00;
+    --hook-soft:#fbf0d9;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0 auto;
+    padding:18px 16px 56px;
+    max-width:880px;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .kicker{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 8px;
+  }
+
+  h1{
+    font-size:1.5rem;
+    line-height:1.25;
+    margin:0 0 12px;
+    padding-bottom:14px;
+    border-bottom:3px solid var(--accent);
+    letter-spacing:-0.01em;
+  }
+
+  .lede{
+    margin:0 0 18px;
+    color:var(--muted);
+    font-size:0.96rem;
+  }
+
+  h2{
+    font-size:1.15rem;
+    line-height:1.35;
+    margin:32px 0 10px;
+    padding:9px 12px;
+    background:var(--soft);
+    border-left:5px solid var(--accent);
+    border-radius:4px;
+    letter-spacing:-0.005em;
+  }
+
+  .part{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:34px 0 0;
+  }
+  .part + h2{margin-top:4px;}
+
+  h3{
+    font-size:1.02rem;
+    line-height:1.4;
+    margin:24px 0 8px;
+  }
+
+  p{margin:0 0 13px;}
+  .sub{color:var(--muted);}
+
+  ul,ol{
+    margin:0 0 14px;
+    padding-left:22px;
+  }
+  ul ul{margin:7px 0 7px;padding-left:20px;}
+  li{margin:0 0 8px;}
+  li:last-child{margin-bottom:0;}
+
+  strong{font-weight:700;}
+
+  /* ---------- Callouts ---------- */
+  .hook{
+    background:var(--hook-soft);
+    border-left:4px solid var(--hook);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+  .hook p{margin:0 0 9px;}
+  .hook p:last-child,.hook ul:last-child,.hook ol:last-child{margin-bottom:0;}
+  .hook p:first-child strong{
+    color:var(--hook);
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .hook ol,.hook ul{margin-bottom:9px;}
+
+  .note{
+    background:var(--soft);
+    border-left:4px solid var(--accent);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+
+  .warn{
+    background:#fdeeee;
+    border-left:4px solid #a83232;
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+  .warn p:last-child{margin-bottom:0;}
+
+  /* ---------- Tables ---------- */
+  .tbl-wrap{
+    width:100%;
+    margin:0 0 18px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .trap-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+  }
+  .trap-table th,
+  .trap-table td{
+    border-bottom:1px solid var(--line);
+    padding:10px 11px;
+    text-align:left;
+    vertical-align:top;
+  }
+  .trap-table thead th{
+    background:var(--accent);
+    color:#fff;
+    font-size:0.72rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-bottom:0;
+  }
+  .trap-table tbody tr:nth-child(even) td{background:#f7fafd;}
+  .trap-table tbody tr:last-child td{border-bottom:0;}
+  .trap-table td:first-child{font-weight:600;width:24%;}
+
+  .caseno{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    color:var(--accent);
+    letter-spacing:.04em;
+  }
+  .cite{
+    display:block;
+    font-weight:400;
+    color:var(--muted);
+    font-size:0.82rem;
+    line-height:1.45;
+    margin-top:3px;
+  }
+  .quote{
+    border-left:3px solid var(--line);
+    padding-left:10px;
+    margin:0 0 8px;
+    font-style:italic;
+  }
+  .quote:last-child{margin-bottom:0;}
+
+  /* ---------- Pre / template ---------- */
+  pre{
+    background:#f7f9fc;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px;
+    margin:0 0 18px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12.5px;
+    line-height:1.55;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+    overflow-x:auto;
+  }
+
+  /* ---------- Mobile stacked tables ---------- */
+  @media (max-width:720px){
+    body{padding:14px 13px 48px;}
+    h1{font-size:1.28rem;}
+    h2{font-size:1.06rem;margin-top:28px;}
+    .part{margin-top:30px;}
+
+    .tbl-wrap{border:0;background:transparent;overflow:visible;border-radius:0;}
+
+    .trap-table,
+    .trap-table tbody,
+    .trap-table tr,
+    .trap-table td{display:block;width:100%;}
+
+    .trap-table thead{display:none;}
+
+    .trap-table tr{
+      margin-bottom:14px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .trap-table tbody tr:nth-child(even) td{background:#fff;}
+    .trap-table tbody tr:last-child td{border-bottom:1px solid var(--line);}
+    .trap-table tbody tr:last-child td:last-child{border-bottom:0;}
+
+    .trap-table td{
+      border:0;
+      border-bottom:1px solid var(--line);
+      padding:11px 13px;
+      font-size:0.92rem;
+    }
+    .trap-table td:last-child{border-bottom:0;}
+
+    .trap-table td:first-child{
+      width:auto;
+      background:var(--soft2) !important;
+      font-weight:700;
+    }
+
+    .trap-table td::before{
+      content:attr(data-label);
+      display:block;
+      font-size:10px;
+      letter-spacing:.07em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:4px;
+    }
+
+    .trap-table td:first-child::before{color:#3c5a86;}
+
+    pre{font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+
+<p class="kicker">Patent Agent Examination · Paper II · Case Law Digest</p>
+<h1>Case Law Digest: Exclusions, Novelty, Specification and Procedure</h1>
+<p class="lede">Recent High Court decisions on section 3(k), the other exclusions, novelty and inventive step, section 10 disclosure, amendments under sections 57 and 59, divisional applications under section 16, opposition under section 25, and examination requests and review. Each entry gives the citation, the provision, the key holding and the outcome.</p>
+
+<h2>How to use this digest</h2>
+<p>For a case-law question, give the <strong>provision</strong>, then the <strong>holding in one sentence</strong>, then the <strong>outcome</strong> (allowed, dismissed or remanded). Quote a short phrase if you can: the examiner rewards the exact test, such as "technical contribution or technical effect" or "five-step test". Where the digest warns that a judgment contains an internal inconsistency, do not rely on that point.</p>
+
+<div class="note">The numbers shown in the entries (for example "No. 4") are the case numbers in the source digest. Where a case is cross-referenced ("also relevant"), the number is given in brackets.</div>
+
+<!-- ================= PART A ================= -->
+<p class="part">Part A</p>
+<h2>Computer-related inventions: section 3(k)</h2>
+<p class="sub">Also relevant: Nos. 17 and 61.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Case</th><th>Provision</th><th>Key holding</th><th>Outcome</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 4</span> Ab Initio Technology LLC v. Controller of Patents &amp; Designs
+        <span class="cite">(T)CMA(PT) No. 58 of 2023 · Madras High Court · Senthilkumar Ramamoorthy J · 4 November 2025</span></td>
+      <td data-label="Provision">s. 3(k) (computer programme per se, algorithms); s. 2(1)(j) (novelty and inventive step)</td>
+      <td data-label="Key holding"><p class="quote">Para 47: a computer-related invention, even without novel hardware or impact on its internal working, is not excluded by s. 3(k) "if such CRI makes a technical contribution or has a technical effect".</p></td>
+      <td data-label="Outcome">Allowed. Data-lineage diagrams generated from related data items; reduced query response time and multiple ad-hoc queries are a technical effect. D1 dealt with relationships between entities, not data lineage, so novelty and inventive step were met. Application to proceed to grant on the last submitted claims.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 23</span> Google LLC v. Controller of Patents
+        <span class="cite">IPDPTA/90/2023 · Calcutta High Court · Ravi Krishan Kapur J · 6 August 2025</span></td>
+      <td data-label="Provision">s. 3(k)</td>
+      <td data-label="Key holding"><p class="quote">"The absence of any technical effect in the invention has been comprehensively dealt with in the impugned order."</p></td>
+      <td data-label="Outcome">Appeal dismissed. The method labelled places a user had visited using contact information. It ran as software on a conventional device, and the labelling was an administrative function.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 57</span> Syngene International Ltd v. Assistant Controller of Patents &amp; Designs
+        <span class="cite">(T)CMA(PT) No. 158 of 2023 · Madras High Court · Senthilkumar Ramamoorthy J · 26 August 2025</span></td>
+      <td data-label="Provision">ss. 3(k) and 2(1)(j)</td>
+      <td data-label="Key holding"><p class="quote">Para 7: under current guidelines an invention "cannot be rejected as a computer programme per se merely because novel hardware is not deployed".</p></td>
+      <td data-label="Outcome">Remanded to a different officer, speaking order within three months. The invention predicts drug-induced organ toxicity using a computer liver model; the novelty and inventive step findings did not match the hearing notice or the prior art.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="hook">
+  <p><strong>Exam hook</strong> · The split on novel hardware</p>
+  <p>No. 23 (Calcutta) relies on the older guideline test that looks for novel hardware. Nos. 4 and 57 (Madras) do not require novel hardware: the test is technical contribution or technical effect. When you answer a section 3(k) question, state the Madras test and note the divergence.</p>
+</div>
+
+<!-- ================= PART B ================= -->
+<p class="part">Part B</p>
+<h2>Other exclusions: section 3(b), (d), (e), (f) and (i)</h2>
+<p class="sub">Also relevant: Nos. 29 and 45 on section 3(d).</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Case</th><th>Provision</th><th>Key holding</th><th>Outcome</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 7</span> Amgen Inc. v. Assistant Controller of Patents &amp; Designs
+        <span class="cite">CMA(PT) No. 28 of 2023 · Madras High Court · Senthilkumar Ramamoorthy J · 22 August 2025</span></td>
+      <td data-label="Provision">ss. 2(1)(ja), 3(d), 3(e) and 10(4)</td>
+      <td data-label="Key holding"><p class="quote">Para 31: to overcome s. 3(e), the applicant must show "synergy as between the ingredients thereof, and that the composition is more than the sum of its parts".</p><p class="quote">Para 62: prior art cannot be combined by hindsight.</p></td>
+      <td data-label="Outcome">Allowed with narrowed claims 1 and 9. The claims cover a lyophilised therapeutic peptibody formulation and its method of preparation. The method was not a mere use of a known process under s. 3(d); stability data showed synergy; combining D4 with D5 was not obvious. Disclosure supported only one peptide sequence (SEQ ID No. 459), not the other 51.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 12</span> Astellas Institute for Regenerative Medicine v. Controller of Patents
+        <span class="cite">IPDAID/41/2024 · Calcutta High Court · Ravi Krishan Kapur J · 22 December 2025</span></td>
+      <td data-label="Provision">s. 3(b) (public order, morality, serious prejudice to life or health); s. 59(1) objections were also raised at the Patent Office</td>
+      <td data-label="Key holding"><p class="quote">Para 12: "The finding in the impugned order that the subject invention was ethically prohibited is sufficiently reasoned and justifies no interference."</p></td>
+      <td data-label="Outcome">Appeal dismissed. Claims cover producing retinal pigment epithelial cells from human pluripotent stem cells, including embryonic ones. The appellant argued the cells came from umbilical cord and needed no embryo destruction, but the claims and specification did not support that limit.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 39</span> Medilabo RFP Inc. v. Controller of Patents
+        <span class="cite">C.A.(COMM.IPD-PAT) 16/2024 · Delhi High Court · Tejas Karia J · 24 November 2025</span></td>
+      <td data-label="Provision">s. 3(i) (methods of treatment); s. 10(4)(c)</td>
+      <td data-label="Key holding"><p class="quote">Para 52: "the Impugned Order lacks a substantive basis for dismissing the Subject Application under Section 3(i) of the Act."</p></td>
+      <td data-label="Outcome">Remanded; decision within six months after a fresh hearing. The claim is to a composition of rifampicin and resveratrol compounds for neurodegenerative disease. Mentioning treatment did not by itself make it a method of treatment. The other objections were left undecided.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 61</span> The Chinese University of Hong Kong v. Assistant Controller of Patents &amp; Designs
+        <span class="cite">CMA(PT)/48/2024 · Madras High Court · Senthilkumar Ramamoorthy J · 13 March 2025</span></td>
+      <td data-label="Provision">ss. 3(i), 3(k) and 10(4)(c)</td>
+      <td data-label="Key holding"><p class="quote">Para 5: a s. 10(4)(c) finding never raised earlier "clearly contravenes the requirements of natural justice."</p></td>
+      <td data-label="Outcome">Remanded to a different officer; reasoned order within four months. The invention detects cancer-related genetic aberrations. The s. 3(k) finding lacked analysis, and the order had not examined whether the method itself discloses pathology under s. 3(i).</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 89</span> Luossavaara Kiirunavaara AB v. Assistant Controller of Patents &amp; Designs
+        <span class="cite">C.A.(COMM.IPD-PAT) 1/2023 · Delhi High Court · Manmeet Pritam Singh Arora J · 9 September 2025</span></td>
+      <td data-label="Provision">ss. 3(f), 10(5) and 130(1)</td>
+      <td data-label="Key holding"><p class="quote">Para 14: before finding double patenting, the Controller "ought to have made an inquiry with regard to sameness of the claimed invention in all the three applications."</p></td>
+      <td data-label="Outcome">Remanded to a different officer, preferably within three months. A pelletising plant application was refused without comparing claims or explaining the s. 3(f) finding. The s. 130(1) allegation was new.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="warn">
+  <p><strong>Check before relying on the amended claims in No. 7:</strong> claim 1 reads "e and d are each 0", while claim 9 reads "c and d are each 0". Use the judgment's text, not a summary, if you quote the claims.</p>
+</div>
+
+<!-- ================= PART C ================= -->
+<p class="part">Part C</p>
+<h2>Novelty and inventive step: sections 2(1)(j) and 2(1)(ja)</h2>
+<p class="sub">Also relevant: Nos. 4, 7 and 57.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Case</th><th>Provision</th><th>Key holding</th><th>Outcome</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 22</span> Emitec Gesellschaft für Emissionstechnologie mbH v. Controller General of Patents
+        <span class="cite">C.A.(COMM.IPD-PAT) 465/2022 · Delhi High Court · Manmeet Pritam Singh Arora J · 24 December 2025</span></td>
+      <td data-label="Provision">s. 2(1)(ja) (inventive step)</td>
+      <td data-label="Key holding"><p class="quote">Para 11: the Controller "should follow the afore-referred five-step test directly or in essence" (the Hoffmann-La Roche v. Cipla test).</p></td>
+      <td data-label="Outcome">Remanded with a fresh hearing notice, preferably to be decided within three months. A reducing-agent tank and metering system was refused as obvious over six documents; the order did not identify the skilled person or the inventive concept.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 29</span> Jupeng Bio (HK) Ltd v. Controller of Patents &amp; Designs
+        <span class="cite">CMA(PT)/9/2023 · Madras High Court · Senthilkumar Ramamoorthy J · 4 February 2025</span></td>
+      <td data-label="Provision">ss. 3(d) and 2(1)(j)</td>
+      <td data-label="Key holding"><p class="quote">Para 9: "no reasons are set out as to how the claimed invention falls within the scope of Section 3(d)".</p></td>
+      <td data-label="Outcome">Remanded to a different officer; fresh order within four months. Claims concern control of conductivity in anaerobic fermentation. The order did not explain why D7 inherently disclosed conductivity, or deal with the first-day yield argument.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 45</span> Osaka University v. Assistant Controller of Patents &amp; Designs
+        <span class="cite">C.A.(COMM.IPD-PAT) 390/2022 · Delhi High Court · Tejas Karia J · 24 December 2025</span></td>
+      <td data-label="Provision">ss. 2(1)(j), 2(1)(ja) and 3(d)</td>
+      <td data-label="Key holding"><p class="quote">Para 62: "the known compound as well as the prior art was not specified by the learned Controller in the FER and the Hearing Notice."</p></td>
+      <td data-label="Outcome">Remanded; decision within six months after a fresh hearing. Claims cover bridged artificial nucleosides and nucleotides. The order did not explain how D1 to D4 combine and relied on the wrong example to compare nuclease resistance. The s. 3(d) reasoning against D2 appeared first in the refusal.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 100</span> Telefonaktiebolaget LM Ericsson v. Controller General of Patents
+        <span class="cite">C.A.(COMM.IPD-PAT) 119/2022 · Delhi High Court · Tejas Karia J · 24 December 2025</span></td>
+      <td data-label="Provision">s. 2(1)(ja)</td>
+      <td data-label="Key holding"><p class="quote">Para 40: "The Impugned Order provides the detailed and adequate reasoning" on why the claimed separation of ordered and unordered data was obvious.</p></td>
+      <td data-label="Outcome">Appeal dismissed. The invention secures data delivered out of order in transport protocols and was obvious over D1 to D3. A mix-up between D1 and D3 in the refusal order was treated as inadvertent.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= PART D ================= -->
+<p class="part">Part D</p>
+<h2>Specification, disclosure and claims: section 10</h2>
+<p class="sub">Also relevant: Nos. 7, 39, 61 and 89.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Case</th><th>Provision</th><th>Key holding</th><th>Outcome</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 14</span> Bionorica SE v. Union of India
+        <span class="cite">IPDAID/42/2024 · Calcutta High Court · Ravi Krishan Kapur J · 11 March 2025</span></td>
+      <td data-label="Provision">s. 10(4), especially clause (b) (best method)</td>
+      <td data-label="Key holding"><p class="quote">"The impugned order is cryptic, unreasoned and ex facie in violation of the principles of natural justice."</p></td>
+      <td data-label="Outcome">Remanded for hearing on merits within eight weeks. An application for a method of producing dry extracts was refused under s. 10(4)(b). The order recited the statute, did not discuss the invention and ignored the written submissions.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 17</span> Caleb Suresh Motupalli v. Controller of Patents (appeal)
+        <span class="cite">C.M.A.(PT) No. 2 of 2024 · Madras High Court · Senthilkumar Ramamoorthy J · 29 January 2025</span></td>
+      <td data-label="Provision">ss. 77(1)(f), 117A, 10(4), 10(5) and 3(k)</td>
+      <td data-label="Key holding"><p class="quote">Para 17: no appeal lies under s. 117A from a Controller's order in review under s. 77(1)(f).</p></td>
+      <td data-label="Outcome">Appeal dismissed. The invention was a "necktie persona-extender" for integrating humans with AI. On merits, the specification did not enable the invention or disclose a best method; the claims were unclear and not fairly based, and showed no technical effect under s. 3(k).</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 97</span> Proprietect L.P. v. Controller of Patents
+        <span class="cite">C.A.(COMM.IPD-PAT) 168/2022 · Delhi High Court · Tejas Karia J · 29 July 2025</span></td>
+      <td data-label="Provision">ss. 10(4)(c) and 10(5); natural justice</td>
+      <td data-label="Key holding"><p class="quote">Para 19: raising new grounds, as here in the final order, "is not permissible as it does not provide a reasonable opportunity to the applicant to be heard."</p></td>
+      <td data-label="Outcome">Remanded, preferably to be decided within six months. A foam laminate headliner application was refused on a new s. 10(5) ground, ignoring the post-hearing amended claims.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= PART E ================= -->
+<p class="part">Part E</p>
+<h2>Amendment of applications and claims: sections 57 and 59</h2>
+<p class="sub">Also relevant: Nos. 1 and 7.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Case</th><th>Provision</th><th>Key holding</th><th>Outcome</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 9</span> Andreas Gutzeit v. Controller General of Patents
+        <span class="cite">IPDPTA/7/2024 · Calcutta High Court · Ravi Krishan Kapur J · 15 May 2025</span></td>
+      <td data-label="Provision">s. 59 (amendment of applications and specifications)</td>
+      <td data-label="Key holding"><p class="quote">Para 19: failing to decide how the amendments broadened the original claim "is a serious infirmity in the impugned order". The label (method, system, product, process) is not the sole test.</p></td>
+      <td data-label="Outcome">Remanded for fresh decision within eight weeks, after a hearing. The application, on an imaging system using a respiratory resistance device, was refused solely under s. 59 for changing method claims into system claims. The Controller gave no reasons on whether scope was widened.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 42</span> Natural Medicine Institute of Zhejiang Yangshengtang Co. Ltd v. Deputy Controller of Patents
+        <span class="cite">(T)CMA(PT) No. 171 of 2023 · Madras High Court · Senthilkumar Ramamoorthy J · 12 August 2025</span></td>
+      <td data-label="Provision">s. 15 (refusal); amendments on remand under s. 59</td>
+      <td data-label="Key holding"><p class="quote">Para 9: "In the absence of any reasons in support of the conclusion, the impugned order cannot be sustained."</p></td>
+      <td data-label="Outcome">Remanded to a different officer; decision within four months. A mordant and hair-colouring application was refused because the filed claims did not match those approved by email. In fact the applicant had combined the two approved claim sets.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 80</span> BlackBerry Ltd v. Assistant Controller of Patents &amp; Designs
+        <span class="cite">C.A.(COMM.IPD-PAT) 125/2022 · Delhi High Court · Amit Bansal J · 23 April 2025</span></td>
+      <td data-label="Provision">ss. 57 and 59</td>
+      <td data-label="Key holding"><p class="quote">Para 11: "The proposed amendments have been rejected in a cryptic manner."</p></td>
+      <td data-label="Outcome">Remanded. A UMTS signalling application was refused without reasons for rejecting the amendments. The Controller must decide the amendments first, then the other objections.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 87</span> Fresenius Medical Care Deutschland GmbH v. Controller General of Patents
+        <span class="cite">C.A.(COMM.IPD-PAT) 302/2022 · Delhi High Court · Amit Bansal J · 16 April 2025</span></td>
+      <td data-label="Provision">s. 59; claims may be amended at the appeal stage</td>
+      <td data-label="Key holding"><p class="quote">Para 14: the proposed amendments "are not broadening the scope of unamended claims in any manner" and were disclosed in the specification.</p></td>
+      <td data-label="Outcome">Remanded for examination of the amended claims within three months. Claims cover a tumour-treatment composition with stem-cell microvesicles. The Court took the narrowed claims on record.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note"><strong>Note on No. 9:</strong> para 10 calls the original claim a method claim but quotes wording that begins "A system". Do not rely on the label point without reading the original text.</div>
+<div class="note"><strong>Date check on No. 42:</strong> the judgment is headed 12.08.2025 but ends with 12.08.2024.</div>
+
+<!-- ================= PART F ================= -->
+<p class="part">Part F</p>
+<h2>Divisional applications: section 16</h2>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Case</th><th>Provision</th><th>Key holding</th><th>Outcome</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 18</span> Cyril Bath Company v. Controller of Patents &amp; Designs
+        <span class="cite">IPDPTA/8/2025 · Calcutta High Court · Ravi Krishan Kapur J · 1 September 2025</span></td>
+      <td data-label="Provision">s. 16 (divisional applications)</td>
+      <td data-label="Key holding"><p class="quote">Para 10: "such orders are unsustainable, in the absence of reasons."</p></td>
+      <td data-label="Outcome">Remanded for decision within three months. A divisional was refused because its claims had been modified, which the Controller held impermissible for a PCT national phase application. The order gave no real reasoning and did not address the Delhi decisions in Boehringer Ingelheim and Syngenta.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 47</span> Pharmacyclics LLC v. Deputy Controller of Patents &amp; Designs
+        <span class="cite">I.P.D.P.T.A. No. 4 of 2024 · Calcutta High Court · Krishna Rao J · 2 September 2025</span></td>
+      <td data-label="Provision">s. 16 (divisional applications)</td>
+      <td data-label="Key holding"><p class="quote">Para 12: "The subject-matter of the divisional application is not limited to what was claimed in the parent application, as long as the divisional claims are supported by the entire specification as originally filed."</p></td>
+      <td data-label="Outcome">Remanded to a different officer; reasoned order within six months. A divisional claiming ibrutinib combined with an anti-CD20 antibody was refused by reference to the parent claims. The Court followed Syngenta (Delhi Division Bench).</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 71</span> University College London v. Assistant Controller of Patents &amp; Designs
+        <span class="cite">CMA(PT) No. 45 of 2024 · Madras High Court · Senthilkumar Ramamoorthy J · 4 March 2025</span></td>
+      <td data-label="Provision">s. 16(1) and (2)</td>
+      <td data-label="Key holding"><p class="quote">Para 8: a divisional application "may be filed unilaterally by the patent applicant even if there is no objection by the Controller". It is sustainable only if the parent specification relates to more than one invention.</p></td>
+      <td data-label="Outcome">Remanded to a different officer; order within four months. A divisional on a delayed-release formulation used different polysaccharides from the parent patent. The Controller gave no reasons why the data did not show a distinct invention.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="warn"><strong>Note on No. 47:</strong> para 17 cites "Section 16(4)", but section 16 as quoted in the judgment has only sub-sections (1) to (3). Do not cite section 16(4).</div>
+
+<!-- ================= PART G ================= -->
+<p class="part">Part G</p>
+<h2>Opposition proceedings: section 25</h2>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Case</th><th>Provision</th><th>Key holding</th><th>Outcome</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 1</span> Zydus Healthcare Ltd v. Assistant Controller of Patents &amp; Designs
+        <span class="cite">W.P.(C)-IPD 23/2023 · Delhi High Court · Tejas Karia J · 24 December 2025</span></td>
+      <td data-label="Provision">Article 226 of the Constitution; ss. 14, 25(1), 57 and 59; Rule 55</td>
+      <td data-label="Key holding"><p class="quote">Para 60(e): "As the pre-grant opposition and examination of patent are two separate proceedings, a pre-grant opponent cannot be countenanced to have a right of hearing in the examination process."</p></td>
+      <td data-label="Outcome">Petition dismissed. Zydus, a pre-grant opponent, challenged the grant of Patent No. 426553. The Court found no territorial jurisdiction, as the Patent Office concerned is not in Delhi. It also held that no separate order was needed on voluntary amendments made before the First Examination Report.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 3</span> Vertex Pharmaceuticals Inc. v. Controller General of Patents
+        <span class="cite">W.P.(C)-IPD 10 and 12 of 2024 · Delhi High Court · Saurabh Banerjee J · 30 April 2025</span></td>
+      <td data-label="Provision">ss. 25(1) and 43(1); Rule 55</td>
+      <td data-label="Key holding"><p class="quote">Para 27: "after signing of the order dated 28.11.2023, the Controller had become functus officio".</p><p class="quote">Para 24: the date of the order is the date it is passed, not uploaded.</p></td>
+      <td data-label="Outcome">Allowed; the notice and the order upholding the opposition were quashed. The Controller signed the grant order, and a pre-grant opposition was filed the same day before the order was uploaded. The Controller later treated the opposition as valid. The Court held the patent was already granted; uploading and certificate generation are ministerial.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 15</span> Bristol Myers Squibb Co. v. Deputy Controller of Patents &amp; Designs
+        <span class="cite">W.P.(IPD) No. 29 of 2024 · Madras High Court · Senthilkumar Ramamoorthy J · 20 March 2025</span></td>
+      <td data-label="Provision">Rules 55(5A) and 62(4) (five days' notice of new publications)</td>
+      <td data-label="Key holding"><p class="quote">Para 11: "sub-rule (4) of Rule 62 has been substantially complied with." Highlighting the relied-on portions is not required by statute or rule.</p></td>
+      <td data-label="Outcome">Documents allowed to stay; proceedings to conclude within three months. On remand, the pre-grant opponent filed 17 documents, including 13 new ones. BMS asked to exclude them. It had not waived its objection, but had had months to respond.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 79</span> Bayer CropScience AG v. Deputy Controller of Patents &amp; Designs
+        <span class="cite">C.A.(COMM.IPD-PAT) 80/2024 · Delhi High Court · Tejas Karia J · 28 July 2025</span></td>
+      <td data-label="Provision">s. 25(2) and (4) (post-grant opposition); Rule 62</td>
+      <td data-label="Key holding"><p class="quote">Para 34: the Controller "failed to employ any independent thought / reasoning and has entirely relied on the Recommendations of the OB" (Opposition Board).</p></td>
+      <td data-label="Outcome">Revocation quashed and remanded to another Controller, preferably within six months. Patent No. 369450 was revoked a day after written submissions, without considering Bayer's submissions.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= PART H ================= -->
+<p class="part">Part H</p>
+<h2>Examination requests and review: sections 11B and 78, CPC section 114</h2>
+<p class="sub">Also relevant: No. 17 on whether an appeal lies after review.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Case</th><th>Provision</th><th>Key holding</th><th>Outcome</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 2</span> Dr. Vishwanath Padmanabhan v. Joint Controller of Patents &amp; Designs
+        <span class="cite">W.P.(IPD) No. 41 of 2025 · Madras High Court · N. Anand Venkatesh J · 18 December 2025</span></td>
+      <td data-label="Provision">ss. 11B(4) and 78</td>
+      <td data-label="Key holding"><p class="quote">Para 6: s. 78 gives the Controller wide enough power to correct this clerical mistake, and "The petitioner never intended to abandon his application".</p></td>
+      <td data-label="Outcome">Allowed; the excess fee is to be applied to Form 18 and the application revived for examination. Form 18 and the fee were filed in time, but under the wrong drop-down on the e-filing portal, and the application was treated as deemed withdrawn.</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 16</span> Caleb Suresh Motupalli v. Controller of Patents (review)
+        <span class="cite">Rev. Appl. No. 37 of 2025 in CMA(PT) No. 2 of 2024 · Madras High Court · Senthilkumar Ramamoorthy J · 20 March 2025</span></td>
+      <td data-label="Provision">s. 114 and Order 47 Rules 1 and 2 of the Code of Civil Procedure</td>
+      <td data-label="Key holding"><p class="quote">Para 3: "no error apparent is discernible" and no other sufficient reason for review was shown.</p></td>
+      <td data-label="Outcome">Review dismissed. The applicant sought review of the judgment in No. 17, alleging errors on ss. 10(4) and 3(k).</td>
+    </tr>
+    <tr>
+      <td data-label="Case"><span class="caseno">No. 20</span> Edward Charles Troppi Smythe v. Controller General of Patents
+        <span class="cite">W.P.(IPD) No. 12 of 2025 · Madras High Court · N. Anand Venkatesh J · 18 December 2025</span></td>
+      <td data-label="Provision">s. 11B; Rules 24B and 138</td>
+      <td data-label="Key holding"><p class="quote">Para 18: the petitioner should not lose the application for the agent's mistake without concrete material showing that he took no steps to pursue it.</p></td>
+      <td data-label="Outcome">Allowed; the Patent Office must accept Form 18 and process the application. The agent counted the 31-month deadline from the second priority date instead of the first, so it expired on 10 April 2024. The Court found no intention to abandon, relying on Chandra Sekar and Bry-Air Prokon.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="warn"><strong>Note on No. 20:</strong> para 13 describes a one-month extension under Rule 138, but para 14 refers to six months. Check this before citing the judgment on extension.</div>
+
+<!-- ================= THEMES ================= -->
+<h2>Themes that repeat across the judgments</h2>
+
+<h3>1. Remand is the standard remedy</h3>
+<p>Most appeals end in a remand, often to a <strong>different officer</strong>: Nos. 57, 61, 29, 71, 47, 89 and 18. Say "remanded for a reasoned order" when the order lacks reasons, and give the period the Court set.</p>
+
+<h3>2. Reasons and natural justice</h3>
+<ul>
+  <li><strong>Cryptic or unreasoned orders:</strong> Nos. 14, 42, 80 and 18.</li>
+  <li><strong>New grounds raised for the first time in the refusal order:</strong> Nos. 61 (s. 10(4)(c)), 97 (s. 10(5)), 45 (s. 3(d) first in the refusal) and 89 (s. 130(1)).</li>
+  <li><strong>Ignoring the applicant's submissions:</strong> Nos. 14 and 79.</li>
+</ul>
+
+<h3>3. Section 3(k) and novel hardware</h3>
+<p>Nos. 4 and 57 (Madras) hold that novel hardware is not required; the test is technical contribution or technical effect. No. 23 (Calcutta) relies on the older test. State both, and prefer the Madras formulation for current guidelines.</p>
+
+<h3>4. Inventive step must follow the five-step test</h3>
+<p>No. 22 requires the Controller to follow the Hoffmann-La Roche v. Cipla five-step test "directly or in essence", identify the skilled person and identify the inventive concept.</p>
+
+<h3>5. Section 16 divisional applications</h3>
+<ul>
+  <li>A divisional may be filed unilaterally by the applicant, even without a Controller's objection (No. 71).</li>
+  <li>It is sustainable only if the parent specification relates to more than one invention (No. 71).</li>
+  <li>The divisional is not limited to what was claimed in the parent; it must be supported by the entire specification as originally filed (No. 47, following Syngenta).</li>
+  <li>A PCT national phase divisional cannot be refused merely because its claims were modified, without reasons (No. 18).</li>
+</ul>
+
+<h3>6. Opposition and examination are separate</h3>
+<ul>
+  <li>A pre-grant opponent has no right of hearing in the examination process (No. 1).</li>
+  <li>The Controller becomes functus officio on signing the grant order; the date of the order is the date it is passed, not uploaded (No. 3).</li>
+  <li>In post-grant opposition the Controller must apply independent reasoning and not merely adopt the Opposition Board's recommendations (No. 79).</li>
+  <li>Substantial compliance with Rule 62(4) is enough; highlighting relied-on passages is not required (No. 15).</li>
+</ul>
+
+<h3>7. Amendments</h3>
+<ul>
+  <li>The Controller must decide the proposed amendments first and give reasons on whether scope is broadened (Nos. 80 and 9).</li>
+  <li>The claim label (method, system, product, process) is not the sole test under s. 59 (No. 9).</li>
+  <li>Claims may be amended at the appeal stage where the amendment does not broaden scope and is disclosed in the specification (No. 87).</li>
+</ul>
+
+<h3>8. Examination requests, review and appeal</h3>
+<ul>
+  <li>A clerical e-filing error can be corrected under s. 78; the applicant's intention not to abandon controls (No. 2).</li>
+  <li>An agent's mistake in counting the 31-month period should not defeat the application without evidence of abandonment (No. 20).</li>
+  <li>No appeal lies under s. 117A from a Controller's order in review under s. 77(1)(f) (No. 17).</li>
+  <li>Review under s. 114 and Order 47 requires an error apparent on the face of the record (No. 16).</li>
+</ul>
+
+<!-- ================= QUICK REFERENCE ================= -->
+<h2>Quick reference: case number to one-liner</h2>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>No.</th><th>Case</th><th>One-line takeaway</th></tr>
+  </thead>
+  <tbody>
+    <tr><td data-label="No.">1</td><td data-label="Case">Zydus Healthcare</td><td data-label="One-line takeaway">Pre-grant opponent has no hearing right in examination; no separate order needed for voluntary amendments before the FER.</td></tr>
+    <tr><td data-label="No.">2</td><td data-label="Case">Dr. Vishwanath Padmanabhan</td><td data-label="One-line takeaway">Wrong e-filing drop-down corrected under s. 78; application revived.</td></tr>
+    <tr><td data-label="No.">3</td><td data-label="Case">Vertex Pharmaceuticals</td><td data-label="One-line takeaway">Controller functus officio on signing grant; date of order is date passed, not uploaded.</td></tr>
+    <tr><td data-label="No.">4</td><td data-label="Case">Ab Initio Technology</td><td data-label="One-line takeaway">CRI allowed if it makes a technical contribution or has a technical effect, without novel hardware.</td></tr>
+    <tr><td data-label="No.">7</td><td data-label="Case">Amgen</td><td data-label="One-line takeaway">s. 3(e) requires synergy; prior art cannot be combined by hindsight; narrow claims allowed.</td></tr>
+    <tr><td data-label="No.">9</td><td data-label="Case">Andreas Gutzeit</td><td data-label="One-line takeaway">Failure to decide whether amendments broaden scope is a serious infirmity; claim label is not the sole test.</td></tr>
+    <tr><td data-label="No.">12</td><td data-label="Case">Astellas</td><td data-label="One-line takeaway">s. 3(b) ethical prohibition finding upheld; claims did not support the umbilical-cord limit.</td></tr>
+    <tr><td data-label="No.">14</td><td data-label="Case">Bionorica</td><td data-label="One-line takeaway">Cryptic, unreasoned order under s. 10(4)(b) remanded.</td></tr>
+    <tr><td data-label="No.">15</td><td data-label="Case">Bristol Myers Squibb</td><td data-label="One-line takeaway">Substantial compliance with Rule 62(4) is enough; new documents allowed.</td></tr>
+    <tr><td data-label="No.">16</td><td data-label="Case">Caleb Suresh Motupalli (review)</td><td data-label="One-line takeaway">No error apparent; review dismissed.</td></tr>
+    <tr><td data-label="No.">17</td><td data-label="Case">Caleb Suresh Motupalli (appeal)</td><td data-label="One-line takeaway">No appeal under s. 117A from a review order under s. 77(1)(f); specification failed enablement and 3(k).</td></tr>
+    <tr><td data-label="No.">18</td><td data-label="Case">Cyril Bath</td><td data-label="One-line takeaway">PCT national phase divisional refused without reasons; remanded.</td></tr>
+    <tr><td data-label="No.">20</td><td data-label="Case">Edward Charles Troppi Smythe</td><td data-label="One-line takeaway">Agent's mistake in counting the 31-month period did not show abandonment; application revived.</td></tr>
+    <tr><td data-label="No.">22</td><td data-label="Case">Emitec</td><td data-label="One-line takeaway">Controller must follow the five-step inventive-step test; identify skilled person and inventive concept.</td></tr>
+    <tr><td data-label="No.">23</td><td data-label="Case">Google</td><td data-label="One-line takeaway">No technical effect; administrative labelling on conventional device; appeal dismissed.</td></tr>
+    <tr><td data-label="No.">29</td><td data-label="Case">Jupeng Bio</td><td data-label="One-line takeaway">No reasons on s. 3(d); remanded.</td></tr>
+    <tr><td data-label="No.">39</td><td data-label="Case">Medilabo RFP</td><td data-label="One-line takeaway">Mentioning treatment does not make a composition a method of treatment; remanded.</td></tr>
+    <tr><td data-label="No.">42</td><td data-label="Case">Natural Medicine Institute</td><td data-label="One-line takeaway">Unreasoned refusal; applicant had combined the two approved claim sets; remanded.</td></tr>
+    <tr><td data-label="No.">45</td><td data-label="Case">Osaka University</td><td data-label="One-line takeaway">Prior art and known compound not specified in FER or hearing notice; remanded.</td></tr>
+    <tr><td data-label="No.">47</td><td data-label="Case">Pharmacyclics</td><td data-label="One-line takeaway">Divisional not limited to parent claims if supported by the whole specification as filed.</td></tr>
+    <tr><td data-label="No.">57</td><td data-label="Case">Syngene</td><td data-label="One-line takeaway">No novel hardware needed for CRI; remanded to a different officer.</td></tr>
+    <tr><td data-label="No.">61</td><td data-label="Case">Chinese University of Hong Kong</td><td data-label="One-line takeaway">New s. 10(4)(c) ground contravenes natural justice; s. 3(k) finding lacked analysis; remanded.</td></tr>
+    <tr><td data-label="No.">71</td><td data-label="Case">University College London</td><td data-label="One-line takeaway">Divisional may be filed unilaterally; parent must relate to more than one invention.</td></tr>
+    <tr><td data-label="No.">79</td><td data-label="Case">Bayer CropScience</td><td data-label="One-line takeaway">Controller must not merely adopt the Opposition Board's recommendations; revocation quashed.</td></tr>
+    <tr><td data-label="No.">80</td><td data-label="Case">BlackBerry</td><td data-label="One-line takeaway">Amendments rejected cryptically; Controller must decide amendments first.</td></tr>
+    <tr><td data-label="No.">87</td><td data-label="Case">Fresenius</td><td data-label="One-line takeaway">Narrowed claims taken on record at appeal stage; remanded for examination.</td></tr>
+    <tr><td data-label="No.">89</td><td data-label="Case">Luossavaara Kiirunavaara</td><td data-label="One-line takeaway">Double patenting requires inquiry into sameness across all applications; remanded.</td></tr>
+    <tr><td data-label="No.">97</td><td data-label="Case">Proprietect</td><td data-label="One-line takeaway">New s. 10(5) ground in final order not permissible; post-hearing amended claims ignored; remanded.</td></tr>
+    <tr><td data-label="No.">100</td><td data-label="Case">Ericsson</td><td data-label="One-line takeaway">Detailed reasoning on obviousness upheld; appeal dismissed.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= EXAM ANSWER SKELETON ================= -->
+<h2>Skeleton for a case-law answer</h2>
+<pre>CASE:      Name, citation, court, judge, date
+PROVISION: Section and rule
+FACTS:     One sentence (invention and objection)
+HOLDING:   The test, quoted or paraphrased, with paragraph number
+OUTCOME:   Allowed / dismissed / remanded, and the time fixed
+TAKEAWAY:  What the Controller or agent must do differently</pre>
+
+<h3>Model sentence</h3>
+<p>"In <em>Syngene International Ltd v. Assistant Controller</em> (Madras High Court, 26 August 2025), the Court held under sections 3(k) and 2(1)(j) that an invention cannot be rejected as a computer programme per se merely because novel hardware is not deployed, and remanded the application to a different officer for a speaking order within three months."</p>
+
+</body>
+</html>
