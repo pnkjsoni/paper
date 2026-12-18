@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Patent Law Cases — Provisions and Plain-English Summaries</title>
+<style>
+  :root{
+    --fg:#17222e;
+    --muted:#55626f;
+    --accent:#1d4fa8;
+    --line:#d5dce4;
+    --soft:#eef3f9;
+    --soft2:#e3ecfa;
+    --hook:#8a5a00;
+    --hook-soft:#fbf0d9;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0 auto;
+    padding:18px 16px 56px;
+    max-width:880px;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .kicker{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 8px;
+  }
+
+  h1{
+    font-size:1.5rem;
+    line-height:1.25;
+    margin:0 0 12px;
+    padding-bottom:14px;
+    border-bottom:3px solid var(--accent);
+    letter-spacing:-0.01em;
+  }
+
+  .lede{
+    margin:0 0 18px;
+    color:var(--muted);
+    font-size:0.96rem;
+  }
+
+  h2{
+    font-size:1.15rem;
+    line-height:1.35;
+    margin:32px 0 10px;
+    padding:9px 12px;
+    background:var(--soft);
+    border-left:5px solid var(--accent);
+    border-radius:4px;
+    letter-spacing:-0.005em;
+  }
+
+  .part{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:34px 0 0;
+  }
+  .part + h2{margin-top:4px;}
+
+  h3{
+    font-size:1.02rem;
+    line-height:1.4;
+    margin:26px 0 4px;
+  }
+
+  p{margin:0 0 13px;}
+  .sub{color:var(--muted);}
+
+  ul,ol{
+    margin:0 0 14px;
+    padding-left:22px;
+  }
+  ul ul{margin:7px 0 7px;padding-left:20px;}
+  li{margin:0 0 8px;}
+  li:last-child{margin-bottom:0;}
+
+  strong{font-weight:700;}
+
+  .cite{
+    display:block;
+    font-weight:400;
+    color:var(--muted);
+    font-size:0.82rem;
+    line-height:1.45;
+    margin-top:3px;
+  }
+
+  /* ---------- Case blocks ---------- */
+  .case{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px 4px;
+    margin:0 0 18px;
+    background:#fff;
+  }
+  .case h3{margin-top:0;}
+  .case p:last-child{margin-bottom:12px;}
+  .lbl{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:10.5px;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:700;
+    margin:0 0 2px;
+  }
+  .provisions{
+    background:var(--soft);
+    border-radius:6px;
+    padding:9px 12px;
+    margin:0 0 13px;
+    font-size:0.9rem;
+  }
+  .provisions p{margin:0;}
+  .remember{
+    border-left:3px solid var(--hook);
+    padding:2px 0 2px 11px;
+    margin:0 0 13px;
+    font-size:0.93rem;
+  }
+  .remember strong{color:var(--hook);}
+
+  /* ---------- Callouts ---------- */
+  .hook{
+    background:var(--hook-soft);
+    border-left:4px solid var(--hook);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+  .hook p{margin:0 0 9px;}
+  .hook p:last-child,.hook ul:last-child,.hook ol:last-child{margin-bottom:0;}
+  .hook p:first-child strong{
+    color:var(--hook);
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .hook ol,.hook ul{margin-bottom:9px;}
+
+  .note{
+    background:var(--soft);
+    border-left:4px solid var(--accent);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+
+  .warn{
+    background:#fdeeee;
+    border-left:4px solid #a83232;
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+  .warn p:last-child{margin-bottom:0;}
+
+  /* ---------- Tables ---------- */
+  .tbl-wrap{
+    width:100%;
+    margin:0 0 18px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .trap-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+  }
+  .trap-table th,
+  .trap-table td{
+    border-bottom:1px solid var(--line);
+    padding:10px 11px;
+    text-align:left;
+    vertical-align:top;
+  }
+  .trap-table thead th{
+    background:var(--accent);
+    color:#fff;
+    font-size:0.72rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-bottom:0;
+  }
+  .trap-table tbody tr:nth-child(even) td{background:#f7fafd;}
+  .trap-table tbody tr:last-child td{border-bottom:0;}
+  .trap-table td:first-child{font-weight:600;width:24%;}
+
+  /* ---------- Pre ---------- */
+  pre{
+    background:#f7f9fc;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px;
+    margin:0 0 18px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12.5px;
+    line-height:1.55;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+    overflow-x:auto;
+  }
+
+  /* ---------- Mobile stacked tables ---------- */
+  @media (max-width:720px){
+    body{padding:14px 13px 48px;}
+    h1{font-size:1.28rem;}
+    h2{font-size:1.06rem;margin-top:28px;}
+    .part{margin-top:30px;}
+
+    .tbl-wrap{border:0;background:transparent;overflow:visible;border-radius:0;}
+
+    .trap-table,
+    .trap-table tbody,
+    .trap-table tr,
+    .trap-table td{display:block;width:100%;}
+
+    .trap-table thead{display:none;}
+
+    .trap-table tr{
+      margin-bottom:14px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .trap-table tbody tr:nth-child(even) td{background:#fff;}
+    .trap-table tbody tr:last-child td{border-bottom:1px solid var(--line);}
+    .trap-table tbody tr:last-child td:last-child{border-bottom:0;}
+
+    .trap-table td{
+      border:0;
+      border-bottom:1px solid var(--line);
+      padding:11px 13px;
+      font-size:0.92rem;
+    }
+    .trap-table td:last-child{border-bottom:0;}
+
+    .trap-table td:first-child{
+      width:auto;
+      background:var(--soft2) !important;
+      font-weight:700;
+    }
+
+    .trap-table td::before{
+      content:attr(data-label);
+      display:block;
+      font-size:10px;
+      letter-spacing:.07em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:4px;
+    }
+
+    .trap-table td:first-child::before{color:#3c5a86;}
+
+    .case{padding:13px 13px 2px;}
+    pre{font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+
+<p class="kicker">Patent Agent Examination · Paper II · Case Law</p>
+<h1>Indian Patent Law Cases: Provisions and Plain-English Summaries</h1>
+<p class="lede">Twelve patent cases and one Supreme Court review decision. For each case: what the dispute was, what the court decided, the section it turns on, and the one line to remember it by. The write-ups follow the table.</p>
+
+<h2>How to use this page</h2>
+<p>For a case-law question, give the <strong>case name and court</strong>, the <strong>section</strong>, the <strong>holding in one sentence</strong>, and the <strong>outcome</strong>. Use the "Remember it as" line as your closing sentence. Where a case has a test with steps (Roche, Regents, Wobben), list the steps.</p>
+
+<div class="note"><strong>Source note:</strong> these are plain-language summaries for understanding, not legal advice. The author's notes on which uploads were and were not the named judgments are reproduced near the end.</div>
+
+<!-- ================= GLOSSARY ================= -->
+<h2>Plain-English glossary</h2>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Term</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Term">Patent</td>
+      <td data-label="Meaning">A monopoly of up to 20 years, given in exchange for publicly disclosing the invention.</td>
+    </tr>
+    <tr>
+      <td data-label="Term">Claims</td>
+      <td data-label="Meaning">The numbered paragraphs at the end of a patent that define exactly what is protected. The specification is the full description that supports the claims.</td>
+    </tr>
+    <tr>
+      <td data-label="Term">Prior art</td>
+      <td data-label="Meaning">Everything already publicly known before the patent application was filed.</td>
+    </tr>
+    <tr>
+      <td data-label="Term">Novelty and inventive step</td>
+      <td data-label="Meaning">The invention must be new (not already known) and not obvious to an expert in that field. Section 2(1)(j) defines an "invention" and section 2(1)(ja) defines "inventive step".</td>
+    </tr>
+    <tr>
+      <td data-label="Term">Controller</td>
+      <td data-label="Meaning">The Patent Office official who examines applications and decides oppositions. Appeals against the Controller's orders go to the High Court under section 117A (before 2021 they went to the IPAB, which has since been abolished).</td>
+    </tr>
+    <tr>
+      <td data-label="Term">Opposition vs. revocation</td>
+      <td data-label="Meaning">A pre-grant opposition (section 25(1)) is an objection before the patent is granted. A post-grant opposition (section 25(2)) must be filed within one year after grant. Revocation (section 64) is a request to cancel a patent that is already granted.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= AT A GLANCE ================= -->
+<h2>The cases at a glance</h2>
+<p class="sub">Twelve of the thirteen cases are about patent law and turn on a specific section of the Patents Act, 1970. Biswanath Prasad was decided under the older 1911 Act, whose principles carried over. The thirteenth, Kamlesh Verma, is about the Supreme Court's power to review its own judgments.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Case</th><th>Section(s) it turns on</th><th>In one line</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Case">Novartis v. Union of India (Supreme Court, 2013)</td>
+      <td data-label="Section(s)">Section 3(d); Section 2(1)(j), (ja)</td>
+      <td data-label="In one line">A new crystal form of a known cancer drug is not patentable unless it is shown to work significantly better as a medicine.</td>
+    </tr>
+    <tr>
+      <td data-label="Case">Biswanath Prasad v. Hindustan Metal (Supreme Court, 1978)</td>
+      <td data-label="Section(s)">Novelty and inventive step (decided under the older 1911 Act; today section 2(1)(j), (ja) and section 13(4))</td>
+      <td data-label="In one line">A small workshop-level tweak to something already known is not an invention, and getting a patent does not guarantee it is valid.</td>
+    </tr>
+    <tr>
+      <td data-label="Case">F. Hoffmann-La Roche v. Cipla (Delhi High Court Division Bench, 2015)</td>
+      <td data-label="Section(s)">Section 64(1)(f) (obviousness); infringement; Section 8</td>
+      <td data-label="In one line">A patent on a drug compound covers all its crystal forms, so Cipla's version infringed, and the patent was held valid.</td>
+    </tr>
+    <tr>
+      <td data-label="Case">Ferid Allani v. Union of India (Delhi High Court, 2019)</td>
+      <td data-label="Section(s)">Section 3(k)</td>
+      <td data-label="In one line">Software-related inventions are patentable if they produce a technical effect.</td>
+    </tr>
+    <tr>
+      <td data-label="Case">Microsoft Technology Licensing v. Assistant Controller (Delhi High Court, 2023 and 2024)</td>
+      <td data-label="Section(s)">Section 3(k)</td>
+      <td data-label="In one line">Using algorithms on an ordinary computer does not by itself make an invention "software per se".</td>
+    </tr>
+    <tr>
+      <td data-label="Case">Blackberry v. Assistant Controller (Delhi High Court, 2024)</td>
+      <td data-label="Section(s)">Section 3(k)</td>
+      <td data-label="In one line">A technical effect is not enough if the real contribution is just a sequence of if-then instructions (an algorithm).</td>
+    </tr>
+    <tr>
+      <td data-label="Case">Dr. Aloys Wobben v. Yogesh Mehra (Supreme Court, 2014)</td>
+      <td data-label="Section(s)">Sections 25(2), 64(1), 104, 2(1)(t)</td>
+      <td data-label="In one line">You cannot attack the same patent through two routes at once.</td>
+    </tr>
+    <tr>
+      <td data-label="Case">Regents of the University of California v. CGPDTM (Delhi High Court, 2024)</td>
+      <td data-label="Section(s)">Section 59(1)</td>
+      <td data-label="In one line">Claims can be amended during examination, but only within the limits of what was originally filed.</td>
+    </tr>
+    <tr>
+      <td data-label="Case">OpenTV v. Controller of Patents (Delhi High Court, 2023)</td>
+      <td data-label="Section(s)">Section 59; Section 3(k)</td>
+      <td data-label="In one line">Amendments can be made even at the appeal stage, but not if they widen the claims; business methods are barred outright.</td>
+    </tr>
+    <tr>
+      <td data-label="Case">Syngenta v. Controller of Patents (Delhi High Court Division Bench, 2023)</td>
+      <td data-label="Section(s)">Section 16(1)</td>
+      <td data-label="In one line">A divisional (split-off) application is allowed if several inventions are disclosed in the original specification.</td>
+    </tr>
+    <tr>
+      <td data-label="Case">FMC Corporation v. Controller of Patents (Delhi High Court, 2022)</td>
+      <td data-label="Section(s)">Section 15; Rule 28(7); Section 117A</td>
+      <td data-label="In one line">The Controller must give a reasoned order even when the applicant has caused delay.</td>
+    </tr>
+    <tr>
+      <td data-label="Case">Cipla v. Union of India (Supreme Court, 2012)</td>
+      <td data-label="Section(s)">Section 25(3)(b), 25(4); Rules 56(4), 62</td>
+      <td data-label="In one line">In a post-grant opposition, both sides must get a copy of the Opposition Board's report before the Controller decides.</td>
+    </tr>
+    <tr>
+      <td data-label="Case">Kamlesh Verma v. Mayawati (Supreme Court, 2013)</td>
+      <td data-label="Section(s)">Not the Patents Act: Article 137 of the Constitution; Order 47 Rule 1 of the Code of Civil Procedure</td>
+      <td data-label="In one line">A review is not a second appeal; it is allowed only for a clear error, new evidence or an equally strong reason.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= HIGH PRIORITY ================= -->
+<p class="part">Part 1</p>
+<h2>High-priority cases</h2>
+
+<div class="case">
+  <h3>1. Novartis v. Union of India
+    <span class="cite">Supreme Court · 1 April 2013 · Section 3(d); Section 2(1)(j), (ja)</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>Novartis sells the leukaemia drug Glivec. Its base ingredient, imatinib, and the salt form imatinib mesylate were already known from an earlier patent (the Zimmermann patent). Novartis applied in 1998 for a patent on one particular crystal form of imatinib mesylate (the "beta crystalline form"), saying it was better, for instance that the body absorbed about 30% more of it. The Patent Office, the IPAB and then the Supreme Court all refused.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Court held that the beta form was a new form of a known substance, so Novartis had to prove it worked significantly better as a medicine. It said "efficacy" for a drug means <strong>therapeutic efficacy</strong>, that is, how well it treats the disease. Easier handling, better stability and lower moisture absorption are useful, but they do not count. The 30% absorption claim was only an assertion; there was no research data showing that it improved treatment. The Court also said that this ruling does not ban all small improvements to drugs: a new form can still be patented if it is shown to be significantly better in therapeutic effect.</p>
+
+  <div class="provisions">
+    <p><strong>Relevant section:</strong> section 3(d) says that a new form of a known substance is not an invention unless it enhances the known efficacy. Its Explanation treats salts, esters, polymorphs (crystal forms), isomers, combinations and similar derivatives as the same substance unless they differ significantly in properties with regard to efficacy. The Court read it together with section 2(1)(j) and (ja), which define invention and inventive step, and held that the product failed both tests.</p>
+  </div>
+
+  <p class="remember"><strong>Remember it as:</strong> section 3(d) is India's guard against "evergreening", meaning small tweaks used to extend a monopoly on a drug.</p>
+</div>
+
+<div class="case">
+  <h3>2. Biswanath Prasad Radhey Shyam v. Hindustan Metal Industries
+    <span class="cite">Supreme Court · 13 December 1978 · Novelty and inventive step (1911 Act principles)</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>Hindustan Metal Industries patented a method of holding brass and German-silver utensils on a lathe while they were worked, by adding a tailstock that presses the utensil in place from the other end, instead of the older practice of sticking them down with lac cement or gripping them in a chuck, which risked the utensils flying off. It sued Biswanath Prasad for infringement. Biswanath Prasad said the patent should be cancelled because the method was neither new nor inventive. The High Court's Division Bench upheld the patent.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Supreme Court reversed that decision and held the patent invalid. It held that the method was only an old technique applied with a slight change, a <strong>"workshop improvement"</strong>, and that this is not enough. To be patentable, an improvement on something known must itself show inventiveness and produce a new result or a better or cheaper article. Simply putting known things together, without any inventive effort, does not qualify.</p>
+  <p>The Court also gave two broad tests. First, if the method was already publicly known or used in the country, it is not new. Second, the alleged invention must not be an obvious or natural suggestion from what was already known. It added that a patent being granted does not guarantee that it is valid, because validity can still be challenged in the High Court.</p>
+
+  <div class="provisions">
+    <p><strong>Relevant sections:</strong> the case was decided under the older Patents and Designs Act, 1911, but its principles are carried into the 1970 Act. Section 2(1)(j) and (ja) define an invention and an inventive step, and section 13(4) (which the Court itself cites) says that examination or grant does not guarantee validity.</p>
+  </div>
+
+  <p class="remember"><strong>Remember it as:</strong> the classic Indian authority on novelty and obviousness, and the source of the "mere workshop improvement" idea.</p>
+</div>
+
+<div class="case">
+  <h3>3. F. Hoffmann-La Roche v. Cipla
+    <span class="cite">Delhi High Court Division Bench · 27 November 2015 · Section 64(1)(f); infringement; Section 8; Section 3(d)</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>Roche held patent IN 196774, granted in 2007, on the lung-cancer drug compound erlotinib hydrochloride, sold as Tarceva. Cipla launched a cheaper generic, Erlocip. Cipla argued that Erlocip is only one crystal form (Polymorph B) of erlotinib, and that Roche's separate application for Polymorph B had been refused. It also argued that Roche's patent was obvious. A single judge in 2012 upheld the patent's validity but found no infringement.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Division Bench reversed on infringement. It said you test infringement by comparing <strong>each element of the patent's claim with the accused product</strong>, not by comparing the patentee's product with the accused product. Roche's claim covers erlotinib hydrochloride itself, so every crystal form of it falls inside the patent, including Cipla's.</p>
+  <p>On obviousness, the Court set out a step-by-step test: identify the ordinary person skilled in the field, identify the inventive concept, take the common knowledge at the filing date, find the differences from the earlier art, and ask whether those differences would have been obvious. Cipla failed that test. Its expert was not a medicinal chemist, so he did not count as the person skilled in the field. Cipla's argument that Roche had failed to disclose its foreign applications (section 8) also failed.</p>
+  <p>Because the patent was about to expire in March 2016, the Court refused an injunction but ordered Cipla to account for its sales so that damages could be calculated. In 2017 the parties settled and the Supreme Court allowed Cipla to withdraw its appeal.</p>
+
+  <div class="provisions">
+    <p><strong>Relevant sections:</strong> section 64(1)(f) (a patent can be revoked if it is obvious or lacks inventive step), section 8 (duty to disclose foreign applications), section 3(d) (which mattered because the separate Polymorph B application was refused for lack of enhanced efficacy) and the patentee's infringement rights.</p>
+  </div>
+
+  <p class="remember"><strong>Remember it as:</strong> a basic compound patent covers all its forms, and the infringement test starts from the patent claim.</p>
+</div>
+
+<div class="case">
+  <h3>4. Ferid Allani v. Union of India
+    <span class="cite">Delhi High Court · 12 December 2019 · Section 3(k)</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>Ferid Allani applied in 2002 for a patent on a method and device for accessing information and services on the web. The Patent Office refused it as a computer programme and as non-inventive, and the IPAB upheld the refusal.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The High Court held that section 3(k) does not exclude every software-related invention. Parliament added the words <strong>"per se"</strong> in 2002 so that inventions merely based on a computer programme would not be automatically refused. The question to ask is whether the invention shows a <strong>technical effect or technical contribution</strong>. If it does, it can be patented even if it runs on software. The Court sent the application back to the Patent Office to be re-examined on that basis.</p>
+  <p>After the Controller refused it again, the IPAB on 20 July 2020 set that refusal aside and allowed the application, noting that almost 20 years had passed and that the patent was about to expire.</p>
+
+  <div class="provisions">
+    <p><strong>Relevant section:</strong> section 3(k): "a mathematical or business method or a computer programme per se or algorithms" is not an invention.</p>
+  </div>
+
+  <p class="remember"><strong>Remember it as:</strong> the case that opened the door for software inventions in India.</p>
+</div>
+
+<div class="case">
+  <h3>5. Microsoft Technology Licensing v. Assistant Controller of Patents
+    <span class="cite">Delhi High Court · 2023 and 2024 · Section 3(k), read with the 2017 CRI Guidelines</span></h3>
+
+  <p class="sub">Two Delhi High Court decisions share this name; both build on Ferid Allani.</p>
+
+  <p class="lbl">2023 (15 May)</p>
+  <p>Microsoft's application was for a method of authenticating a user for sub-locations within a network location. The Controller refused it as a set of algorithms carried out in a fixed sequence. The Court said that an invention is not a "computer programme per se" just because it uses algorithms and computer instructions. If it runs on an ordinary computer but produces a technical effect that improves how the system works, it cannot be refused on that ground. Here the solution stopped users from reaching other sub-locations without permission, which went beyond the user-interface level. The Court set aside the refusal and sent the application back for re-examination.</p>
+
+  <p class="lbl">2024 (16 April)</p>
+  <p>The application was for lossless compression of digital media using "lapped transforms". The Controller had insisted on novel hardware, applying older 2016 guidelines. The Court said that requirement has no basis in law, because the 2017 Computer-Related Inventions (CRI) Guidelines removed it. To pass section 3(k), the invention must give a specific, credible technical effect beyond ordinary computing. Here the method made the processor and storage buffer compress data more efficiently, so the Court allowed the appeal and directed that the patent be granted.</p>
+
+  <p class="remember"><strong>Remember it as:</strong> a software invention does not need special hardware; it needs a real technical effect.</p>
+</div>
+
+<!-- ================= MEDIUM PRIORITY ================= -->
+<p class="part">Part 2</p>
+<h2>Medium-priority cases</h2>
+
+<div class="case">
+  <h3>6. Blackberry v. Assistant Controller of Patents
+    <span class="cite">Delhi High Court · 30 August 2024 · Section 3(k)</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>Blackberry applied for a patent on a system for administering a mobile wireless client that connects to more than one wireless server, using policies and configuration data to decide which server's settings apply when they conflict. The Controller refused it under section 3(k) and added that the invention needed inventive hardware.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Court dismissed the appeal, but not for the Controller's reason. It said that demanding inventive hardware was wrong in law, in line with Ferid Allani and Microsoft. The invention still failed because its technical contribution came entirely from an <strong>algorithm</strong>: a chain of conditional ("if this, then that") steps that detect configuration data, evaluate policies and resolve conflicts, and so regulate how data flows.</p>
+  <p>The Court said that if an invention is only a set of instructions or policies that decide the flow of data, without any substantial change in the hardware, it cannot be patented in India. If an algorithm is turned into software that produces a real technical effect, the software test can apply, but then the inventive feature must be the implementation and not the algorithm itself. The Court also said that European decisions allowing such inventions are of limited use, because Europe's rule says "as such" and India's wording differs.</p>
+
+  <div class="provisions">
+    <p><strong>Relevant section:</strong> section 3(k) (mathematical or business method, computer programme per se, or algorithms).</p>
+  </div>
+
+  <p class="lbl">Also note</p>
+  <p>On the same day the same judge allowed a different Blackberry appeal (automatic selection of media files, C.A. 318/2022), because it made the device's handling of media files more efficient, which was a concrete technical effect. A third Blackberry appeal, on colour-coded messaging, was dismissed in April 2026 for obviousness and under section 3(k). So the same applicant can win or lose, depending on whether the real contribution is a hardware-level technical effect or only an algorithm.</p>
+
+  <p class="remember"><strong>Remember it as:</strong> a technical effect is required, but an algorithm that only manages information flow still falls under section 3(k).</p>
+</div>
+
+<div class="case">
+  <h3>7. Dr. Aloys Wobben v. Yogesh Mehra
+    <span class="cite">Supreme Court · 2 June 2014 · Sections 25(2), 64(1), 104, 2(1)(t)</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>Dr. Wobben, founder of the wind-turbine group Enercon, owns Indian patents. His Indian joint venture with Yogesh and Ajay Mehra (Enercon India) broke down when the licence ended in 2008. Enercon India and the Mehras then went after the patents on two fronts: revocation petitions before the IPAB, and, once Dr. Wobben sued for infringement in the Delhi High Court, counter-claims in those suits asking the court to revoke the same patents.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Supreme Court said you cannot run both routes for the same purpose. Section 64(1) offers separate ways to seek revocation, linked by the word "or", so a person must choose one. The Court set out three rules:</p>
+  <ol>
+    <li>If someone has already filed a post-grant opposition under section 25(2), they cannot later file a revocation petition or counter-claim against that patent.</li>
+    <li>If a revocation petition was filed before the infringement suit, it continues and the counter-claim cannot.</li>
+    <li>If the counter-claim was filed first, it continues and a later revocation petition cannot.</li>
+  </ol>
+  <p>The parties can, however, agree by consent on one forum, and the consent order sending the suits to the High Court was upheld. The Court also said that a <strong>"person interested"</strong> is someone with a direct, present and tangible interest, for instance someone working in the same field.</p>
+
+  <div class="provisions">
+    <p><strong>Relevant sections:</strong> section 25(2) (post-grant opposition within one year of grant), section 64(1) (revocation, by petition or counter-claim), section 104 (counter-claims go to the High Court) and section 2(1)(t) ("person interested").</p>
+  </div>
+
+  <p class="remember"><strong>Remember it as:</strong> one patent, one challenge. Since the IPAB was abolished in 2021, revocation petitions now go to the High Court, but the case is still relied on in Delhi High Court proceedings (for example, a 2025 order records a party relying on it).</p>
+</div>
+
+<div class="case">
+  <h3>8. The Regents of the University of California v. CGPDTM
+    <span class="cite">Delhi High Court · 5 February 2024 · Section 59(1)</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>The University applied for a patent connected with blocking inflammatory proteases using theta-defensin drugs. Its original claim was for a method of marketing a drug composition. To answer the Patent Office's objections it amended the claim to a method of testing the drug, and later went back to a marketing claim with a proviso excluding transactions in goods or services. The Controller refused the application, saying the amendments broke section 59.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Court set aside the refusal and sent the application back to the Patent Office. It said an amendment is allowed if it passes three checks: it only incorporates actual facts, it adds nothing not already disclosed, and the amended claim stays within the scope of the original claim. On that basis it held three things to be permitted:</p>
+  <ul>
+    <li>Going back from an amended claim to the original claim is allowed.</li>
+    <li>Pulling features from the dependent claims into the main claim is allowed, because dependent claims only add narrowing detail.</li>
+    <li>A disclaimer that restates what the original claims and specification already disclosed is also allowed.</li>
+  </ul>
+
+  <div class="provisions">
+    <p><strong>Relevant section:</strong> section 59(1): amendments may be made only by way of disclaimer, correction or explanation, and an amendment is not allowed if it adds matter not in substance disclosed before, or makes a claim that does not fall wholly within the scope of the claims before the amendment.</p>
+  </div>
+
+  <p class="remember"><strong>Remember it as:</strong> you may reshape your claims during examination, but only inside the boundaries of what you originally filed.</p>
+</div>
+
+<div class="case">
+  <h3>9. OpenTV v. Controller of Patents
+    <span class="cite">Delhi High Court · 11 May 2023 · Section 59; Section 3(k); Section 15</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>OpenTV applied for a patent on a system and method for giving a media item (for example, a film or an interactive application) to another person as a gift, with the sender selecting the version and the recipient on one screen. The Controller refused it for two reasons: the amended claims did not meet section 59, and the invention was a business method under section 3(k).</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Court answered two questions.</p>
+  <ul>
+    <li><strong>Can claims be amended at the appeal stage?</strong> Yes. Nothing in the Act bars it, and the High Court hearing an appeal has the same powers as the Controller under section 15. But the amendment must still satisfy section 59. OpenTV had changed method claims into system claims. That widened the claims beyond the originally filed ones, so the amendment was refused.</li>
+    <li><strong>Is it a business method?</strong> Yes. The Court pointed out that in India the words "per se" qualify only "computer programme", not "business method". So the bar on business methods is absolute, and arguing technical effect does not help. The test is whether the application addresses a business problem and offers a solution to it. A method of giving media as a gift is a method of selling, so it was barred.</li>
+  </ul>
+  <p>The appeal was dismissed. The judge also said the government should re-look at the section 3(k) exclusions in view of growing innovation, for example in start-ups and AI.</p>
+
+  <p class="remember"><strong>Remember it as:</strong> a claim can be amended even on appeal, but only narrower and never wider; and software that merely automates a business method is still a business method.</p>
+</div>
+
+<div class="case">
+  <h3>10. Syngenta v. Controller of Patents
+    <span class="cite">Delhi High Court Division Bench · 13 October 2023 · Section 16(1)</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>An applicant can file a "divisional" application, which splits a separate invention out of the original ("parent") application and keeps the parent's filing date. Syngenta filed a divisional claiming one of three preferred combinations that its parent specification described but did not claim. The Controller refused it because the parent's claims did not show "more than one invention" and the Controller had not objected to that. The earlier Delhi decision in <em>Boehringer Ingelheim</em> supported that approach. The single judge doubted it and referred two questions to a Division Bench.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Division Bench answered both questions in the applicant's favour. First, section 16 makes no distinction between a divisional that the applicant files on its own and one filed to answer the Controller's objection. Second, the several inventions only need to be <strong>disclosed in the provisional or complete specification</strong>; they do not have to be claimed in the parent. The rule "what is not claimed is disclaimed" belongs to infringement analysis and does not apply to drafting claims or filing divisionals. <em>Boehringer Ingelheim</em> was overruled, and the matter went back to the single judge.</p>
+
+  <div class="provisions">
+    <p><strong>Relevant section:</strong> section 16(1): an applicant may, before the patent is granted, if it so desires or to remedy the Controller's objection that the claims relate to more than one invention, file a further application for an invention disclosed in the specification already filed.</p>
+  </div>
+
+  <p class="remember"><strong>Remember it as:</strong> if an invention is described in the original specification, it can be split off into a divisional, even if the parent never claimed it.</p>
+</div>
+
+<div class="case">
+  <h3>11. FMC Corporation v. Controller of Patents
+    <span class="cite">Delhi High Court · 19 October 2022 · Section 15; Rule 28(7); Sections 77(1)(f) and (g); Section 117A</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>FMC applied for a patent on "herbicidal mixtures" with 13 claims. The Patent Office's First Examination Report (FER) of March 2021 objected to lack of inventive step, to non-patentability under sections 3(d) and 3(h), and to lack of clarity. It also said FMC had not shown that the mixtures were more effective than the prior art ("efficacy" data). FMC replied by cutting its claims to five. After a hearing on 23 March 2022, FMC did not file its written submissions within the time allowed. One extension was granted, a second was refused, and on 10 May 2022 the Assistant Controller refused the application in a single paragraph. FMC then sought a review and cut its claims to one, and appealed.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Court put most of the blame for the delay on FMC: efficacy data should have come with the reply to the FER, not after the hearing. It also explained the purpose of Rule 28(7), which gives 15 days after a hearing to file written submissions. That filing is meant to record what was argued and to close the matter, not to reopen the whole debate. Narrowing claims should normally be done before the hearing.</p>
+  <p>But the Court also said the Controller had a duty to consider the FER, the reply and the oral submissions and to give a reasoned order, and one paragraph was not enough. Because patent rights are valuable, it sent the matter back to the Controller to decide on the single amended claim, with no fresh hearing, within two months, and on payment of <strong>Rs 1,00,000 in costs</strong>.</p>
+
+  <div class="provisions">
+    <p><strong>Relevant provisions:</strong> section 15 (the Controller refuses or requires amendment of an application), Rule 28(7) of the Patents Rules, 2003 (written submissions within 15 days of a hearing), section 77(1)(f) and (g) (the Controller's review powers) and section 117A (appeal to the High Court).</p>
+  </div>
+
+  <div class="warn"><strong>Note on the list:</strong> the list describes this case as "examination and opposition". The judgment is about examination and procedure only; it has no opposition proceeding in it.</div>
+
+  <p class="remember"><strong>Remember it as:</strong> applicants must put their evidence in early, and the Patent Office must still explain its reasons.</p>
+</div>
+
+<div class="case">
+  <h3>12. Cipla v. Union of India
+    <span class="cite">Supreme Court · 27 November 2012 · Section 25(3)(b), 25(4); Rules 56(4), 62</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>Cipla filed a post-grant opposition under section 25(2) against a patent held by Sugen Inc. and Pharmacia &amp; Upjohn. Under the Act, an "Opposition Board" of experts examines the opposition and sends a recommendation, with reasons, to the Controller. The Controller then decides after hearing both sides. Here the Controller relied on the Board's recommendation and passed an order on 24 September 2012 without giving either side a copy of it.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Supreme Court said the Act and Rules do not expressly require the Board's report to be given to the parties. But the report carries "considerable relevance" when the Controller decides. Without knowing the Board's reasons, the parties cannot argue effectively for or against them. So the principles of natural justice (a fair hearing) must be read into the provisions, and a <strong>copy must be given to the parties before the Controller decides</strong>. The recommendation does not bind the Controller; it is something the Controller must weigh and then decide with reasons.</p>
+  <p>The Court set aside the Controller's order and the related Delhi High Court orders. It sent the matter back to the Controller to decide afresh within one month, after both sides had received the report and been heard. It gave no view on the merits.</p>
+
+  <div class="provisions">
+    <p><strong>Relevant provisions:</strong> section 25(3)(b) (the Opposition Board), section 25(4) (the Controller decides after receiving the Board's recommendation and hearing both sides), and Rules 56(4) and 62 of the Patents Rules.</p>
+  </div>
+
+  <div class="note"><strong>A note on the upload:</strong> the file 44262.pdf is a different Supreme Court case, <em>Union of India v. Cipla</em>, decided in 2016, about the price control of drugs under the Drugs (Prices Control) Order. It is not about patents, so it is not used here.</div>
+
+  <p class="remember"><strong>Remember it as:</strong> both sides in a patent opposition get to see the expert board's report before the Controller decides.</p>
+</div>
+
+<div class="case">
+  <h3>13. Kamlesh Verma v. Mayawati
+    <span class="cite">Supreme Court · 8 August 2013 · Article 137 of the Constitution; Order 47 Rule 1 CPC</span></h3>
+
+  <p class="lbl">The dispute</p>
+  <p>In July 2012 the Supreme Court quashed an FIR against former Uttar Pradesh Chief Minister Mayawati in a disproportionate-assets case. Kamlesh Verma, who had intervened in that case, asked the Court to review the decision.</p>
+
+  <p class="lbl">What the court decided</p>
+  <p>The Court refused. It explained that a review is not an appeal and is not a second chance to argue the same case. It lists what is and is not allowed.</p>
+  <ul>
+    <li><strong>Review is allowed</strong> when there is new and important evidence that could not have been produced earlier despite due diligence, when there is a mistake or error apparent on the face of the record, or when there is another sufficient reason that is at least similar to those two.</li>
+    <li><strong>Review is not allowed</strong> to repeat old arguments, to rehear the case, to reappreciate evidence, to argue that another view is possible, to correct an error that has to be dug out by a long process of reasoning, or to correct a minor mistake of no consequence.</li>
+  </ul>
+
+  <div class="provisions">
+    <p><strong>Relevant provisions:</strong> this case is not about the Patents Act. It rests on Article 137 of the Constitution (the Supreme Court's power to review its own judgments), Order 47 Rule 1 of the Code of Civil Procedure and the Supreme Court Rules. The Act gives the Controller review powers of its own (section 77(1)(f), which FMC used in case 11), and <em>Kamlesh Verma</em> is the standard Supreme Court statement of how narrowly review powers are read.</p>
+  </div>
+
+  <div class="note"><strong>A note on the upload:</strong> the file 35383_2017_Judgement_09-Jul-2018.pdf is a later Supreme Court review decision, <em>Mukesh v. State (NCT of Delhi)</em> (the Delhi gang-rape case review). It applies the same Article 137 principles, cites <em>Kamlesh Verma</em>, and rejects the review.</div>
+
+  <p class="remember"><strong>Remember it as:</strong> review is for a clear error, not for re-arguing the case.</p>
+</div>
+
+<!-- ================= SOURCES ================= -->
+<h2>Sources and notes on the uploads</h2>
+<p>Seven of the fourteen uploads are not the exact judgment named on the list, so for those cases the author also used the court texts and summaries linked in the original document. This table says which upload is which.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Upload</th><th>What it actually is</th><th>Used for case</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Upload">MANU-SC-0281-2013-JUD</td>
+      <td data-label="What it is">Supreme Court judgment in Novartis</td>
+      <td data-label="Used for">1</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">4915.pdf</td>
+      <td data-label="What it is">Supreme Court judgment in Biswanath Prasad</td>
+      <td data-label="Used for">2</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">F. Hoffmann-La Roche v. Cipla (JudicateMe)</td>
+      <td data-label="What it is">A third-party case analysis, not the judgment itself</td>
+      <td data-label="Used for">3</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">Ferid-Allani-20.07.2020</td>
+      <td data-label="What it is">The IPAB order of July 2020 that came after the High Court sent the case back; not the 2019 High Court judgment</td>
+      <td data-label="Used for">4</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">caf7493f-...</td>
+      <td data-label="What it is">Delhi High Court judgment in Microsoft, 16 April 2024</td>
+      <td data-label="Used for">5</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">e4eba353-...</td>
+      <td data-label="What it is">Delhi High Court judgment in Blackberry, 30 August 2024</td>
+      <td data-label="Used for">6</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">high_court_order.pdf</td>
+      <td data-label="What it is">A 17 July 2025 adjournment order in Wobben suits; no reasoning</td>
+      <td data-label="Used for">7 (not used)</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">regents-university-california.pdf</td>
+      <td data-label="What it is">A different Regents appeal, decided 21 February 2025, on a Salmonella vaccine</td>
+      <td data-label="Used for">8 (noted)</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">PMS11052023CAP142021</td>
+      <td data-label="What it is">Delhi High Court judgment in OpenTV</td>
+      <td data-label="Used for">9</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">YVA13102023CAP4712022</td>
+      <td data-label="What it is">Delhi High Court Division Bench judgment in Syngenta</td>
+      <td data-label="Used for">10</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">PMS19102022CAP4822022</td>
+      <td data-label="What it is">Delhi High Court judgment in FMC</td>
+      <td data-label="Used for">11</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">44262.pdf</td>
+      <td data-label="What it is"><em>Union of India v. Cipla</em> (2016), on drug price control; not a patent case</td>
+      <td data-label="Used for">12 (not used)</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">35383_2017_Judgement_09-Jul-2018</td>
+      <td data-label="What it is"><em>Mukesh v. State (NCT of Delhi)</em>, a review decision that applies Kamlesh Verma</td>
+      <td data-label="Used for">13 (noted)</td>
+    </tr>
+    <tr>
+      <td data-label="Upload">Natco-v-Bayer.pdf</td>
+      <td data-label="What it is"><em>Bayer Corporation v. Union of India</em>, Bombay High Court, on a compulsory licence granted to Natco; not on the list</td>
+      <td data-label="Used for">none</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Other pages relied on</h3>
+<ul>
+  <li>Wobben v. Mehra, Supreme Court judgment.</li>
+  <li>Cipla v. Union of India (2012), Supreme Court order.</li>
+  <li>Kamlesh Verma v. Mayawati, Supreme Court judgment.</li>
+  <li>Anand and Anand note on the Regents (2024) judgment.</li>
+</ul>
+
+<div class="warn">
+  <p><strong>Less certain points.</strong> The following came from search-result summaries only and were not checked against the full judgments:</p>
+  <ul>
+    <li>Roche v. Cipla Division Bench judgment, the 2012 single-judge result, and the 2017 Supreme Court withdrawal.</li>
+    <li>Ferid Allani, Delhi High Court (2019).</li>
+    <li>Microsoft (2023), SCC Online and Taxscan.</li>
+    <li>Blackberry, Lakshmikumaran and Sridharan and Bar and Bench.</li>
+    <li>OpenTV, LiveLaw.</li>
+    <li>Syngenta, Kan and Krishme.</li>
+  </ul>
+  <p>The 5 February 2024 date for the Regents section 59 judgment is as reported by commentators, not checked against the judgment.</p>
+</div>
+
+<!-- ================= EXAM SKELETON ================= -->
+<h2>Skeleton for a case-law answer</h2>
+<pre>CASE:      Name, court, date
+PROVISION: Section and rule (e.g. s. 3(d) read with s. 2(1)(j), (ja))
+FACTS:     One sentence (the invention and the objection)
+HOLDING:   The test in one sentence, with the key phrase
+OUTCOME:   Allowed / dismissed / remanded, with the time fixed
+REMEMBER:  The one-line takeaway</pre>
+
+<h3>Model sentence</h3>
+<p>"In <em>F. Hoffmann-La Roche v. Cipla</em> (Delhi High Court Division Bench, 27 November 2015), the Court held under section 64(1)(f) that infringement is tested by comparing each element of the patent's claim with the accused product, and that a claim to erlotinib hydrochloride covers every crystal form of it, including Cipla's Polymorph B."</p>
+
+<!-- ================= QUICK RECALL ================= -->
+<h2>Quick recall: one line per case</h2>
+<ol>
+  <li><strong>Novartis:</strong> section 3(d) requires enhanced <em>therapeutic</em> efficacy; 30% absorption is not enough without data.</li>
+  <li><strong>Biswanath Prasad:</strong> a mere workshop improvement is not an invention; grant does not guarantee validity.</li>
+  <li><strong>Roche v. Cipla:</strong> a compound claim covers all its forms; compare the claim with the accused product; five-step obviousness test.</li>
+  <li><strong>Ferid Allani:</strong> "per se" means software with a technical effect is patentable.</li>
+  <li><strong>Microsoft:</strong> no novel hardware needed; a specific, credible technical effect is enough.</li>
+  <li><strong>Blackberry:</strong> an algorithm that only manages information flow is still excluded.</li>
+  <li><strong>Wobben:</strong> one patent, one challenge; post-grant opposition bars a later revocation petition or counter-claim.</li>
+  <li><strong>Regents:</strong> amendments allowed if they add nothing new and stay within the original claim scope.</li>
+  <li><strong>OpenTV:</strong> amendment at appeal is allowed but must not widen; business methods are barred outright.</li>
+  <li><strong>Syngenta:</strong> a divisional needs disclosure, not a claim, in the parent.</li>
+  <li><strong>FMC:</strong> the Controller must give reasons; evidence goes in with the FER reply; costs of Rs 1,00,000.</li>
+  <li><strong>Cipla (2012):</strong> both sides must receive the Opposition Board's report before the Controller decides.</li>
+  <li><strong>Kamlesh Verma:</strong> review is for a clear error, not a second appeal.</li>
+</ol>
+
+</body>
+</html>
