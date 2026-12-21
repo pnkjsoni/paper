@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeline: Patents and Designs — Paper II Revision</title>
+<style>
+  :root{
+    --fg:#17222e;
+    --muted:#55626f;
+    --accent:#1d4fa8;
+    --line:#d5dce4;
+    --soft:#eef3f9;
+    --soft2:#e3ecfa;
+    --hook:#8a5a00;
+    --hook-soft:#fbf0d9;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0 auto;
+    padding:18px 16px 56px;
+    max-width:880px;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .kicker{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 8px;
+  }
+
+  h1{
+    font-size:1.5rem;
+    line-height:1.25;
+    margin:0 0 12px;
+    padding-bottom:14px;
+    border-bottom:3px solid var(--accent);
+    letter-spacing:-0.01em;
+  }
+
+  .lede{
+    margin:0 0 18px;
+    color:var(--muted);
+    font-size:0.96rem;
+  }
+
+  h2{
+    font-size:1.15rem;
+    line-height:1.35;
+    margin:32px 0 10px;
+    padding:9px 12px;
+    background:var(--soft);
+    border-left:5px solid var(--accent);
+    border-radius:4px;
+    letter-spacing:-0.005em;
+  }
+
+  .part{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:34px 0 0;
+  }
+  .part + h2{margin-top:4px;}
+
+  h3{
+    font-size:1.02rem;
+    line-height:1.4;
+    margin:24px 0 8px;
+  }
+
+  p{margin:0 0 13px;}
+  .sub{color:var(--muted);}
+
+  ul,ol{
+    margin:0 0 14px;
+    padding-left:22px;
+  }
+  ul ul{margin:7px 0 7px;padding-left:20px;}
+  li{margin:0 0 8px;}
+  li:last-child{margin-bottom:0;}
+
+  strong{font-weight:700;}
+
+  /* ---------- Callouts ---------- */
+  .hook{
+    background:var(--hook-soft);
+    border-left:4px solid var(--hook);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+  .hook p{margin:0 0 9px;}
+  .hook p:last-child,.hook ul:last-child,.hook ol:last-child{margin-bottom:0;}
+  .hook p:first-child strong{
+    color:var(--hook);
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+
+  .note{
+    background:var(--soft);
+    border-left:4px solid var(--accent);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+
+  /* ---------- Tables ---------- */
+  .tbl-wrap{
+    width:100%;
+    margin:0 0 18px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .trap-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+  }
+  .trap-table th,
+  .trap-table td{
+    border-bottom:1px solid var(--line);
+    padding:10px 11px;
+    text-align:left;
+    vertical-align:top;
+  }
+  .trap-table thead th{
+    background:var(--accent);
+    color:#fff;
+    font-size:0.72rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-bottom:0;
+  }
+  .trap-table tbody tr:nth-child(even) td{background:#f7fafd;}
+  .trap-table tbody tr:last-child td{border-bottom:0;}
+  .trap-table td:first-child{font-weight:600;width:24%;}
+
+  /* ---------- Pre ---------- */
+  pre{
+    background:#f7f9fc;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px;
+    margin:0 0 18px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12.5px;
+    line-height:1.55;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+    overflow-x:auto;
+  }
+
+  /* ---------- Mobile stacked tables ---------- */
+  @media (max-width:720px){
+    body{padding:14px 13px 48px;}
+    h1{font-size:1.28rem;}
+    h2{font-size:1.06rem;margin-top:28px;}
+    .part{margin-top:30px;}
+
+    .tbl-wrap{border:0;background:transparent;overflow:visible;border-radius:0;}
+
+    .trap-table,
+    .trap-table tbody,
+    .trap-table tr,
+    .trap-table td{display:block;width:100%;}
+
+    .trap-table thead{display:none;}
+
+    .trap-table tr{
+      margin-bottom:14px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .trap-table tbody tr:nth-child(even) td{background:#fff;}
+    .trap-table tbody tr:last-child td{border-bottom:1px solid var(--line);}
+    .trap-table tbody tr:last-child td:last-child{border-bottom:0;}
+
+    .trap-table td{
+      border:0;
+      border-bottom:1px solid var(--line);
+      padding:11px 13px;
+      font-size:0.92rem;
+    }
+    .trap-table td:last-child{border-bottom:0;}
+
+    .trap-table td:first-child{
+      width:auto;
+      background:var(--soft2) !important;
+      font-weight:700;
+    }
+
+    .trap-table td::before{
+      content:attr(data-label);
+      display:block;
+      font-size:10px;
+      letter-spacing:.07em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:4px;
+    }
+
+    .trap-table td:first-child::before{color:#3c5a86;}
+
+    pre{font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+
+<p class="kicker">Patent Agent Examination · Paper II · Historical Development</p>
+<h1>Timeline: Patents and Designs</h1>
+<p class="lede">The laws and events in the development of Indian patent and design law, with the dates to remember, followed by a comparison of the present Patents Act, 1970 and the Designs Act, 2000 for exam answers.</p>
+
+<h2>How to use this page</h2>
+<p>For a historical question, give the <strong>year</strong>, the <strong>short name and Act number</strong>, and the <strong>one-point significance</strong>. For a comparison question, use the five-row table at the end: present law, rules, maximum term, appeals and what is protected.</p>
+
+<div class="note">Confirm the dates of the most recent amendments (the SHANTI Act 2025 and the Jan Vishwas Act 2026) against the Gazette before the exam. The entries below follow the source timeline.</div>
+
+<!-- ================= TIMELINE ================= -->
+<p class="part">Part 1</p>
+<h2>Timeline of laws and events</h2>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Law or event</th><th>Applies to</th><th>Key dates</th><th>Main point</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Law or event">Act VI of 1856</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">1856</td>
+      <td data-label="Main point">First patent-related law.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Act XV of 1859</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">1859</td>
+      <td data-label="Main point">Exclusive privileges.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Patterns and Designs Protection Act (XIII of 1872)</td>
+      <td data-label="Applies to">Designs</td>
+      <td data-label="Key dates">1872</td>
+      <td data-label="Main point">Early design protection.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Protection of Inventions Act (XVI of 1883)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">1883</td>
+      <td data-label="Main point">Protection for inventions shown at exhibitions.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Inventions and Designs Act (V of 1888)</td>
+      <td data-label="Applies to">Both</td>
+      <td data-label="Key dates">1888</td>
+      <td data-label="Main point">Covered both together.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Indian Patents and Designs Act (2 of 1911)</td>
+      <td data-label="Applies to">Both</td>
+      <td data-label="Key dates">1911</td>
+      <td data-label="Main point">Common law until replaced.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Patents Act, 1970 (39 of 1970)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">19 Sep 1970; mostly in force 20 Apr 1972</td>
+      <td data-label="Main point">Separate patent law.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Repealing and Amending Act (56 of 1974)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">1974</td>
+      <td data-label="Main point">Minor corrections.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Delegated Legislation Provisions (Amendment) Act (4 of 1986)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">1986</td>
+      <td data-label="Main point">Delegated legislation.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Patents (Amendment) Act (17 of 1999)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">26 Mar 1999; from 1 Jan 1995</td>
+      <td data-label="Main point">Mailbox, exclusive marketing rights.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Designs Act, 2000 (16 of 2000)</td>
+      <td data-label="Applies to">Designs</td>
+      <td data-label="Key dates">25 May 2000; in force 11 May 2001</td>
+      <td data-label="Main point">Present design law.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Patents (Amendment) Act (38 of 2002)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">25 Jun 2002; in force 20 May 2003</td>
+      <td data-label="Main point">20-year term.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Patents (Amendment) Ordinance (7 of 2004)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">1 Jan 2005</td>
+      <td data-label="Main point">Preceded the 2005 Act.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Patents (Amendment) Act (15 of 2005)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">4 Apr 2005; mostly from 1 Jan 2005</td>
+      <td data-label="Main point">Product patents, section 3(d).</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Tribunals Reforms Act (33 of 2021)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">4 Apr 2021</td>
+      <td data-label="Main point">IPAB abolished.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Jan Vishwas Act (18 of 2023)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">1 Aug 2024</td>
+      <td data-label="Main point">Penalties revised.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">SHANTI Act (39 of 2025)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">20 Dec 2025; reported in force 21 Dec 2025</td>
+      <td data-label="Main point">New section 4.</td>
+    </tr>
+    <tr>
+      <td data-label="Law or event">Jan Vishwas Act (8 of 2026)</td>
+      <td data-label="Applies to">Patents</td>
+      <td data-label="Key dates">1 Jun 2026</td>
+      <td data-label="Main point">Section 118 proviso; section 119 omitted.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= COMPARISON ================= -->
+<p class="part">Part 2</p>
+<h2>Comparison for the exam: patents versus designs</h2>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Point</th><th>Patents</th><th>Designs</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Point">Present law</td>
+      <td data-label="Patents">Patents Act, 1970</td>
+      <td data-label="Designs">Designs Act, 2000</td>
+    </tr>
+    <tr>
+      <td data-label="Point">Rules</td>
+      <td data-label="Patents">Patents Rules, 2003</td>
+      <td data-label="Designs">Designs Rules, 2001</td>
+    </tr>
+    <tr>
+      <td data-label="Point">Maximum term</td>
+      <td data-label="Patents">20 years from filing (section 53)</td>
+      <td data-label="Designs">10 years, extendable by 5 (section 11)</td>
+    </tr>
+    <tr>
+      <td data-label="Point">Appeals</td>
+      <td data-label="Patents">High Court (section 117A)</td>
+      <td data-label="Designs">High Court (section 36)</td>
+    </tr>
+    <tr>
+      <td data-label="Point">What is protected</td>
+      <td data-label="Patents">Inventions</td>
+      <td data-label="Designs">Visual features of an article</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= EXAM HOOKS ================= -->
+<div class="hook">
+  <p><strong>Exam hook</strong> · Dates that get asked</p>
+  <ul>
+    <li><strong>1856:</strong> the first patent law (Act VI of 1856).</li>
+    <li><strong>1911:</strong> the Indian Patents and Designs Act (2 of 1911), the common law for both until replaced.</li>
+    <li><strong>1970:</strong> the Patents Act, 1970 (39 of 1970) — separate patent law; mostly in force 20 April 1972.</li>
+    <li><strong>2000:</strong> the Designs Act, 2000 (16 of 2000) — present design law, in force 11 May 2001.</li>
+    <li><strong>2002:</strong> the 20-year term (Patents (Amendment) Act 38 of 2002, in force 20 May 2003).</li>
+    <li><strong>2005:</strong> product patents and section 3(d) (Patents (Amendment) Act 15 of 2005, mostly from 1 January 2005).</li>
+    <li><strong>2021:</strong> the IPAB was abolished (Tribunals Reforms Act 33 of 2021, 4 April 2021); appeals now go to the High Court under section 117A.</li>
+    <li><strong>2024:</strong> the Jan Vishwas Act (18 of 2023) revised penalties, in force 1 August 2024.</li>
+  </ul>
+</div>
+
+<!-- ================= QUICK RECALL ================= -->
+<h2>Quick recall</h2>
+<ol>
+  <li><strong>First patent law:</strong> Act VI of 1856.</li>
+  <li><strong>First design protection:</strong> Patterns and Designs Protection Act (XIII of 1872).</li>
+  <li><strong>Common law for both:</strong> Indian Patents and Designs Act (2 of 1911).</li>
+  <li><strong>Separate patent law:</strong> Patents Act, 1970 (39 of 1970).</li>
+  <li><strong>Present design law:</strong> Designs Act, 2000 (16 of 2000).</li>
+  <li><strong>Term of a patent:</strong> 20 years from filing (section 53).</li>
+  <li><strong>Term of a design:</strong> 10 years, extendable by 5 (section 11).</li>
+  <li><strong>Appeals under both Acts:</strong> High Court (sections 117A and 36).</li>
+</ol>
+
+</body>
+</html>
