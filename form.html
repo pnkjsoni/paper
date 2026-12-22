@@ -16,6 +16,7 @@
     --ok-soft:#e2f6ec;
     --bad:#c8352f;
     --bad-soft:#fdeaea;
+    --review:#b8860b;
     --border:#dbe2ee;
   }
   *{box-sizing:border-box;}
@@ -31,9 +32,10 @@
   header{text-align:center;margin-bottom:20px;}
   header h1{font-size:1.55rem;margin:0 0 8px;color:var(--primary);letter-spacing:.2px;}
   header .sub{
-    margin:0 auto;max-width:720px;color:var(--muted);
+    margin:0 auto;max-width:760px;color:var(--muted);
     font-size:.92rem;line-height:1.55;
   }
+  header .sub .rev-key{color:var(--review);font-weight:700;}
 
   /* ---------- HUD ---------- */
   .hud{
@@ -44,10 +46,12 @@
     background:#fff;border:1px solid var(--border);border-radius:999px;
     padding:7px 16px;font-size:.85rem;color:var(--muted);
     box-shadow:0 1px 3px rgba(20,40,80,.05);
+    white-space:nowrap;
   }
   .hud b{color:var(--ink);}
   .hud .ok b{color:var(--ok);}
   .hud .bad b{color:var(--bad);}
+  .hud .review b{color:var(--review);}
 
   /* ---------- Board ---------- */
   .board{
@@ -99,6 +103,13 @@
   .tag{font-weight:700;color:var(--primary);letter-spacing:.3px;}
   .card.matched .tag{color:#146b45;}
 
+  /* ↻ marker for forms currently in the review queue */
+  .card.review:not(.matched) .tag::after{
+    content:" ↻";
+    color:var(--review);
+    font-weight:800;
+  }
+
   /* ---------- Bottom bar ---------- */
   .bar{
     display:flex;flex-wrap:wrap;gap:14px;align-items:center;
@@ -140,6 +151,7 @@
     .bar{flex-direction:column;align-items:stretch;}
     .bar-actions{margin-left:0;}
     .btn{flex:1;text-align:center;}
+    .hud span{padding:6px 12px;font-size:.78rem;}
   }
 </style>
 </head>
@@ -151,16 +163,21 @@
     <h1>Patents — Forms &amp; Official Fees</h1>
     <p class="sub">
       Match each <strong>Form Number</strong> with its correct <strong>Form Name</strong>.
-      Click a form number on the left, then click its matching name on the right.
+      Click a number on the left, then click its matching name on the right.
+      <br>
+      <strong>Adaptive review:</strong> any form you get wrong is queued
+      <span class="rev-key">↻</span> and reappears in the next round until you match it correctly.
+      <br>
       Source: Office of the Controller General of Patents, Designs &amp; Trade Marks, IP India.
     </p>
   </header>
 
   <div class="hud">
-    <span>Round <b id="roundNum">1</b> / <b id="roundTotal">4</b></span>
-    <span>Matched <b id="matchedNum">0</b> / <b id="roundSize">9</b></span>
+    <span>Round <b id="roundNum">1</b> · Matched <b id="matchedNum">0</b>/<b id="roundSize">9</b></span>
     <span class="ok">Correct <b id="correctNum">0</b></span>
     <span class="bad">Mistakes <b id="wrongNum">0</b></span>
+    <span class="review">Review queue <b id="reviewNum">0</b></span>
+    <span>Progress <b id="progressNum">0</b>/<b id="totalForms">36</b></span>
   </div>
 
   <div class="board" id="board">
@@ -233,17 +250,23 @@ const FORMS = [
   { id:"33",  form:"Form 33",  name:"Appeal against an order passed by the adjudicating officer" }
 ];
 
+const byId = new Map(FORMS.map(f => [f.id, f]));
+
 /* =========================================================
    STATE
    ========================================================= */
 const ROUND_SIZE = 9;
 
-let rounds = [];
-let roundIndex = 0;
-let selLeft = null;
+let mistakeSet    = new Set();  // form ids queued for review (next round)
+let introduced    = new Set();  // form ids already shown at least once
+let wrongThisRound = new Set(); // form ids answered wrong in the current round
+let currentRound  = [];
+let roundNumber   = 0;
+
+let selLeft  = null;
 let selRight = null;
-let locked = false;
-let stats = { correct: 0, wrong: 0 };
+let locked   = false;
+let stats    = { correct: 0, wrong: 0 };
 
 /* =========================================================
    HELPERS
@@ -260,36 +283,63 @@ function shuffle(arr){
 const $ = id => document.getElementById(id);
 
 /* =========================================================
-   ROUND BUILDING
+   ROUND BUILDER  (the adaptive-review engine)
+   ---------------------------------------------------------
+   1. Every form in `mistakeSet` is queued first (shuffled).
+   2. Remaining slots are filled with never-seen forms.
+   3. A form leaves `mistakeSet` only when it is matched
+      correctly *without* being missed in that same round.
    ========================================================= */
-function buildRounds(){
-  const pool = shuffle(FORMS);
-  rounds = [];
-  for (let i = 0; i < pool.length; i += ROUND_SIZE){
-    rounds.push(pool.slice(i, i + ROUND_SIZE));
+function buildRound(){
+  const reviewForms = shuffle(
+    [...mistakeSet].map(id => byId.get(id)).filter(Boolean)
+  );
+  const freshForms = shuffle(
+    FORMS.filter(f => !introduced.has(f.id))
+  );
+
+  const chosen = [];
+  const used   = new Set();
+
+  /* 1) review forms first, up to the round size */
+  for (const f of reviewForms){
+    if (chosen.length >= ROUND_SIZE) break;
+    if (used.has(f.id)) continue;
+    used.add(f.id);
+    chosen.push(f);
   }
+
+  /* 2) fill the rest with brand-new forms */
+  for (const f of freshForms){
+    if (chosen.length >= ROUND_SIZE) break;
+    if (used.has(f.id)) continue;
+    used.add(f.id);
+    chosen.push(f);
+  }
+
+  chosen.forEach(f => introduced.add(f.id));
+  return chosen;
 }
 
 /* =========================================================
    RENDER
    ========================================================= */
 function renderRound(){
-  selLeft = null;
+  selLeft  = null;
   selRight = null;
-  locked = false;
+  locked   = false;
+  wrongThisRound = new Set();
 
-  const items = rounds[roundIndex];
   const leftCol  = $('leftCol');
   const rightCol = $('rightCol');
-
   leftCol.innerHTML  = '';
   rightCol.innerHTML = '';
 
   /* --- Left column : Form numbers --- */
-  shuffle(items).forEach(item => {
+  shuffle(currentRound).forEach(item => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'card';
+    btn.className = 'card' + (mistakeSet.has(item.id) ? ' review' : '');
     btn.dataset.id = item.id;
     btn.innerHTML = `<span class="tag">${item.form}</span>`;
     btn.addEventListener('click', () => onPick(btn, 'left'));
@@ -297,7 +347,7 @@ function renderRound(){
   });
 
   /* --- Right column : Form names --- */
-  shuffle(items).forEach(item => {
+  shuffle(currentRound).forEach(item => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'card';
@@ -319,7 +369,7 @@ function onPick(el, side){
   if (locked || el.classList.contains('matched')) return;
 
   if (side === 'left'){
-    if (selLeft === el){                 // click again to deselect
+    if (selLeft === el){
       el.classList.remove('selected');
       selLeft = null;
       return;
@@ -346,22 +396,34 @@ function checkMatch(){
   const r = selRight;
 
   if (l.dataset.id === r.dataset.id){
-    /* ---- CORRECT ---- */
+    /* ---------- CORRECT ---------- */
+    const id = l.dataset.id;
+
     l.classList.remove('selected');
     r.classList.remove('selected');
     l.classList.add('matched');
     r.classList.add('matched');
+
+    /* Clear from review ONLY if it wasn't missed in this same round */
+    if (!wrongThisRound.has(id)) mistakeSet.delete(id);
+
     stats.correct++;
-    selLeft = null;
+    selLeft  = null;
     selRight = null;
     updateHud();
 
     /* Round finished? */
-    const done = $('leftCol').querySelectorAll('.card.matched').length;
-    if (done === rounds[roundIndex].length) onRoundComplete();
+    const matched = $('leftCol').querySelectorAll('.card.matched').length;
+    if (matched === currentRound.length) onRoundComplete();
 
   } else {
-    /* ---- WRONG ---- */
+    /* ---------- WRONG ---------- */
+    /* The form number you were trying to identify is the one
+       that gets queued for review. */
+    const missedId = l.dataset.id;
+    wrongThisRound.add(missedId);
+    mistakeSet.add(missedId);
+
     stats.wrong++;
     locked = true;
     l.classList.add('wrong');
@@ -371,9 +433,9 @@ function checkMatch(){
     setTimeout(() => {
       l.classList.remove('wrong', 'selected');
       r.classList.remove('wrong', 'selected');
-      selLeft = null;
+      selLeft  = null;
       selRight = null;
-      locked = false;
+      locked   = false;
     }, 560);
   }
 }
@@ -382,37 +444,55 @@ function checkMatch(){
    HUD
    ========================================================= */
 function updateHud(){
-  $('roundNum').textContent   = roundIndex + 1;
-  $('roundTotal').textContent = rounds.length;
-  $('roundSize').textContent  = rounds[roundIndex].length;
-  $('matchedNum').textContent = $('leftCol').querySelectorAll('.card.matched').length;
-  $('correctNum').textContent = stats.correct;
-  $('wrongNum').textContent   = stats.wrong;
+  $('roundNum').textContent    = roundNumber;
+  $('roundSize').textContent   = currentRound.length;
+  $('matchedNum').textContent  = $('leftCol').querySelectorAll('.card.matched').length;
+  $('correctNum').textContent  = stats.correct;
+  $('wrongNum').textContent    = stats.wrong;
+  $('reviewNum').textContent   = mistakeSet.size;
+  $('progressNum').textContent = introduced.size;
+  $('totalForms').textContent  = FORMS.length;
+}
+
+/* =========================================================
+   COMPLETION LOGIC
+   ========================================================= */
+function quizComplete(){
+  return mistakeSet.size === 0 && introduced.size === FORMS.length;
+}
+
+function onRoundComplete(){
+  const done    = quizComplete();
+  const pending = mistakeSet.size;
+
+  if (done){
+    $('status').textContent = 'All forms mastered! 🎉';
+  } else if (pending > 0){
+    $('status').textContent =
+      `Round complete — ${pending} form${pending === 1 ? '' : 's'} queued for review next round.`;
+  } else {
+    $('status').textContent = 'Round complete — moving on to new forms.';
+  }
+
+  const btn = $('nextBtn');
+  btn.textContent = done ? 'View Results' : 'Next Round →';
+  btn.classList.remove('hidden');
 }
 
 /* =========================================================
    ROUND / QUIZ FLOW
    ========================================================= */
-function onRoundComplete(){
-  const isLast = roundIndex === rounds.length - 1;
-  $('status').textContent = isLast
-    ? 'All rounds finished!'
-    : `Round ${roundIndex + 1} complete! Well done 🎯`;
-
-  const btn = $('nextBtn');
-  btn.textContent = isLast ? 'View Results' : 'Next Round →';
-  btn.classList.remove('hidden');
-}
-
 function nextRound(){
   $('nextBtn').classList.add('hidden');
   $('status').textContent = '';
 
-  if (roundIndex === rounds.length - 1){
+  if (quizComplete()){
     showResults();
     return;
   }
-  roundIndex++;
+
+  currentRound = buildRound();
+  roundNumber++;
   renderRound();
 }
 
@@ -420,14 +500,16 @@ function showResults(){
   $('board').classList.add('hidden');
   $('bar').classList.add('hidden');
 
-  const totalAttempts = stats.correct + stats.wrong;
-  const accuracy = totalAttempts
-    ? Math.round((stats.correct / totalAttempts) * 100)
+  const attempts = stats.correct + stats.wrong;
+  const accuracy = attempts
+    ? Math.round((stats.correct / attempts) * 100)
     : 0;
 
   $('finalText').innerHTML =
-    `You matched <b>${stats.correct}</b> of <b>${FORMS.length}</b> forms correctly ` +
-    `with <b>${stats.wrong}</b> mistake${stats.wrong === 1 ? '' : 's'}.<br>` +
+    `You mastered all <b>${FORMS.length}</b> patent forms in ` +
+    `<b>${roundNumber}</b> round${roundNumber === 1 ? '' : 's'}.<br>` +
+    `Correct matches: <b>${stats.correct}</b> · ` +
+    `Mistakes: <b>${stats.wrong}</b> · ` +
     `Accuracy: <b>${accuracy}%</b>`;
 
   $('results').classList.remove('hidden');
@@ -437,9 +519,14 @@ function showResults(){
    START / RESTART
    ========================================================= */
 function startQuiz(){
-  stats = { correct: 0, wrong: 0 };
-  roundIndex = 0;
-  buildRounds();
+  stats          = { correct: 0, wrong: 0 };
+  mistakeSet     = new Set();
+  introduced     = new Set();
+  wrongThisRound = new Set();
+  roundNumber    = 0;
+
+  currentRound = buildRound();
+  roundNumber  = 1;
 
   $('results').classList.add('hidden');
   $('board').classList.remove('hidden');
