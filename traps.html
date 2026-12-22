@@ -96,6 +96,17 @@
     width:36%;
   }
 
+  /* ---------- Nested example list inside a table cell ---------- */
+  .trap-table .cell-examples{
+    margin:10px 0 0;
+    padding-left:20px;
+    font-size:0.92rem;
+  }
+  .trap-table .cell-examples li{
+    margin:0 0 6px;
+  }
+  .trap-table .cell-examples li:last-child{margin-bottom:0;}
+
   /* ---------- Mobile stacked table ---------- */
   @media (max-width:640px){
     body{padding:14px 13px 48px;}
@@ -185,7 +196,13 @@
     </tr>
     <tr>
       <td data-label="Old belief (2010–2023 papers)">Form 27 annually</td>
-      <td data-label="Current position"><strong>Once per block of 3 financial years</strong>, filed within 6 months of the block's end. <strong>No fee</strong>. The revised form asks whether the patent is available for licensing. Every patentee and licensee files; one form can cover related patents of the same patentee. "Once in the patent's lifetime" is false.</td>
+      <td data-label="Current position">
+        <strong>Once per block of 3 financial years</strong>, filed within 6 months of the block's end. <strong>No fee</strong>. The revised form asks whether the patent is available for licensing. Every patentee and licensee files; one form can cover related patents of the same patentee. "Once in the patent's lifetime" is false.
+        <ul class="cell-examples">
+          <li><strong>Case 1:</strong> Patent granted on 31 March 2026 — 31 March 2026 falls in FY 2025–26 — deadline <strong>30 September 2029</strong>.</li>
+          <li><strong>Case 2:</strong> Patent granted on 1 April 2026 — 1 April 2026 falls in FY 2026–27 — deadline <strong>30 September 2030</strong>.</li>
+        </ul>
+      </td>
     </tr>
     <tr>
       <td data-label="Old belief (2010–2023 papers)">Grace period 6 months</td>
