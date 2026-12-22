@@ -3,50 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Previous Year Papers & Other Notes</title>
+  <title>Previous Year Papers &amp; Other Notes</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      max-width: 600px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #222;
-      background: #fafafa;
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      line-height: 1.45;
+      color: #172033;
+      background: #eef1f8;
+    }
+    header {
+      padding: 56px 20px 96px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, #1e1b4b, #4338ca 55%, #7c3aed);
     }
     h1 {
-      font-size: 1.6rem;
-      border-bottom: 2px solid #ddd;
-      padding-bottom: 10px;
+      margin: 0 auto 10px;
+      max-width: 640px;
+      font-size: clamp(1.8rem, 6.5vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      line-height: 1.15;
     }
-    ol { padding-left: 1.4rem; }
-    li { margin: 8px 0; }
-    a { color: #0b5ed7; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    header p { margin: 0; color: #d9d6fe; }
+    main { max-width: 720px; margin: -56px auto 0; padding: 0 16px 48px; }
+    section {
+      --c: #4f46e5;
+      margin-bottom: 20px;
+      padding: 24px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(30, 27, 75, .10);
+    }
+    section:nth-of-type(2) { --c: #0f8a6d; }
+    section:nth-of-type(3) { --c: #c2620a; }
+    section:nth-of-type(4) { --c: #c0265a; }
+    h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 1.1rem; }
+    h2::before { content: ""; width: 6px; height: 22px; border-radius: 3px; background: var(--c); }
+    ul { list-style: none; margin: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+    .years { display: flex; flex-wrap: wrap; gap: 10px; }
+    .years a {
+      display: block;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--c);
+      background: #eeedfd;
+      transition: background .15s, color .15s;
+    }
+    .years a:hover { background: var(--c); color: #fff; }
+    .notes li + li { border-top: 1px solid #edeff5; }
+    .notes a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 8px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .notes a::after { content: "\203A"; font-size: 1.5rem; line-height: 1; color: var(--c); }
+    .notes a:hover { color: var(--c); background: #f6f7fb; }
   </style>
 </head>
 <body>
+  <header>
+      <h1>Previous Year Papers &amp; Other Notes</h1>
+      <p>Past papers, revision guides and quick references</p>
+  </header>
 
-  <h1>Previous Year Papers</h1>
+  <main>
 
-  <ol>
-    <li><a href="2026.html">2026</a></li>
-    <li><a href="2025.html">2025</a></li>
-    <li><a href="2024.html">2024</a></li>
-    <li><a href="2023.html">2023</a></li>
-    <li><a href="2022.html">2022</a></li>
-    <li><a href="2016.html">2018</a></li>
-    <li><a href="2016.html">2016</a></li>
-    <li><a href="Quiz_Section_7_54_135.html">Quiz - Section 7, 54, 135</a></li>
-    <li><a href="Section_8_Rule_12_and_Form_3.html">Section 8, Rule 12 and Form 3</a></li>
-    <li><a href="traps.html">Exam Traps</a></li>
-    <li><a href="Paper_II_Revision.html">Paper II Revision Guide</a></li>
-    <li><a href="PASF.html">Patent Agent Services and Functions</a></li>
-    <li><a href="case.html">IP Cases</a></li>
-    <li><a href="case1.html">Landmark IP Cases</a></li>
-    <li><a href="timeline.html">Timelines, Dates, other Acts</a></li>
-    <li><a href="shanti.html">Shanti Bill</a></li>
-    <li><a href="form.html">Patents — Forms & Official Fees</a></li>
-  </ol>
+    <section>
+      <h2>Previous Year Papers</h2>
+      <ul class="years">
+        <li><a href="2026.html">2026</a></li>
+        <li><a href="2025.html">2025</a></li>
+        <li><a href="2024.html">2024</a></li>
+        <li><a href="2023.html">2023</a></li>
+        <li><a href="2022.html">2022</a></li>
+        <li><a href="2016.html">2018</a></li>
+        <li><a href="2016.html">2016</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Revision &amp; Practice</h2>
+      <ul class="notes">
+        <li><a href="Quiz_Section_7_54_135.html">Quiz - Section 7, 54, 135</a></li>
+        <li><a href="Paper_II_Revision.html">Paper II Revision Guide</a></li>
+        <li><a href="traps.html">Exam Traps</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Law &amp; Procedure</h2>
+      <ul class="notes">
+        <li><a href="Section_8_Rule_12_and_Form_3.html">Section 8, Rule 12 and Form 3</a></li>
+        <li><a href="PASF.html">Patent Agent Services and Functions</a></li>
+        <li><a href="form.html">Patents — Forms &amp; Official Fees</a></li>
+        <li><a href="timeline.html">Timelines, Dates, other Acts</a></li>
+        <li><a href="shanti.html">Shanti Bill</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Case Law</h2>
+      <ul class="notes">
+        <li><a href="case.html">IP Cases</a></li>
+        <li><a href="case1.html">Landmark IP Cases</a></li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>
