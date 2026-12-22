@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHANTI Act, 2025 — Patent Agent Exam 2027 Revision</title>
+<style>
+  :root{
+    --fg:#17222e;
+    --muted:#55626f;
+    --accent:#1d4fa8;
+    --line:#d5dce4;
+    --soft:#eef3f9;
+    --soft2:#e3ecfa;
+    --hook:#8a5a00;
+    --hook-soft:#fbf0d9;
+    --bg:#ffffff;
+
+    /* flowchart colours */
+    --grey-bg:#ececec;
+    --grey-line:#9a9a9a;
+    --grey-fg:#444;
+    --green-bg:#dff2ec;
+    --green-line:#4a9e86;
+    --green-fg:#1b5e4b;
+    --peach-bg:#fbe7e1;
+    --peach-line:#c07a63;
+    --peach-fg:#7a3320;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0 auto;
+    padding:18px 16px 56px;
+    max-width:880px;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .kicker{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 8px;
+  }
+
+  h1{
+    font-size:1.5rem;
+    line-height:1.25;
+    margin:0 0 12px;
+    padding-bottom:14px;
+    border-bottom:3px solid var(--accent);
+    letter-spacing:-0.01em;
+  }
+
+  .lede{
+    margin:0 0 18px;
+    color:var(--muted);
+    font-size:0.96rem;
+  }
+
+  h2{
+    font-size:1.15rem;
+    line-height:1.35;
+    margin:32px 0 10px;
+    padding:9px 12px;
+    background:var(--soft);
+    border-left:5px solid var(--accent);
+    border-radius:4px;
+    letter-spacing:-0.005em;
+  }
+
+  .part{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:34px 0 0;
+  }
+  .part + h2{margin-top:4px;}
+
+  h3{
+    font-size:1.02rem;
+    line-height:1.4;
+    margin:24px 0 8px;
+  }
+
+  p{margin:0 0 13px;}
+  .sub{color:var(--muted);}
+
+  ul,ol{
+    margin:0 0 14px;
+    padding-left:22px;
+  }
+  ul ul{margin:7px 0 7px;padding-left:20px;}
+  li{margin:0 0 8px;}
+  li:last-child{margin-bottom:0;}
+
+  strong{font-weight:700;}
+
+  /* ---------- Callouts ---------- */
+  .hook{
+    background:var(--hook-soft);
+    border-left:4px solid var(--hook);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+  .hook p{margin:0 0 9px;}
+  .hook p:last-child,.hook ul:last-child,.hook ol:last-child{margin-bottom:0;}
+  .hook p:first-child strong{
+    color:var(--hook);
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .hook ol,.hook ul{margin-bottom:9px;}
+
+  .note{
+    background:var(--soft);
+    border-left:4px solid var(--accent);
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+
+  .warn{
+    background:#fdeeee;
+    border-left:4px solid #a83232;
+    padding:12px 14px;
+    border-radius:0 6px 6px 0;
+    margin:16px 0;
+  }
+  .warn p:last-child{margin-bottom:0;}
+
+  /* ---------- Tables ---------- */
+  .tbl-wrap{
+    width:100%;
+    margin:0 0 18px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .trap-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+  }
+  .trap-table th,
+  .trap-table td{
+    border-bottom:1px solid var(--line);
+    padding:10px 11px;
+    text-align:left;
+    vertical-align:top;
+  }
+  .trap-table thead th{
+    background:var(--accent);
+    color:#fff;
+    font-size:0.72rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-bottom:0;
+  }
+  .trap-table tbody tr:nth-child(even) td{background:#f7fafd;}
+  .trap-table tbody tr:last-child td{border-bottom:0;}
+  .trap-table td:first-child{font-weight:600;width:24%;}
+
+  .num{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-weight:700;
+    color:var(--accent);
+  }
+
+  /* ---------- MCQ ---------- */
+  .mcq{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin:0 0 18px;
+    background:#fff;
+  }
+  .mcq p:last-child{margin-bottom:0;}
+  .mcq .opts{
+    margin:10px 0 0;
+    padding-left:0;
+    list-style:none;
+  }
+  .mcq .opts li{
+    padding:8px 11px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    margin-bottom:8px;
+    background:#fbfcfe;
+  }
+  .mcq .opts li:last-child{margin-bottom:0;}
+  .mcq .ans{
+    margin-top:12px;
+    background:var(--green-bg);
+    border-left:4px solid var(--green-line);
+    color:var(--green-fg);
+    padding:10px 12px;
+    border-radius:0 6px 6px 0;
+    font-size:0.93rem;
+  }
+  .mcq .ans strong{color:var(--green-fg);}
+
+  /* ---------- Pre ---------- */
+  pre{
+    background:#f7f9fc;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px;
+    margin:0 0 18px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12.5px;
+    line-height:1.55;
+    white-space:pre-wrap;
+    overflow-wrap:break-word;
+    overflow-x:auto;
+  }
+
+  /* ================= FLOWCHART ================= */
+  .flow{
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fcfcfd;
+    padding:24px 16px 28px;
+    margin:0 0 22px;
+    overflow:hidden;
+  }
+  .box{
+    border-radius:10px;
+    border:1.5px solid var(--grey-line);
+    background:var(--grey-bg);
+    color:var(--grey-fg);
+    text-align:center;
+    padding:11px 16px;
+    line-height:1.35;
+    width:100%;
+    max-width:360px;
+    margin:0 auto;
+  }
+  .box .t{
+    display:block;
+    font-weight:700;
+    font-size:0.97rem;
+    color:inherit;
+  }
+  .box .s{
+    display:block;
+    font-size:0.86rem;
+    font-weight:400;
+    opacity:.92;
+    margin-top:2px;
+  }
+  .box.green{
+    background:var(--green-bg);
+    border-color:var(--green-line);
+    color:var(--green-fg);
+  }
+  .box.peach{
+    background:var(--peach-bg);
+    border-color:var(--peach-line);
+    color:var(--peach-fg);
+  }
+  .vline{
+    width:2px;
+    height:22px;
+    background:var(--grey-line);
+    margin:0 auto;
+  }
+  .arrow-down{
+    width:0;height:0;
+    border-left:6px solid transparent;
+    border-right:6px solid transparent;
+    border-top:9px solid var(--grey-line);
+    margin:0 auto;
+  }
+  .bus{
+    height:2px;
+    background:var(--grey-line);
+    margin:0 auto;
+  }
+  .bus-2{width:50%;}
+  .branches{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:18px;
+    width:100%;
+  }
+  .branch{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    flex:1 1 0;
+    min-width:0;
+  }
+  .branch .vline{height:18px;}
+  .blabel{
+    font-size:0.86rem;
+    color:var(--muted);
+    text-align:center;
+    margin:0 0 4px;
+    line-height:1.3;
+  }
+  .center-col{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:100%;
+  }
+  .step-label{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:10.5px;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:2px 0 0;
+    text-align:center;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:720px){
+    body{padding:14px 13px 48px;}
+    h1{font-size:1.28rem;}
+    h2{font-size:1.06rem;margin-top:28px;}
+    .part{margin-top:30px;}
+
+    .tbl-wrap{border:0;background:transparent;overflow:visible;border-radius:0;}
+
+    .trap-table,
+    .trap-table tbody,
+    .trap-table tr,
+    .trap-table td{display:block;width:100%;}
+
+    .trap-table thead{display:none;}
+
+    .trap-table tr{
+      margin-bottom:14px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .trap-table tbody tr:nth-child(even) td{background:#fff;}
+    .trap-table tbody tr:last-child td{border-bottom:1px solid var(--line);}
+    .trap-table tbody tr:last-child td:last-child{border-bottom:0;}
+
+    .trap-table td{
+      border:0;
+      border-bottom:1px solid var(--line);
+      padding:11px 13px;
+      font-size:0.92rem;
+    }
+    .trap-table td:last-child{border-bottom:0;}
+
+    .trap-table td:first-child{
+      width:auto;
+      background:var(--soft2) !important;
+      font-weight:700;
+    }
+
+    .trap-table td::before{
+      content:attr(data-label);
+      display:block;
+      font-size:10px;
+      letter-spacing:.07em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:4px;
+    }
+
+    .trap-table td:first-child::before{color:#3c5a86;}
+
+    .flow{padding:18px 12px 22px;}
+    .branches{
+      flex-direction:column;
+      align-items:center;
+      gap:0;
+    }
+    .branch{
+      flex:0 0 auto;
+      width:100%;
+      max-width:360px;
+    }
+    .bus{display:none;}
+    .branch + .branch::before{
+      content:"";
+      display:block;
+      width:2px;
+      height:20px;
+      background:var(--grey-line);
+      margin:0 auto;
+    }
+    .box{max-width:360px;padding:11px 14px;}
+    .desktop-only{display:none;}
+    pre{font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+
+<p class="kicker">Patent Agent Exam 2027 · Paper II · SHANTI Act, 2025 (Act 39 of 2025)</p>
+<h1>Understanding the SHANTI Act, 2025: Nuclear Energy Inventions</h1>
+<p class="lede">A study note on the Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India Act, 2025 and its amendment to the Patents Act, 1970. It covers the background, the substituted section 4, the seven subsections of section 38 of the SHANTI Act, the link with sections 35, 39 and 65, memory tricks, exam traps and an MCQ.</p>
+
+<h2>What this note covers</h2>
+<ol>
+  <li>Background and purpose of the amendment.</li>
+  <li>Changes made to the Patents Act, 1970.</li>
+  <li>Section 4 — inventions relating to nuclear energy.</li>
+  <li>Section 38 of the SHANTI Act.</li>
+  <li>Relationship between sections 4, 35, 39 and 65 of the Patents Act.</li>
+  <li>Exam-oriented MCQs and memory tricks.</li>
+</ol>
+
+<div class="note">The SHANTI Act is an important amendment because it directly changes the patentability position of inventions relating to nuclear energy. Nuclear inventions are now conditionally patentable, not absolutely barred.</div>
+
+<!-- ================= PART 1 ================= -->
+<p class="part">Part 1</p>
+<h2>Background</h2>
+
+<p>The document is the <strong>Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India Act, 2025</strong>, also called the <strong>SHANTI Act, 2025</strong>.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Item</th><th>Detail</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Item">Act number</td>
+      <td data-label="Detail">Act No. 39 of 2025</td>
+    </tr>
+    <tr>
+      <td data-label="Item">Presidential assent</td>
+      <td data-label="Detail">20 December 2025</td>
+    </tr>
+    <tr>
+      <td data-label="Item">Published by</td>
+      <td data-label="Detail">Ministry of Law and Justice</td>
+    </tr>
+    <tr>
+      <td data-label="Item">Relevant provision</td>
+      <td data-label="Detail">Section 38 of the SHANTI Act, 2025</td>
+    </tr>
+    <tr>
+      <td data-label="Item">Effect on patent law</td>
+      <td data-label="Detail">Amends the Indian Patents Act, 1970 (pages 1–2 of the source PDF)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<p class="part">Part 2</p>
+<h2>What was the earlier position?</h2>
+
+<p>Under the earlier section 4 of the Patents Act, 1970, no patent could be granted in respect of an invention relating to atomic energy falling within <strong>section 20(1) of the Atomic Energy Act, 1962</strong>.</p>
+
+<p>In simple language: suppose someone develops a new technology relating to nuclear energy. Even if the invention is:</p>
+<ul>
+  <li>New;</li>
+  <li>Involves an inventive step; and</li>
+  <li>Capable of industrial application,</li>
+</ul>
+<p>it could still be excluded from patent protection under section 4. This was a special statutory restriction.</p>
+
+<!-- ================= PART 3 ================= -->
+<p class="part">Part 3</p>
+<h2>What has changed under the SHANTI Act, 2025?</h2>
+
+<p><strong>Section 38 of the SHANTI Act substitutes section 4</strong> of the Patents Act, 1970.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Position</th><th>Effect</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Position">Earlier section 4 — restriction</td>
+      <td data-label="Effect">Inventions relating to atomic energy covered by the specified provision of the Atomic Energy Act, 1962, were not patentable.</td>
+    </tr>
+    <tr>
+      <td data-label="Position">New section 4 — conditional patentability</td>
+      <td data-label="Effect">Patents may be granted for inventions relating to nuclear energy, subject to (1) the provisions of the Patents Act, 1970, and (2) section 38 of the SHANTI Act, 2025.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="warn"><strong>Understand the difference:</strong> earlier, nuclear energy-related inventions faced a statutory prohibition under section 4. Now, patent protection is possible, but only subject to the conditions imposed by section 38 of the SHANTI Act. <strong>This does NOT mean that every nuclear energy invention is now patentable.</strong></div>
+
+<!-- ================= PART 4 ================= -->
+<p class="part">Part 4</p>
+<h2>Section 38 of the SHANTI Act, 2025: the seven subsections</h2>
+<p class="sub">This is the heart of the amendment.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Subsection</th><th>Heading</th><th>What it says</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Subsection"><span class="num">38(1)</span></td>
+      <td data-label="Heading">Patentability of nuclear inventions</td>
+      <td data-label="What it says">The Central Government may grant patents for inventions which, in its opinion, are for the peaceful uses of nuclear energy and radiation. <strong>Proviso — the following shall NOT be patentable:</strong> (a) inventions relating to activities specified in section 3(5) of the SHANTI Act; (b) inventions which, in the opinion of the Central Government, are sensitive in nature or have national security implications. Such inventions shall be deemed to have been made or conceived by the Central Government.</td>
+    </tr>
+    <tr>
+      <td data-label="Subsection"><span class="num">38(2)</span></td>
+      <td data-label="Heading">Application for patent</td>
+      <td data-label="What it says">Any person wishing to obtain a patent for an invention under this section must apply to the <strong>Controller</strong> under the Patents Act, 1970.</td>
+    </tr>
+    <tr>
+      <td data-label="Subsection"><span class="num">38(3)</span></td>
+      <td data-label="Heading">Reference to Central Government</td>
+      <td data-label="What it says">If the Controller is unsure whether an invention relates to activities specified in section 3(5), or is sensitive in nature, or has national security implications, the Controller <strong>shall refer</strong> the application to the Central Government for directions.</td>
+    </tr>
+    <tr>
+      <td data-label="Subsection"><span class="num">38(4)</span></td>
+      <td data-label="Heading">Directions to Controller</td>
+      <td data-label="What it says">The Central Government may issue directions to the Controller in relation to any patent application under the Patents Act.</td>
+    </tr>
+    <tr>
+      <td data-label="Subsection"><span class="num">38(5)</span></td>
+      <td data-label="Heading">Disclosure before communicating to third parties</td>
+      <td data-label="What it says">Any person who has reason to believe that an invention made by him is related to nuclear energy must communicate to the Central Government (a) the nature of the invention and (b) a description of the invention, <strong>before disclosing the invention to any third party</strong>.</td>
+    </tr>
+    <tr>
+      <td data-label="Subsection"><span class="num">38(6)</span></td>
+      <td data-label="Heading">Patent applications outside India</td>
+      <td data-label="What it says">Any application for a patent outside India shall be governed by <strong>section 39 of the Patents Act, 1970</strong>.</td>
+    </tr>
+    <tr>
+      <td data-label="Subsection"><span class="num">38(7)</span></td>
+      <td data-label="Heading">Inspection of pending applications</td>
+      <td data-label="What it says">The Central Government may inspect, at any time, any pending patent application and its specification before acceptance. If it considers that the invention does not relate to the activities referred to in section 38(1), it may direct the Controller to refuse the application on that ground.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Subsection 38(1) in practice</h3>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Invention</th><th>Patentability under section 38</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Invention">A — a new technology for peaceful nuclear energy generation</td>
+      <td data-label="Patentability">May be granted a patent, subject to statutory conditions</td>
+    </tr>
+    <tr>
+      <td data-label="Invention">B — a sensitive nuclear technology having national security implications</td>
+      <td data-label="Patentability">Not patentable</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note"><strong>Remember:</strong> the Central Government's opinion is important here.</div>
+
+<h3>Subsection 38(2): the forum</h3>
+<div class="hook">
+  <p><strong>Exam point</strong> · Application to the Controller</p>
+  <p>Under section 38(2), the application is made to the Controller, not directly to the Central Government.</p>
+</div>
+
+<h3>Subsection 38(3): when the Controller must refer</h3>
+<div class="hook">
+  <p><strong>Memory trick</strong> · Doubt in the Controller's mind → refer to the Central Government.</p>
+</div>
+
+<h3>Subsection 38(5): communication before third-party disclosure</h3>
+<p>Any person who has reason to believe that an invention made by him is related to nuclear energy must communicate to the Central Government:</p>
+<ul>
+  <li>the nature of the invention; and</li>
+  <li>the description of the invention,</li>
+</ul>
+<p>before disclosing the invention to any third party.</p>
+
+<p><strong>Example:</strong> a researcher develops a technology that he believes relates to nuclear energy. Before sharing the invention with a private company or another third party, he must communicate its nature and description to the Central Government.</p>
+
+<div class="warn"><strong>Exam trap:</strong> the requirement is not simply to inform the Government after filing a patent application. The statutory wording specifically concerns communication <strong>before disclosure to any third party</strong>.</div>
+
+<h3>Subsection 38(6): foreign filings</h3>
+<p>Any application for a patent outside India shall be governed by <strong>section 39 of the Patents Act, 1970</strong>. Remember: section 38(6) → section 39 of the Patents Act.</p>
+
+<h3>Subsection 38(7): inspection</h3>
+<p>The Central Government has the power to inspect, at any time, any pending patent application and its specification before acceptance. If it considers that the invention does not relate to the activities referred to in section 38(1), it may issue directions to the Controller to refuse the application on that ground.</p>
+<div class="note">Pay attention to the exact wording of this subsection when studying the bare Act.</div>
+
+<!-- ================= PART 5 ================= -->
+<p class="part">Part 5</p>
+<h2>The complete mechanism</h2>
+
+<div class="flow">
+  <div class="center-col">
+    <div class="box">
+      <span class="t">Invention relating to nuclear energy</span>
+    </div>
+    <div class="vline"></div>
+    <div class="arrow-down"></div>
+
+    <div class="box green">
+      <span class="t">Communication to Central Government</span>
+      <span class="s">Before disclosure to any third party — s.38(5)</span>
+    </div>
+    <div class="vline"></div>
+    <div class="arrow-down"></div>
+
+    <div class="box">
+      <span class="t">Patent application before Controller</span>
+      <span class="s">s.38(2)</span>
+    </div>
+    <div class="vline"></div>
+    <div class="arrow-down"></div>
+
+    <div class="box">
+      <span class="t">Central Government scrutiny and directions</span>
+      <span class="s">ss.38(3), 38(4) and 38(7)</span>
+    </div>
+
+    <div class="vline desktop-only"></div>
+    <div class="bus bus-2 desktop-only"></div>
+
+    <div class="branches" style="max-width:660px;">
+      <div class="branch">
+        <div class="vline desktop-only"></div>
+        <div class="arrow-down desktop-only"></div>
+        <div class="box green">
+          <span class="t">Patent grant</span>
+          <span class="s">Subject to applicable conditions</span>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="vline desktop-only"></div>
+        <div class="arrow-down desktop-only"></div>
+        <div class="box peach">
+          <span class="t">Patent refusal</span>
+          <span class="s">Where statutory exclusion applies</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PART 6 ================= -->
+<p class="part">Part 6</p>
+<h2>Connection with sections 4, 39 and 65 of the Patents Act</h2>
+<p class="sub">Questions may test the relationship between provisions.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>Provision</th><th>What you should remember</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="Provision">Section 4, Patents Act</td>
+      <td data-label="Remember">Patentability of inventions relating to nuclear energy</td>
+    </tr>
+    <tr>
+      <td data-label="Provision">Section 38, SHANTI Act</td>
+      <td data-label="Remember">Conditions and restrictions governing nuclear energy inventions</td>
+    </tr>
+    <tr>
+      <td data-label="Provision">Section 39, Patents Act</td>
+      <td data-label="Remember">Restriction on applying for patents outside India</td>
+    </tr>
+    <tr>
+      <td data-label="Provision">Section 65, Patents Act</td>
+      <td data-label="Remember">Revocation of patents relating to nuclear energy</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Important amendment to section 65</h3>
+<p>The SHANTI Act also amends section 65(1) of the Patents Act. Page 2 of the source PDF shows that the amendment replaces the reference to:</p>
+<ul>
+  <li><strong>section 20(1) of the Atomic Energy Act, 1962</strong></li>
+</ul>
+<p>with:</p>
+<ul>
+  <li><strong>section 38 of the SHANTI Act, 2025</strong>.</li>
+</ul>
+<p>This matters because section 65 deals with revocation of patents relating to nuclear energy. The amendment updates the statutory reference so that it corresponds with the new framework under the SHANTI Act.</p>
+
+<h3>One more important distinction: section 39</h3>
+<p>Do not confuse these two situations:</p>
+<ul>
+  <li><strong>Section 38(5), SHANTI Act:</strong> communication to the Central Government before disclosure to a third party.</li>
+  <li><strong>Section 38(6), SHANTI Act read with section 39, Patents Act:</strong> foreign patent applications.</li>
+</ul>
+<p>These are separate requirements.</p>
+
+<!-- ================= PART 7 ================= -->
+<p class="part">Part 7</p>
+<h2>Seven-subsection memory trick</h2>
+<p class="sub">Remember the sequence using these seven keywords.</p>
+
+<div class="tbl-wrap">
+<table class="trap-table">
+  <thead>
+    <tr><th>No.</th><th>Keyword</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="No.">1</td>
+      <td data-label="Keyword">PATENT</td>
+      <td data-label="Meaning">Peaceful use; sensitive inventions excluded.</td>
+    </tr>
+    <tr>
+      <td data-label="No.">2</td>
+      <td data-label="Keyword">APPLICATION</td>
+      <td data-label="Meaning">Apply to the Controller.</td>
+    </tr>
+    <tr>
+      <td data-label="No.">3</td>
+      <td data-label="Keyword">REFERENCE</td>
+      <td data-label="Meaning">Controller refers a doubt to the Central Government.</td>
+    </tr>
+    <tr>
+      <td data-label="No.">4</td>
+      <td data-label="Keyword">DIRECTION</td>
+      <td data-label="Meaning">Government directs the Controller.</td>
+    </tr>
+    <tr>
+      <td data-label="No.">5</td>
+      <td data-label="Keyword">COMMUNICATION</td>
+      <td data-label="Meaning">Inform the Government before third-party disclosure.</td>
+    </tr>
+    <tr>
+      <td data-label="No.">6</td>
+      <td data-label="Keyword">FOREIGN FILING</td>
+      <td data-label="Meaning">Section 39 applies.</td>
+    </tr>
+    <tr>
+      <td data-label="No.">7</td>
+      <td data-label="Keyword">INSPECTION</td>
+      <td data-label="Meaning">Government inspects the pending application and specification.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= PART 8 ================= -->
+<p class="part">Part 8</p>
+<h2>Patent Agent Exam: important traps</h2>
+
+<ol>
+  <li>Section 4 has <strong>not been deleted</strong>; it has been <strong>substituted</strong>.</li>
+  <li>Nuclear energy inventions are <strong>not automatically patentable</strong>.</li>
+  <li><strong>Peaceful use</strong> is an important consideration under section 38(1).</li>
+  <li><strong>Sensitive inventions or inventions having national security implications are excluded.</strong></li>
+  <li>Under section 38(2), the application is made to the <strong>Controller</strong>.</li>
+  <li>Under section 38(3), the Controller refers doubts to the <strong>Central Government</strong>.</li>
+  <li>Section 38(5) requires communication <strong>before disclosure to a third party</strong>.</li>
+  <li>Section 38(6) connects to <strong>section 39 of the Patents Act</strong>.</li>
+  <li>Section 65(1) now refers to <strong>section 38 of the SHANTI Act</strong> instead of section 20(1) of the Atomic Energy Act.</li>
+</ol>
+
+<!-- ================= PART 9 ================= -->
+<p class="part">Part 9</p>
+<h2>Test your understanding</h2>
+
+<div class="mcq">
+  <p><strong>MCQ 1.</strong> Under section 38(5) of the SHANTI Act, 2025, what must a person do if he has reason to believe that an invention made by him is related to nuclear energy?</p>
+  <ul class="opts">
+    <li>A. File a patent application before the Controller first.</li>
+    <li>B. Communicate the nature and description of the invention to the Central Government before disclosing it to any third party.</li>
+    <li>C. Obtain prior approval from the High Court.</li>
+    <li>D. Publish the invention in a scientific journal before informing the Government.</li>
+  </ul>
+  <p class="ans"><strong>Answer: B.</strong> Section 38(5) expressly requires communication to the Central Government before disclosure to any third party.</p>
+</div>
+
+<!-- ================= SOURCE NOTE ================= -->
+<h2>Source limitation</h2>
+<div class="note">The source PDF is only three pages and does not reproduce <strong>section 3(5) of the SHANTI Act</strong>. That provision should be consulted separately before memorising exactly which activities it covers.</div>
+
+<h2>One-page summary for the exam</h2>
+<ol>
+  <li><strong>SHANTI Act, 2025:</strong> Act No. 39 of 2025, Presidential assent 20 December 2025, amends the Patents Act, 1970 through section 38.</li>
+  <li><strong>Section 4 substituted:</strong> nuclear energy inventions are now conditionally patentable; peaceful use is the criterion; sensitive or national-security inventions are excluded.</li>
+  <li><strong>Seven subsections of section 38:</strong> patentability (1), application to the Controller (2), reference of doubts to the Central Government (3), directions to the Controller (4), communication before third-party disclosure (5), foreign filings under section 39 (6), inspection and refusal directions (7).</li>
+  <li><strong>Section 65(1) amended:</strong> the reference to section 20(1) of the Atomic Energy Act, 1962 is replaced by section 38 of the SHANTI Act, 2025.</li>
+  <li><strong>Do not confuse:</strong> section 38(5) (communication before third-party disclosure) is separate from section 38(6) read with section 39 (foreign patent applications).</li>
+</ol>
+
+</body>
+</html>
