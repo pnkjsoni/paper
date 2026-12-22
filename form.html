@@ -4,213 +4,149 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patents Forms – Match the Column Quiz | IP India</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-  :root{
-    --bg:#f4f6fb;
-    --card:#ffffff;
-    --ink:#1b2438;
-    --muted:#6b7794;
-    --primary:#1f4e8c;
-    --primary-soft:#e8effa;
-    --ok:#1a8f5a;
-    --ok-soft:#e2f6ec;
-    --bad:#c8352f;
-    --bad-soft:#fdeaea;
-    --review:#b8860b;
-    --border:#dbe2ee;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    padding:24px 16px 60px;
-    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-    background:linear-gradient(180deg,#eef3fb,#f7f9fd 320px);
-    color:var(--ink);
-  }
-  .wrap{max-width:1100px;margin:0 auto;}
-
-  header{text-align:center;margin-bottom:20px;}
-  header h1{font-size:1.55rem;margin:0 0 8px;color:var(--primary);letter-spacing:.2px;}
-  header .sub{
-    margin:0 auto;max-width:760px;color:var(--muted);
-    font-size:.92rem;line-height:1.55;
-  }
-  header .sub .rev-key{color:var(--review);font-weight:700;}
-
-  /* ---------- HUD ---------- */
-  .hud{
-    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
-    margin:18px 0 22px;
-  }
-  .hud span{
-    background:#fff;border:1px solid var(--border);border-radius:999px;
-    padding:7px 16px;font-size:.85rem;color:var(--muted);
-    box-shadow:0 1px 3px rgba(20,40,80,.05);
-    white-space:nowrap;
-  }
-  .hud b{color:var(--ink);}
-  .hud .ok b{color:var(--ok);}
-  .hud .bad b{color:var(--bad);}
-  .hud .review b{color:var(--review);}
-
-  /* ---------- Board ---------- */
-  .board{
-    display:grid;grid-template-columns:1fr 1fr;gap:20px;
-  }
-  .col{
-    background:#fff;border:1px solid var(--border);border-radius:14px;
-    padding:16px;box-shadow:0 4px 16px rgba(20,40,80,.05);
-  }
-  .col h2{
-    margin:0 0 14px;font-size:.78rem;text-transform:uppercase;
-    letter-spacing:1.4px;color:var(--muted);font-weight:700;
-  }
-  .list{display:flex;flex-direction:column;gap:9px;}
-
-  /* ---------- Cards ---------- */
-  .card{
-    position:relative;width:100%;text-align:left;
-    background:#fff;border:1.5px solid var(--border);border-radius:10px;
-    padding:11px 14px;font:inherit;font-size:.92rem;line-height:1.35;
-    color:var(--ink);cursor:pointer;transition:all .15s ease;
-  }
-  .card:hover:not(.matched){
-    border-color:var(--primary);
-    box-shadow:0 3px 12px rgba(31,78,140,.14);
-    transform:translateY(-1px);
-  }
-  .card.selected{
-    border-color:var(--primary);background:var(--primary-soft);
-    box-shadow:0 0 0 3px rgba(31,78,140,.16);
-  }
-  .card.matched{
-    border-color:var(--ok);background:var(--ok-soft);
-    color:#146b45;cursor:default;padding-right:34px;
-  }
-  .card.matched::after{
-    content:"✓";position:absolute;right:12px;top:50%;
-    transform:translateY(-50%);color:var(--ok);font-weight:800;
-  }
-  .card.wrong{
-    border-color:var(--bad);background:var(--bad-soft);
-    animation:shake .4s ease;
-  }
-  @keyframes shake{
-    0%,100%{transform:translateX(0)}
-    25%{transform:translateX(-6px)}
-    75%{transform:translateX(6px)}
-  }
-  .tag{font-weight:700;color:var(--primary);letter-spacing:.3px;}
-  .card.matched .tag{color:#146b45;}
-
-  /* ↻ marker for forms currently in the review queue */
-  .card.review:not(.matched) .tag::after{
-    content:" ↻";
-    color:var(--review);
-    font-weight:800;
-  }
-
-  /* ---------- Bottom bar ---------- */
-  .bar{
-    display:flex;flex-wrap:wrap;gap:14px;align-items:center;
-    justify-content:space-between;margin-top:22px;
-  }
-  #status{margin:0;font-size:.95rem;font-weight:600;color:var(--ok);}
-  .bar-actions{display:flex;gap:10px;margin-left:auto;}
-  .btn{
-    border:none;border-radius:10px;padding:11px 22px;
-    font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;
-    background:var(--primary);color:#fff;transition:.15s ease;
-    box-shadow:0 3px 10px rgba(31,78,140,.25);
-  }
-  .btn:hover{background:#173d70;transform:translateY(-1px);}
-  .btn.ghost{
-    background:#fff;color:var(--primary);border:1.5px solid var(--border);
-    box-shadow:none;
-  }
-  .btn.ghost:hover{background:var(--primary-soft);border-color:var(--primary);}
-
-  /* ---------- Results ---------- */
-  .results{
-    background:#fff;border:1px solid var(--border);border-radius:14px;
-    padding:36px 24px;text-align:center;
-    box-shadow:0 6px 24px rgba(20,40,80,.08);
-  }
-  .results h2{margin:0 0 14px;color:var(--primary);font-size:1.4rem;}
-  .results p{color:var(--muted);font-size:1rem;line-height:1.7;margin:0 0 24px;}
-  .results b{color:var(--ink);font-size:1.05rem;}
-
-  .hidden{display:none !important;}
-
-  /* ---------- Responsive ---------- */
-  @media (max-width:760px){
-    .board{grid-template-columns:1fr;gap:14px;}
-    header h1{font-size:1.25rem;}
-    .col{padding:13px;}
-    .card{font-size:.88rem;}
-    .bar{flex-direction:column;align-items:stretch;}
-    .bar-actions{margin-left:0;}
-    .btn{flex:1;text-align:center;}
-    .hud span{padding:6px 12px;font-size:.78rem;}
-  }
+:root{--navy:#2C3E50;--coral:#E74C3C;--coral-dark:#B83227;--coral-soft:#FDF0EE;--white:#fff;--bg:#F4F6F8;--line:#DCE2E8;--muted:#5B6A7A;--ok:#17784C;--ok-soft:#E8F5EE;--navy-soft:#EDF1F5;--shadow:0 6px 20px rgba(44,62,80,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font:400 15px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+.hidden{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 56px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--coral);padding:26px 16px}
+.top div{max-width:1008px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(1.3rem,4.5vw,1.8rem);line-height:1.25}
+.top p{margin:6px 0 0;color:#d5dde5}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:clamp(16px,3vw,28px);margin-top:20px;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+h2{margin:0 0 10px;font-size:1.2rem}
+h3{margin:0 0 12px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{min-height:46px;padding:10px 22px;border-radius:10px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;transition:.15s}
+.btn:hover:not(:disabled){box-shadow:0 5px 14px rgba(44,62,80,.22);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:22px}
+/* start screen */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.mode{text-align:left;padding:18px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:.15s}
+.mode:hover{border-color:var(--navy);box-shadow:var(--shadow);transform:translateY(-2px)}
+.mode b{display:block;font-size:1.02rem}
+.mode span{display:block;color:var(--muted);font-size:.88rem;margin:4px 0 12px}
+.mode em{font-style:normal;font-weight:700;color:var(--coral-dark)}
+ol.rules{margin:0;padding-left:20px}
+ol.rules li{margin:5px 0}
+/* quiz status */
+.status{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.status b{font-size:1.05rem}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;background:var(--navy-soft);font-weight:600;font-size:.85rem}
+.pill.review{background:var(--coral-soft);color:var(--coral-dark)}
+.bar{height:8px;background:var(--navy-soft);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s ease}
+.hint{margin:14px 0;color:var(--muted)}
+/* columns */
+.board{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:6px}
+.card{flex:1;width:100%;min-height:54px;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;background:#fff;border:1.5px solid var(--line);border-radius:10px;transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
+.card:hover:not(:disabled){border-color:var(--navy);box-shadow:var(--shadow);transform:translateY(-1px)}
+.card:disabled{cursor:default}
+.key{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;background:var(--navy-soft);font-weight:700;font-size:.82rem}
+.text{flex:1}
+.link{flex:none;font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:99px;background:var(--navy);color:#fff;white-space:nowrap}
+.card.matched{background:var(--navy-soft);border-color:#8798a9}
+.card.matched .key{background:var(--navy);color:#fff}
+.card.selected{border-color:var(--coral);background:var(--coral-soft);box-shadow:0 0 0 3px rgba(231,76,60,.22)}
+.card.selected .key{background:var(--coral-dark);color:#fff}
+.card.correct{border-color:var(--ok);background:var(--ok-soft)}
+.card.correct .link,.card.correct .key{background:var(--ok);color:#fff}
+.card.wrong{border-color:var(--coral-dark);background:var(--coral-soft);border-style:dashed}
+.card.wrong .link,.card.wrong .key{background:var(--coral-dark);color:#fff}
+.clear{flex:none;width:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:1.2rem}
+.clear:hover{border-color:var(--coral);color:var(--coral-dark)}
+/* classify */
+.statement{font-size:1.15rem;margin:8px 0 20px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* feedback */
+.feedback{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;animation:rise .3s ease}
+.verdict{font-weight:700;font-size:1.05rem;margin:0 0 12px}
+.key-list{list-style:none;margin:0;padding:0}
+.key-list li{padding:11px 14px;border-left:4px solid var(--ok);background:var(--bg);border-radius:6px;margin-bottom:8px}
+.key-list li.miss{border-color:var(--coral-dark)}
+.key-list small{display:block;color:var(--muted);font-size:.86rem}
+/* results */
+.big{font-size:clamp(2.6rem,11vw,4rem);font-weight:700;line-height:1;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stats div{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.stats b{display:block;font-size:1.4rem}
+@media(max-width:760px){
+  .board{grid-template-columns:1fr}
+  /* Column A becomes a compact grid that stays visible while choosing answers */
+  .colA{position:sticky;top:0;z-index:2;background:#fff;padding:8px 0;border-bottom:1px solid var(--line)}
+  .colA .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .colA .card{min-height:46px;padding:6px 8px;gap:6px;font-size:.84rem}
+  .colA .key{width:22px;height:22px}
+  .colA .link{padding:2px 6px}
+  .colA .clear{width:30px;flex:none}
+  .colA .row{min-width:0;gap:4px}
+  .colA .card{min-width:0;flex-wrap:wrap;column-gap:5px;row-gap:2px}
+  .colA .text{white-space:nowrap}
+  .options{grid-template-columns:1fr}
+  .actions .btn{flex:1 1 140px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){
+  .colA .card{flex-wrap:nowrap;min-height:44px;padding:4px 6px;column-gap:4px;font-size:.76rem}
+  .colA .key{width:18px;height:18px;font-size:.7rem}
+  .colA .link{padding:1px 4px;font-size:.68rem}
+}
 </style>
 </head>
 <body>
+<header class="top"><div>
+  <h1>Patents — Forms &amp; Official Fees</h1>
+  <p>Match the Columns · Competitive examination practice</p>
+</div></header>
 
-<div class="wrap">
+<main class="wrap">
+  <!-- Start screen -->
+  <section id="start" class="panel">
+    <p>Match each <strong>Form Number</strong> with its correct <strong>Form Name</strong>.<br><small>Source: Office of the Controller General of Patents, Designs &amp; Trade Marks, IP India.</small></p>
+    <h2>Instructions</h2>
+    <ol class="rules">
+      <li>Select an item in Column A, then select its answer in Column B.</li>
+      <li>To change a match, select the item again and pick another answer. Use × to clear it.</li>
+      <li>Each answer can be used once. Choosing a used answer moves it to the new item.</li>
+      <li>Submit when every item is matched. You then see the answer key.</li>
+      <li><strong>Adaptive review:</strong> anything you get wrong returns in a later question until you answer it correctly.</li>
+      <li>Your score counts first attempts only.</li>
+    </ol>
+    <div class="actions"><button class="btn mode-start" id="startBtn">Start Quiz</button></div>
+  </section>
 
-  <header>
-    <h1>Patents — Forms &amp; Official Fees</h1>
-    <p class="sub">
-      Match each <strong>Form Number</strong> with its correct <strong>Form Name</strong>.
-      Click a number on the left, then click its matching name on the right.
-      <br>
-      <strong>Adaptive review:</strong> any form you get wrong is queued
-      <span class="rev-key">↻</span> and reappears in the next round until you match it correctly.
-      <br>
-      Source: Office of the Controller General of Patents, Designs &amp; Trade Marks, IP India.
-    </p>
-  </header>
-
-  <div class="hud">
-    <span>Round <b id="roundNum">1</b> · Matched <b id="matchedNum">0</b>/<b id="roundSize">9</b></span>
-    <span class="ok">Correct <b id="correctNum">0</b></span>
-    <span class="bad">Mistakes <b id="wrongNum">0</b></span>
-    <span class="review">Review queue <b id="reviewNum">0</b></span>
-    <span>Progress <b id="progressNum">0</b>/<b id="totalForms">36</b></span>
-  </div>
-
-  <div class="board" id="board">
-    <div class="col">
-      <h2>Form Number</h2>
-      <div id="leftCol" class="list"></div>
+  <!-- Quiz screen -->
+  <section id="quiz" class="panel hidden">
+    <div class="status">
+      <div><b id="qNumber"></b> <span id="reviewTag" class="pill review hidden">Review</span></div>
+      <span class="pill" id="score" aria-live="polite"></span>
     </div>
-    <div class="col">
-      <h2>Form Name</h2>
-      <div id="rightCol" class="list"></div>
+    <div class="bar" role="progressbar" aria-label="Quiz completion" aria-valuemin="0" aria-valuemax="100" id="progress"><i></i></div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <div id="body"></div>
+    <div id="feedback" role="status"></div>
+    <div class="actions">
+      <button class="btn ghost" id="quitBtn">Back to start</button>
+      <button class="btn ghost" id="resetBtn">Reset Question</button>
+      <button class="btn" id="submitBtn">Submit Answer</button>
+      <button class="btn hidden" id="nextBtn">Next Question</button>
     </div>
-  </div>
+  </section>
 
-  <div class="bar" id="bar">
-    <p id="status"></p>
-    <div class="bar-actions">
-      <button id="restartBtn" class="btn ghost">Restart</button>
-      <button id="nextBtn" class="btn hidden">Next Round →</button>
-    </div>
-  </div>
-
-  <div id="results" class="results hidden">
-    <h2>Quiz Complete! 🎉</h2>
-    <p id="finalText"></p>
-    <button class="btn" id="againBtn">Play Again</button>
-  </div>
-
-</div>
+  <!-- Results screen -->
+  <section id="results" class="panel hidden"></section>
+</main>
 
 <script>
-/* =========================================================
-   FORM DATA  (source: IP India – Forms & Official Fees)
-   ========================================================= */
+/* ---------- Data (from the original quiz) ---------- */
 const FORMS = [
   { id:"1",   form:"Form 1",   name:"Application for Grant of Patent" },
   { id:"2",   form:"Form 2",   name:"Provisional / Complete Specification" },
@@ -250,300 +186,170 @@ const FORMS = [
   { id:"33",  form:"Form 33",  name:"Appeal against an order passed by the adjudicating officer" }
 ];
 
-const byId = new Map(FORMS.map(f => [f.id, f]));
-
-/* =========================================================
-   STATE
-   ========================================================= */
 const ROUND_SIZE = 9;
 
-let mistakeSet    = new Set();  // form ids queued for review (next round)
-let introduced    = new Set();  // form ids already shown at least once
-let wrongThisRound = new Set(); // form ids answered wrong in the current round
-let currentRound  = [];
-let roundNumber   = 0;
-
-let selLeft  = null;
-let selRight = null;
-let locked   = false;
-let stats    = { correct: 0, wrong: 0 };
-
-/* =========================================================
-   HELPERS
-   ========================================================= */
-function shuffle(arr){
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
+/* ---------- State ---------- */
+let S;
 const $ = id => document.getElementById(id);
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]} return a; };
+const chunk = (a,n) => a.length ? [a.slice(0,n), ...chunk(a.slice(n),n)] : [];
+const show = id => ['start','quiz','results'].forEach(s => $(s).classList.toggle('hidden', s!==id));
 
-/* =========================================================
-   ROUND BUILDER  (the adaptive-review engine)
-   ---------------------------------------------------------
-   1. Every form in `mistakeSet` is queued first (shuffled).
-   2. Remaining slots are filled with never-seen forms.
-   3. A form leaves `mistakeSet` only when it is matched
-      correctly *without* being missed in that same round.
-   ========================================================= */
-function buildRound(){
-  const reviewForms = shuffle(
-    [...mistakeSet].map(id => byId.get(id)).filter(Boolean)
-  );
-  const freshForms = shuffle(
-    FORMS.filter(f => !introduced.has(f.id))
-  );
-
-  const chosen = [];
-  const used   = new Set();
-
-  /* 1) review forms first, up to the round size */
-  for (const f of reviewForms){
-    if (chosen.length >= ROUND_SIZE) break;
-    if (used.has(f.id)) continue;
-    used.add(f.id);
-    chosen.push(f);
-  }
-
-  /* 2) fill the rest with brand-new forms */
-  for (const f of freshForms){
-    if (chosen.length >= ROUND_SIZE) break;
-    if (used.has(f.id)) continue;
-    used.add(f.id);
-    chosen.push(f);
-  }
-
-  chosen.forEach(f => introduced.add(f.id));
-  return chosen;
+function startQuiz(){
+  S = { total:FORMS.length, queue:chunk(shuffle(FORMS),ROUND_SIZE).map(items=>({items,review:false})),
+        index:0, score:0, mistakes:0, mastered:new Set(), missed:new Map() };
+  show('quiz');
+  loadQuestion();
 }
 
-/* =========================================================
-   RENDER
-   ========================================================= */
-function renderRound(){
-  selLeft  = null;
-  selRight = null;
-  locked   = false;
-  wrongThisRound = new Set();
-
-  const leftCol  = $('leftCol');
-  const rightCol = $('rightCol');
-  leftCol.innerHTML  = '';
-  rightCol.innerHTML = '';
-
-  /* --- Left column : Form numbers --- */
-  shuffle(currentRound).forEach(item => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'card' + (mistakeSet.has(item.id) ? ' review' : '');
-    btn.dataset.id = item.id;
-    btn.innerHTML = `<span class="tag">${item.form}</span>`;
-    btn.addEventListener('click', () => onPick(btn, 'left'));
-    leftCol.appendChild(btn);
-  });
-
-  /* --- Right column : Form names --- */
-  shuffle(currentRound).forEach(item => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'card';
-    btn.dataset.id = item.id;
-    btn.textContent = item.name;
-    btn.addEventListener('click', () => onPick(btn, 'right'));
-    rightCol.appendChild(btn);
-  });
-
-  $('status').textContent = '';
+function loadQuestion(){
+  const q = S.queue[S.index];
+  S.picks = {};            // item id -> chosen answer id (or 'rev' / 'both')
+  S.selected = null;       // Column A item awaiting an answer
+  S.submitted = false;
+  S.order = shuffle(q.items);
+  S.answers = shuffle(q.items);
+  $('qNumber').textContent = `Question ${S.index+1} of ${S.queue.length}`;
+  $('reviewTag').classList.toggle('hidden', !q.review);
+  $('feedback').innerHTML = '';
+  $('submitBtn').classList.remove('hidden');
+  $('resetBtn').classList.remove('hidden');
   $('nextBtn').classList.add('hidden');
-  updateHud();
+  render();
+  updateStatus();
 }
 
-/* =========================================================
-   INTERACTION
-   ========================================================= */
-function onPick(el, side){
-  if (locked || el.classList.contains('matched')) return;
+function updateStatus(){
+  const pct = Math.round(S.mastered.size / S.total * 100);
+  $('score').textContent = `Score ${S.score} / ${S.total}`;
+  $('progress').setAttribute('aria-valuenow', pct);
+  $('progress').firstElementChild.style.width = pct + '%';
+}
 
-  if (side === 'left'){
-    if (selLeft === el){
-      el.classList.remove('selected');
-      selLeft = null;
-      return;
+/* ---------- Rendering ---------- */
+const letter = i => "ABCDEFGHI"[i];   // answer keys for Column B
+
+function render(){
+  // remember keyboard focus across re-renders
+  const focus = document.activeElement?.dataset?.f;
+  renderMatch();
+  if (focus) document.querySelector(`[data-f="${focus}"]`)?.focus({preventScroll:true});
+  const q = S.queue[S.index];
+  $('submitBtn').disabled = q.items.some(i => !S.picks[i.id]);
+  $('resetBtn').disabled = !Object.keys(S.picks).length && !S.selected;
+}
+
+function renderMatch(){
+  const done = S.submitted, items = S.order;
+  const left = items.map((g,n) => {
+    const pick = S.picks[g.id], idx = S.answers.findIndex(a => a.id===pick);
+    const state = done ? (pick===g.id?'correct':'wrong') : S.selected===g.id ? 'selected' : pick ? 'matched' : '';
+    return `<div class="row">
+      <button class="card ${state}" data-item="${g.id}" data-f="i${g.id}" aria-pressed="${S.selected===g.id}" ${done?'disabled':''}>
+        <span class="key">${n+1}</span><span class="text"><b>${g.form}</b></span>
+        ${pick ? `<span class="link">${done?(pick===g.id?'✓ ':'✗ '):'→ '}${letter(idx)}</span>` : ''}
+      </button>
+      ${pick && !done ? `<button class="clear" data-clear="${g.id}" data-f="c${g.id}" aria-label="Clear match for ${g.form}">×</button>` : ''}
+    </div>`;
+  }).join('');
+  const right = S.answers.map((a,i) => {
+    const owner = items.findIndex(g => S.picks[g.id]===a.id);
+    const state = owner<0 ? '' : done ? (items[owner].id===a.id?'correct':'wrong') : 'matched';
+    return `<button class="card ${state}" data-answer="${a.id}" data-f="a${a.id}" ${done?'disabled':''}>
+      <span class="key">${letter(i)}</span><span class="text">${a.name}</span>
+      ${owner>=0 ? `<span class="link">${done?(state==='correct'?'✓ ':'✗ '):''}${owner+1}</span>` : ''}
+    </button>`;
+  }).join('');
+  $('body').innerHTML = `<div class="board">
+    <div class="colA"><h3>Column A · Form Number</h3><div class="list">${left}</div></div>
+    <div><h3>Column B · Form Name</h3><div class="list">${right}</div></div></div>`;
+  const sel = items.find(g => g.id===S.selected);
+  $('hint').textContent = done ? '' : sel ? `${sel.form} selected. Now choose its name in Column B.`
+    : `Select a form in Column A. ${Object.keys(S.picks).length} of ${items.length} matched.`;
+}
+
+/* ---------- Interaction ---------- */
+$('body').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || S.submitted) return;
+  const {item, answer, clear} = b.dataset;
+  if (item) S.selected = S.selected===item ? null : item;
+  if (clear) delete S.picks[clear];
+  if (answer){
+    const owner = Object.keys(S.picks).find(k => S.picks[k]===answer);
+    if (!S.selected){
+      // tapping a used answer with nothing selected picks up its item
+      if (owner) S.selected = owner;
+      else { $('hint').textContent = 'First select a form in Column A.'; return; }
+    } else {
+      if (owner) delete S.picks[owner];   // one answer, one item
+      S.picks[S.selected] = answer;
+      S.selected = null;
     }
-    if (selLeft) selLeft.classList.remove('selected');
-    selLeft = el;
-    el.classList.add('selected');
-  } else {
-    if (selRight === el){
-      el.classList.remove('selected');
-      selRight = null;
-      return;
-    }
-    if (selRight) selRight.classList.remove('selected');
-    selRight = el;
-    el.classList.add('selected');
   }
+  render();
+});
 
-  if (selLeft && selRight) checkMatch();
+function submit(){
+  const q = S.queue[S.index];
+  if (S.submitted || q.items.some(i => !S.picks[i.id])) return;
+  S.submitted = true;
+  S.selected = null;
+  const wrong = [];
+  q.items.forEach(i => {
+    const ok = S.picks[i.id] === i.id;
+    if (ok){ S.mastered.add(i.id); if (!q.review) S.score++; }
+    else { wrong.push(i); S.mistakes++; S.missed.set(i.id,i); }
+  });
+  // queue missed items again
+  if (wrong.length) S.queue.push({items:wrong, review:true});
+  $('qNumber').textContent = `Question ${S.index+1} of ${S.queue.length}`;
+  render();
+  updateStatus();
+
+  const key = q.items.map(i => {
+    const miss = wrong.includes(i);
+    return `<li class="${miss?'miss':''}"><b>${miss?'✗':'✓'} ${i.form}</b> — ${i.name}</li>`;
+  }).join('');
+  const n = q.items.length, right = n-wrong.length;
+  $('feedback').innerHTML = `<div class="feedback">
+    <p class="verdict">${n>1 ? `${right} of ${n} correct` : right ? '✓ Correct' : '✗ Incorrect'}${wrong.length?' · queued for review':''}</p>
+    <h3>Answer key</h3><ul class="key-list">${key}</ul></div>`;
+  $('submitBtn').classList.add('hidden');
+  $('resetBtn').classList.add('hidden');
+  $('nextBtn').textContent = S.index===S.queue.length-1 ? 'View Results' : 'Next Question';
+  $('nextBtn').classList.remove('hidden');
+  $('nextBtn').focus({preventScroll:true});
 }
 
-function checkMatch(){
-  const l = selLeft;
-  const r = selRight;
-
-  if (l.dataset.id === r.dataset.id){
-    /* ---------- CORRECT ---------- */
-    const id = l.dataset.id;
-
-    l.classList.remove('selected');
-    r.classList.remove('selected');
-    l.classList.add('matched');
-    r.classList.add('matched');
-
-    /* Clear from review ONLY if it wasn't missed in this same round */
-    if (!wrongThisRound.has(id)) mistakeSet.delete(id);
-
-    stats.correct++;
-    selLeft  = null;
-    selRight = null;
-    updateHud();
-
-    /* Round finished? */
-    const matched = $('leftCol').querySelectorAll('.card.matched').length;
-    if (matched === currentRound.length) onRoundComplete();
-
-  } else {
-    /* ---------- WRONG ---------- */
-    /* The form number you were trying to identify is the one
-       that gets queued for review. */
-    const missedId = l.dataset.id;
-    wrongThisRound.add(missedId);
-    mistakeSet.add(missedId);
-
-    stats.wrong++;
-    locked = true;
-    l.classList.add('wrong');
-    r.classList.add('wrong');
-    updateHud();
-
-    setTimeout(() => {
-      l.classList.remove('wrong', 'selected');
-      r.classList.remove('wrong', 'selected');
-      selLeft  = null;
-      selRight = null;
-      locked   = false;
-    }, 560);
-  }
-}
-
-/* =========================================================
-   HUD
-   ========================================================= */
-function updateHud(){
-  $('roundNum').textContent    = roundNumber;
-  $('roundSize').textContent   = currentRound.length;
-  $('matchedNum').textContent  = $('leftCol').querySelectorAll('.card.matched').length;
-  $('correctNum').textContent  = stats.correct;
-  $('wrongNum').textContent    = stats.wrong;
-  $('reviewNum').textContent   = mistakeSet.size;
-  $('progressNum').textContent = introduced.size;
-  $('totalForms').textContent  = FORMS.length;
-}
-
-/* =========================================================
-   COMPLETION LOGIC
-   ========================================================= */
-function quizComplete(){
-  return mistakeSet.size === 0 && introduced.size === FORMS.length;
-}
-
-function onRoundComplete(){
-  const done    = quizComplete();
-  const pending = mistakeSet.size;
-
-  if (done){
-    $('status').textContent = 'All forms mastered! 🎉';
-  } else if (pending > 0){
-    $('status').textContent =
-      `Round complete — ${pending} form${pending === 1 ? '' : 's'} queued for review next round.`;
-  } else {
-    $('status').textContent = 'Round complete — moving on to new forms.';
-  }
-
-  const btn = $('nextBtn');
-  btn.textContent = done ? 'View Results' : 'Next Round →';
-  btn.classList.remove('hidden');
-}
-
-/* =========================================================
-   ROUND / QUIZ FLOW
-   ========================================================= */
-function nextRound(){
-  $('nextBtn').classList.add('hidden');
-  $('status').textContent = '';
-
-  if (quizComplete()){
-    showResults();
-    return;
-  }
-
-  currentRound = buildRound();
-  roundNumber++;
-  renderRound();
+function next(){
+  if (++S.index < S.queue.length) loadQuestion();
+  else showResults();
+  window.scrollTo({top:0});
 }
 
 function showResults(){
-  $('board').classList.add('hidden');
-  $('bar').classList.add('hidden');
-
-  const attempts = stats.correct + stats.wrong;
-  const accuracy = attempts
-    ? Math.round((stats.correct / attempts) * 100)
-    : 0;
-
-  $('finalText').innerHTML =
-    `You mastered all <b>${FORMS.length}</b> patent forms in ` +
-    `<b>${roundNumber}</b> round${roundNumber === 1 ? '' : 's'}.<br>` +
-    `Correct matches: <b>${stats.correct}</b> · ` +
-    `Mistakes: <b>${stats.wrong}</b> · ` +
-    `Accuracy: <b>${accuracy}%</b>`;
-
-  $('results').classList.remove('hidden');
+  const pct = Math.round(S.score/S.total*100);
+  const summary = pct>=85 ? 'Excellent recall. Revise the few you missed.'
+    : pct>=60 ? 'Good base. Go over the items below once more.'
+    : 'Needs revision. Study the answer key, then retry.';
+  const missed = [...S.missed.values()].map(i => `<li class="miss"><b>${i.form}</b> — ${i.name}</li>`).join('');
+  $('results').innerHTML = `<h3>Final result</h3>
+    <div class="big">${pct}%</div>
+    <p><b>${S.score} of ${S.total}</b> correct at first attempt. ${summary}</p>
+    <div class="stats"><div><b>${S.score}</b>Score</div><div><b>${S.mistakes}</b>Mistakes</div><div><b>${S.queue.length}</b>Questions</div></div>
+    ${missed ? `<h3>Missed at least once</h3><ul class="key-list">${missed}</ul>` : ''}
+    <div class="actions"><button class="btn ghost" id="homeBtn">Back to start</button><button class="btn" id="retryBtn">Retry Quiz</button></div>`;
+  show('results');
+  $('homeBtn').onclick = () => show('start');
+  $('retryBtn').onclick = startQuiz;
 }
 
-/* =========================================================
-   START / RESTART
-   ========================================================= */
-function startQuiz(){
-  stats          = { correct: 0, wrong: 0 };
-  mistakeSet     = new Set();
-  introduced     = new Set();
-  wrongThisRound = new Set();
-  roundNumber    = 0;
-
-  currentRound = buildRound();
-  roundNumber  = 1;
-
-  $('results').classList.add('hidden');
-  $('board').classList.remove('hidden');
-  $('bar').classList.remove('hidden');
-
-  renderRound();
-}
-
-/* =========================================================
-   EVENT BINDINGS
-   ========================================================= */
-$('nextBtn').addEventListener('click', nextRound);
-$('restartBtn').addEventListener('click', startQuiz);
-$('againBtn').addEventListener('click', startQuiz);
-
-/* Kick things off */
-startQuiz();
+$('startBtn').onclick = startQuiz;
+$('submitBtn').onclick = submit;
+$('nextBtn').onclick = next;
+$('resetBtn').onclick = () => { S.picks = {}; S.selected = null; render(); };
+$('quitBtn').onclick = () => show('start');
 </script>
 </body>
 </html>
