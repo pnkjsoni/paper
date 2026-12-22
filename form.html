@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patents Forms – Match the Column Quiz | IP India</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --ink:#1b2438;
+    --muted:#6b7794;
+    --primary:#1f4e8c;
+    --primary-soft:#e8effa;
+    --ok:#1a8f5a;
+    --ok-soft:#e2f6ec;
+    --bad:#c8352f;
+    --bad-soft:#fdeaea;
+    --border:#dbe2ee;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:24px 16px 60px;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:linear-gradient(180deg,#eef3fb,#f7f9fd 320px);
+    color:var(--ink);
+  }
+  .wrap{max-width:1100px;margin:0 auto;}
+
+  header{text-align:center;margin-bottom:20px;}
+  header h1{font-size:1.55rem;margin:0 0 8px;color:var(--primary);letter-spacing:.2px;}
+  header .sub{
+    margin:0 auto;max-width:720px;color:var(--muted);
+    font-size:.92rem;line-height:1.55;
+  }
+
+  /* ---------- HUD ---------- */
+  .hud{
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+    margin:18px 0 22px;
+  }
+  .hud span{
+    background:#fff;border:1px solid var(--border);border-radius:999px;
+    padding:7px 16px;font-size:.85rem;color:var(--muted);
+    box-shadow:0 1px 3px rgba(20,40,80,.05);
+  }
+  .hud b{color:var(--ink);}
+  .hud .ok b{color:var(--ok);}
+  .hud .bad b{color:var(--bad);}
+
+  /* ---------- Board ---------- */
+  .board{
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;
+  }
+  .col{
+    background:#fff;border:1px solid var(--border);border-radius:14px;
+    padding:16px;box-shadow:0 4px 16px rgba(20,40,80,.05);
+  }
+  .col h2{
+    margin:0 0 14px;font-size:.78rem;text-transform:uppercase;
+    letter-spacing:1.4px;color:var(--muted);font-weight:700;
+  }
+  .list{display:flex;flex-direction:column;gap:9px;}
+
+  /* ---------- Cards ---------- */
+  .card{
+    position:relative;width:100%;text-align:left;
+    background:#fff;border:1.5px solid var(--border);border-radius:10px;
+    padding:11px 14px;font:inherit;font-size:.92rem;line-height:1.35;
+    color:var(--ink);cursor:pointer;transition:all .15s ease;
+  }
+  .card:hover:not(.matched){
+    border-color:var(--primary);
+    box-shadow:0 3px 12px rgba(31,78,140,.14);
+    transform:translateY(-1px);
+  }
+  .card.selected{
+    border-color:var(--primary);background:var(--primary-soft);
+    box-shadow:0 0 0 3px rgba(31,78,140,.16);
+  }
+  .card.matched{
+    border-color:var(--ok);background:var(--ok-soft);
+    color:#146b45;cursor:default;padding-right:34px;
+  }
+  .card.matched::after{
+    content:"✓";position:absolute;right:12px;top:50%;
+    transform:translateY(-50%);color:var(--ok);font-weight:800;
+  }
+  .card.wrong{
+    border-color:var(--bad);background:var(--bad-soft);
+    animation:shake .4s ease;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-6px)}
+    75%{transform:translateX(6px)}
+  }
+  .tag{font-weight:700;color:var(--primary);letter-spacing:.3px;}
+  .card.matched .tag{color:#146b45;}
+
+  /* ---------- Bottom bar ---------- */
+  .bar{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+    justify-content:space-between;margin-top:22px;
+  }
+  #status{margin:0;font-size:.95rem;font-weight:600;color:var(--ok);}
+  .bar-actions{display:flex;gap:10px;margin-left:auto;}
+  .btn{
+    border:none;border-radius:10px;padding:11px 22px;
+    font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;
+    background:var(--primary);color:#fff;transition:.15s ease;
+    box-shadow:0 3px 10px rgba(31,78,140,.25);
+  }
+  .btn:hover{background:#173d70;transform:translateY(-1px);}
+  .btn.ghost{
+    background:#fff;color:var(--primary);border:1.5px solid var(--border);
+    box-shadow:none;
+  }
+  .btn.ghost:hover{background:var(--primary-soft);border-color:var(--primary);}
+
+  /* ---------- Results ---------- */
+  .results{
+    background:#fff;border:1px solid var(--border);border-radius:14px;
+    padding:36px 24px;text-align:center;
+    box-shadow:0 6px 24px rgba(20,40,80,.08);
+  }
+  .results h2{margin:0 0 14px;color:var(--primary);font-size:1.4rem;}
+  .results p{color:var(--muted);font-size:1rem;line-height:1.7;margin:0 0 24px;}
+  .results b{color:var(--ink);font-size:1.05rem;}
+
+  .hidden{display:none !important;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:760px){
+    .board{grid-template-columns:1fr;gap:14px;}
+    header h1{font-size:1.25rem;}
+    .col{padding:13px;}
+    .card{font-size:.88rem;}
+    .bar{flex-direction:column;align-items:stretch;}
+    .bar-actions{margin-left:0;}
+    .btn{flex:1;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <h1>Patents — Forms &amp; Official Fees</h1>
+    <p class="sub">
+      Match each <strong>Form Number</strong> with its correct <strong>Form Name</strong>.
+      Click a form number on the left, then click its matching name on the right.
+      Source: Office of the Controller General of Patents, Designs &amp; Trade Marks, IP India.
+    </p>
+  </header>
+
+  <div class="hud">
+    <span>Round <b id="roundNum">1</b> / <b id="roundTotal">4</b></span>
+    <span>Matched <b id="matchedNum">0</b> / <b id="roundSize">9</b></span>
+    <span class="ok">Correct <b id="correctNum">0</b></span>
+    <span class="bad">Mistakes <b id="wrongNum">0</b></span>
+  </div>
+
+  <div class="board" id="board">
+    <div class="col">
+      <h2>Form Number</h2>
+      <div id="leftCol" class="list"></div>
+    </div>
+    <div class="col">
+      <h2>Form Name</h2>
+      <div id="rightCol" class="list"></div>
+    </div>
+  </div>
+
+  <div class="bar" id="bar">
+    <p id="status"></p>
+    <div class="bar-actions">
+      <button id="restartBtn" class="btn ghost">Restart</button>
+      <button id="nextBtn" class="btn hidden">Next Round →</button>
+    </div>
+  </div>
+
+  <div id="results" class="results hidden">
+    <h2>Quiz Complete! 🎉</h2>
+    <p id="finalText"></p>
+    <button class="btn" id="againBtn">Play Again</button>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   FORM DATA  (source: IP India – Forms & Official Fees)
+   ========================================================= */
+const FORMS = [
+  { id:"1",   form:"Form 1",   name:"Application for Grant of Patent" },
+  { id:"2",   form:"Form 2",   name:"Provisional / Complete Specification" },
+  { id:"3",   form:"Form 3",   name:"Statement and Undertaking Under Section 8" },
+  { id:"4",   form:"Form 4",   name:"Request for Extension of Time or Condonation of Delay" },
+  { id:"5",   form:"Form 5",   name:"Declaration as to Inventorship" },
+  { id:"6",   form:"Form 6",   name:"Claim or Request Regarding any Change in Applicant for Patent" },
+  { id:"7",   form:"Form 7",   name:"Notice of Opposition" },
+  { id:"7A",  form:"Form 7A",  name:"Representation for Opposition to Grant of Patent" },
+  { id:"8",   form:"Form 8",   name:"Request or Claim regarding mention of Inventor as such in a Patent" },
+  { id:"8A",  form:"Form 8A",  name:"Certificate of Inventorship" },
+  { id:"9",   form:"Form 9",   name:"Request for Publication" },
+  { id:"10",  form:"Form 10",  name:"Application for Amendment of Patent" },
+  { id:"11",  form:"Form 11",  name:"Application for Direction of The Controller" },
+  { id:"12",  form:"Form 12",  name:"Request for Grant of Patent Under Section 26(1) and 52(2)" },
+  { id:"13",  form:"Form 13",  name:"Application for Amendment of The Application for Patent / Complete Specification" },
+  { id:"14",  form:"Form 14",  name:"Notice of Opposition to Amendment / Restoration / Surrender" },
+  { id:"15",  form:"Form 15",  name:"Application for Restoration of Patent" },
+  { id:"16",  form:"Form 16",  name:"Application for Registration of Title / Interest" },
+  { id:"17",  form:"Form 17",  name:"Application for Compulsory Licence" },
+  { id:"18",  form:"Form 18",  name:"Request / Express Request for Examination of Application for Patent" },
+  { id:"18A", form:"Form 18A", name:"Request For Expedited Examination Of Application For Patent" },
+  { id:"19",  form:"Form 19",  name:"Application for Revocation of a Patent for Non Working" },
+  { id:"20",  form:"Form 20",  name:"Application for Revision of Terms And Conditions of Licence" },
+  { id:"21",  form:"Form 21",  name:"Request for Termination of Compulsory Licence" },
+  { id:"22",  form:"Form 22",  name:"Application for Registration of Patent Agent" },
+  { id:"23",  form:"Form 23",  name:"Application for The Restoration of Name in The Register of Patent Agents" },
+  { id:"24",  form:"Form 24",  name:"Application for Review / Setting Aside Controller Decision / Order" },
+  { id:"25",  form:"Form 25",  name:"Request for Permission for Making Patent Application Outside India" },
+  { id:"26",  form:"Form 26",  name:"Authorisation of a Patent Agent / Any Person in a Matter or Proceeding Under The Act" },
+  { id:"27",  form:"Form 27",  name:"Statement Regarding the Working of the Patented Invention on Commercial Scale in India" },
+  { id:"28",  form:"Form 28",  name:"To Be Submitted By Small Entity / Startup" },
+  { id:"29",  form:"Form 29",  name:"Request For Withdrawal Of The Application For Patent" },
+  { id:"30",  form:"Form 30",  name:"To Be Used When No Other Form Is Prescribed" },
+  { id:"31",  form:"Form 31",  name:"Grace Period" },
+  { id:"32",  form:"Form 32",  name:"Complaint for contravention of sections 120, 122 and 123" },
+  { id:"33",  form:"Form 33",  name:"Appeal against an order passed by the adjudicating officer" }
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const ROUND_SIZE = 9;
+
+let rounds = [];
+let roundIndex = 0;
+let selLeft = null;
+let selRight = null;
+let locked = false;
+let stats = { correct: 0, wrong: 0 };
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function shuffle(arr){
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const $ = id => document.getElementById(id);
+
+/* =========================================================
+   ROUND BUILDING
+   ========================================================= */
+function buildRounds(){
+  const pool = shuffle(FORMS);
+  rounds = [];
+  for (let i = 0; i < pool.length; i += ROUND_SIZE){
+    rounds.push(pool.slice(i, i + ROUND_SIZE));
+  }
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function renderRound(){
+  selLeft = null;
+  selRight = null;
+  locked = false;
+
+  const items = rounds[roundIndex];
+  const leftCol  = $('leftCol');
+  const rightCol = $('rightCol');
+
+  leftCol.innerHTML  = '';
+  rightCol.innerHTML = '';
+
+  /* --- Left column : Form numbers --- */
+  shuffle(items).forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'card';
+    btn.dataset.id = item.id;
+    btn.innerHTML = `<span class="tag">${item.form}</span>`;
+    btn.addEventListener('click', () => onPick(btn, 'left'));
+    leftCol.appendChild(btn);
+  });
+
+  /* --- Right column : Form names --- */
+  shuffle(items).forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'card';
+    btn.dataset.id = item.id;
+    btn.textContent = item.name;
+    btn.addEventListener('click', () => onPick(btn, 'right'));
+    rightCol.appendChild(btn);
+  });
+
+  $('status').textContent = '';
+  $('nextBtn').classList.add('hidden');
+  updateHud();
+}
+
+/* =========================================================
+   INTERACTION
+   ========================================================= */
+function onPick(el, side){
+  if (locked || el.classList.contains('matched')) return;
+
+  if (side === 'left'){
+    if (selLeft === el){                 // click again to deselect
+      el.classList.remove('selected');
+      selLeft = null;
+      return;
+    }
+    if (selLeft) selLeft.classList.remove('selected');
+    selLeft = el;
+    el.classList.add('selected');
+  } else {
+    if (selRight === el){
+      el.classList.remove('selected');
+      selRight = null;
+      return;
+    }
+    if (selRight) selRight.classList.remove('selected');
+    selRight = el;
+    el.classList.add('selected');
+  }
+
+  if (selLeft && selRight) checkMatch();
+}
+
+function checkMatch(){
+  const l = selLeft;
+  const r = selRight;
+
+  if (l.dataset.id === r.dataset.id){
+    /* ---- CORRECT ---- */
+    l.classList.remove('selected');
+    r.classList.remove('selected');
+    l.classList.add('matched');
+    r.classList.add('matched');
+    stats.correct++;
+    selLeft = null;
+    selRight = null;
+    updateHud();
+
+    /* Round finished? */
+    const done = $('leftCol').querySelectorAll('.card.matched').length;
+    if (done === rounds[roundIndex].length) onRoundComplete();
+
+  } else {
+    /* ---- WRONG ---- */
+    stats.wrong++;
+    locked = true;
+    l.classList.add('wrong');
+    r.classList.add('wrong');
+    updateHud();
+
+    setTimeout(() => {
+      l.classList.remove('wrong', 'selected');
+      r.classList.remove('wrong', 'selected');
+      selLeft = null;
+      selRight = null;
+      locked = false;
+    }, 560);
+  }
+}
+
+/* =========================================================
+   HUD
+   ========================================================= */
+function updateHud(){
+  $('roundNum').textContent   = roundIndex + 1;
+  $('roundTotal').textContent = rounds.length;
+  $('roundSize').textContent  = rounds[roundIndex].length;
+  $('matchedNum').textContent = $('leftCol').querySelectorAll('.card.matched').length;
+  $('correctNum').textContent = stats.correct;
+  $('wrongNum').textContent   = stats.wrong;
+}
+
+/* =========================================================
+   ROUND / QUIZ FLOW
+   ========================================================= */
+function onRoundComplete(){
+  const isLast = roundIndex === rounds.length - 1;
+  $('status').textContent = isLast
+    ? 'All rounds finished!'
+    : `Round ${roundIndex + 1} complete! Well done 🎯`;
+
+  const btn = $('nextBtn');
+  btn.textContent = isLast ? 'View Results' : 'Next Round →';
+  btn.classList.remove('hidden');
+}
+
+function nextRound(){
+  $('nextBtn').classList.add('hidden');
+  $('status').textContent = '';
+
+  if (roundIndex === rounds.length - 1){
+    showResults();
+    return;
+  }
+  roundIndex++;
+  renderRound();
+}
+
+function showResults(){
+  $('board').classList.add('hidden');
+  $('bar').classList.add('hidden');
+
+  const totalAttempts = stats.correct + stats.wrong;
+  const accuracy = totalAttempts
+    ? Math.round((stats.correct / totalAttempts) * 100)
+    : 0;
+
+  $('finalText').innerHTML =
+    `You matched <b>${stats.correct}</b> of <b>${FORMS.length}</b> forms correctly ` +
+    `with <b>${stats.wrong}</b> mistake${stats.wrong === 1 ? '' : 's'}.<br>` +
+    `Accuracy: <b>${accuracy}%</b>`;
+
+  $('results').classList.remove('hidden');
+}
+
+/* =========================================================
+   START / RESTART
+   ========================================================= */
+function startQuiz(){
+  stats = { correct: 0, wrong: 0 };
+  roundIndex = 0;
+  buildRounds();
+
+  $('results').classList.add('hidden');
+  $('board').classList.remove('hidden');
+  $('bar').classList.remove('hidden');
+
+  renderRound();
+}
+
+/* =========================================================
+   EVENT BINDINGS
+   ========================================================= */
+$('nextBtn').addEventListener('click', nextRound);
+$('restartBtn').addEventListener('click', startQuiz);
+$('againBtn').addEventListener('click', startQuiz);
+
+/* Kick things off */
+startQuiz();
+</script>
+</body>
+</html>
