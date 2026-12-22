@@ -4,299 +4,147 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revocation of Patent – Grounds Quiz | Section 64, Patents Act</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-  :root{
-    --ink:#1b2438;
-    --muted:#6b7794;
-    --primary:#1f4e8c;
-    --primary-soft:#e8effa;
-    --ok:#1a8f5a;
-    --ok-soft:#e2f6ec;
-    --bad:#c8352f;
-    --bad-soft:#fdeaea;
-    --review:#b8860b;
-    --border:#dbe2ee;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    padding:24px 16px 60px;
-    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-    background:linear-gradient(180deg,#eef3fb,#f7f9fd 320px);
-    color:var(--ink);
-  }
-  .wrap{max-width:1100px;margin:0 auto;}
-
-  header{text-align:center;margin-bottom:18px;}
-  header h1{font-size:1.55rem;margin:0 0 8px;color:var(--primary);letter-spacing:.2px;}
-  header .sub{
-    margin:0 auto;max-width:840px;color:var(--muted);
-    font-size:.92rem;line-height:1.55;
-  }
-  header .sub .rev-key{color:var(--review);font-weight:700;}
-
-  /* ---------- Tabs ---------- */
-  .tabs{
-    display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
-    margin:0 0 22px;
-  }
-  .tab{
-    background:#fff;border:1.5px solid var(--border);border-radius:999px;
-    padding:10px 22px;font:inherit;font-size:.9rem;font-weight:600;
-    color:var(--muted);cursor:pointer;transition:.15s ease;
-  }
-  .tab:hover{border-color:var(--primary);color:var(--primary);}
-  .tab.active{
-    background:var(--primary);border-color:var(--primary);color:#fff;
-    box-shadow:0 3px 10px rgba(31,78,140,.25);
-  }
-
-  /* ---------- HUD ---------- */
-  .hud{
-    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
-    margin:18px 0 22px;
-  }
-  .hud span{
-    background:#fff;border:1px solid var(--border);border-radius:999px;
-    padding:7px 16px;font-size:.85rem;color:var(--muted);
-    box-shadow:0 1px 3px rgba(20,40,80,.05);
-    white-space:nowrap;
-  }
-  .hud b{color:var(--ink);}
-  .hud .ok b{color:var(--ok);}
-  .hud .bad b{color:var(--bad);}
-  .hud .review b{color:var(--review);}
-
-  /* ---------- Board (match mode) ---------- */
-  .board{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-  .col{
-    background:#fff;border:1px solid var(--border);border-radius:14px;
-    padding:16px;box-shadow:0 4px 16px rgba(20,40,80,.05);
-  }
-  .col h2{
-    margin:0 0 14px;font-size:.78rem;text-transform:uppercase;
-    letter-spacing:1.4px;color:var(--muted);font-weight:700;
-  }
-  .list{display:flex;flex-direction:column;gap:9px;}
-
-  .card{
-    position:relative;width:100%;text-align:left;
-    background:#fff;border:1.5px solid var(--border);border-radius:10px;
-    padding:11px 14px;font:inherit;font-size:.9rem;line-height:1.38;
-    color:var(--ink);cursor:pointer;transition:all .15s ease;
-  }
-  .card:hover:not(.matched){
-    border-color:var(--primary);
-    box-shadow:0 3px 12px rgba(31,78,140,.14);
-    transform:translateY(-1px);
-  }
-  .card.selected{
-    border-color:var(--primary);background:var(--primary-soft);
-    box-shadow:0 0 0 3px rgba(31,78,140,.16);
-  }
-  .card.matched{
-    border-color:var(--ok);background:var(--ok-soft);
-    color:#146b45;cursor:default;padding-right:34px;
-  }
-  .card.matched::after{
-    content:"✓";position:absolute;right:12px;top:50%;
-    transform:translateY(-50%);color:var(--ok);font-weight:800;
-  }
-  .card.wrong{
-    border-color:var(--bad);background:var(--bad-soft);
-    animation:shake .4s ease;
-  }
-  @keyframes shake{
-    0%,100%{transform:translateX(0)}
-    25%{transform:translateX(-6px)}
-    75%{transform:translateX(6px)}
-  }
-  .tag{font-weight:700;color:var(--primary);letter-spacing:.3px;}
-  .card.matched .tag{color:#146b45;}
-  .card.review:not(.matched) .tag::after{
-    content:" ↻";color:var(--review);font-weight:800;
-  }
-
-  /* ---------- Classify mode ---------- */
-  .quiz-card{
-    background:#fff;border:1px solid var(--border);border-radius:14px;
-    padding:26px 24px;box-shadow:0 4px 16px rgba(20,40,80,.05);
-    max-width:760px;margin:0 auto;
-  }
-  .q-progress{
-    font-size:.76rem;text-transform:uppercase;letter-spacing:1.4px;
-    color:var(--muted);font-weight:700;margin-bottom:14px;
-  }
-  .q-text{
-    font-size:1.06rem;line-height:1.55;margin:0 0 22px;
-    color:var(--ink);min-height:3.2em;
-  }
-  .q-options{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
-  .q-opt{
-    flex:1;min-width:150px;padding:13px 16px;
-    border:1.5px solid var(--border);border-radius:10px;
-    background:#fff;font:inherit;font-size:.92rem;font-weight:600;
-    cursor:pointer;transition:.15s ease;color:var(--ink);
-  }
-  .q-opt:hover:not(:disabled){border-color:var(--primary);background:var(--primary-soft);}
-  .q-opt:disabled{cursor:default;opacity:.85;}
-  .q-opt.correct{border-color:var(--ok);background:var(--ok-soft);color:#146b45;}
-  .q-opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:#a42a25;}
-  .q-feedback{min-height:1.5em;font-size:.92rem;font-weight:600;margin-bottom:16px;}
-  .q-feedback.ok{color:var(--ok);}
-  .q-feedback.bad{color:var(--bad);}
-
-  /* ---------- Bottom bar ---------- */
-  .bar{
-    display:flex;flex-wrap:wrap;gap:14px;align-items:center;
-    justify-content:space-between;margin-top:22px;
-  }
-  #mStatus,#cStatus{margin:0;font-size:.95rem;font-weight:600;color:var(--ok);}
-  .bar-actions{display:flex;gap:10px;margin-left:auto;}
-  .btn{
-    border:none;border-radius:10px;padding:11px 22px;
-    font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;
-    background:var(--primary);color:#fff;transition:.15s ease;
-    box-shadow:0 3px 10px rgba(31,78,140,.25);
-  }
-  .btn:hover{background:#173d70;transform:translateY(-1px);}
-  .btn.ghost{
-    background:#fff;color:var(--primary);border:1.5px solid var(--border);
-    box-shadow:none;
-  }
-  .btn.ghost:hover{background:var(--primary-soft);border-color:var(--primary);}
-  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
-
-  /* ---------- Results ---------- */
-  .results{
-    background:#fff;border:1px solid var(--border);border-radius:14px;
-    padding:36px 24px;text-align:center;
-    box-shadow:0 6px 24px rgba(20,40,80,.08);
-  }
-  .results h2{margin:0 0 14px;color:var(--primary);font-size:1.4rem;}
-  .results p{color:var(--muted);font-size:1rem;line-height:1.7;margin:0 0 24px;}
-  .results b{color:var(--ink);font-size:1.05rem;}
-
-  .hidden{display:none !important;}
-
-  /* ---------- Responsive ---------- */
-  @media (max-width:760px){
-    .board{grid-template-columns:1fr;gap:14px;}
-    header h1{font-size:1.2rem;}
-    .col{padding:13px;}
-    .card{font-size:.86rem;}
-    .bar{flex-direction:column;align-items:stretch;}
-    .bar-actions{margin-left:0;}
-    .btn{flex:1;text-align:center;}
-    .hud span{padding:6px 12px;font-size:.78rem;}
-    .quiz-card{padding:20px 16px;}
-    .q-text{font-size:1rem;}
-    .q-opt{min-width:100%;}
-  }
+:root{--navy:#2C3E50;--coral:#E74C3C;--coral-dark:#B83227;--coral-soft:#FDF0EE;--white:#fff;--bg:#F4F6F8;--line:#DCE2E8;--muted:#5B6A7A;--ok:#17784C;--ok-soft:#E8F5EE;--navy-soft:#EDF1F5;--shadow:0 6px 20px rgba(44,62,80,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font:400 15px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+.hidden{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 56px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--coral);padding:26px 16px}
+.top div{max-width:1008px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(1.3rem,4.5vw,1.8rem);line-height:1.25}
+.top p{margin:6px 0 0;color:#d5dde5}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:clamp(16px,3vw,28px);margin-top:20px;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+h2{margin:0 0 10px;font-size:1.2rem}
+h3{margin:0 0 12px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{min-height:46px;padding:10px 22px;border-radius:10px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;transition:.15s}
+.btn:hover:not(:disabled){box-shadow:0 5px 14px rgba(44,62,80,.22);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:22px}
+/* start screen */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.mode{text-align:left;padding:18px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:.15s}
+.mode:hover{border-color:var(--navy);box-shadow:var(--shadow);transform:translateY(-2px)}
+.mode b{display:block;font-size:1.02rem}
+.mode span{display:block;color:var(--muted);font-size:.88rem;margin:4px 0 12px}
+.mode em{font-style:normal;font-weight:700;color:var(--coral-dark)}
+ol.rules{margin:0;padding-left:20px}
+ol.rules li{margin:5px 0}
+/* quiz status */
+.status{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.status b{font-size:1.05rem}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;background:var(--navy-soft);font-weight:600;font-size:.85rem}
+.pill.review{background:var(--coral-soft);color:var(--coral-dark)}
+.bar{height:8px;background:var(--navy-soft);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s ease}
+.hint{margin:14px 0;color:var(--muted)}
+/* columns */
+.board{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:6px}
+.card{flex:1;width:100%;min-height:54px;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;background:#fff;border:1.5px solid var(--line);border-radius:10px;transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
+.card:hover:not(:disabled){border-color:var(--navy);box-shadow:var(--shadow);transform:translateY(-1px)}
+.card:disabled{cursor:default}
+.key{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;background:var(--navy-soft);font-weight:700;font-size:.82rem}
+.text{flex:1}
+.link{flex:none;font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:99px;background:var(--navy);color:#fff;white-space:nowrap}
+.card.matched{background:var(--navy-soft);border-color:#8798a9}
+.card.matched .key{background:var(--navy);color:#fff}
+.card.selected{border-color:var(--coral);background:var(--coral-soft);box-shadow:0 0 0 3px rgba(231,76,60,.22)}
+.card.selected .key{background:var(--coral-dark);color:#fff}
+.card.correct{border-color:var(--ok);background:var(--ok-soft)}
+.card.correct .link,.card.correct .key{background:var(--ok);color:#fff}
+.card.wrong{border-color:var(--coral-dark);background:var(--coral-soft);border-style:dashed}
+.card.wrong .link,.card.wrong .key{background:var(--coral-dark);color:#fff}
+.clear{flex:none;width:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:1.2rem}
+.clear:hover{border-color:var(--coral);color:var(--coral-dark)}
+/* classify */
+.statement{font-size:1.15rem;margin:8px 0 20px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* feedback */
+.feedback{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;animation:rise .3s ease}
+.verdict{font-weight:700;font-size:1.05rem;margin:0 0 12px}
+.key-list{list-style:none;margin:0;padding:0}
+.key-list li{padding:11px 14px;border-left:4px solid var(--ok);background:var(--bg);border-radius:6px;margin-bottom:8px}
+.key-list li.miss{border-color:var(--coral-dark)}
+.key-list small{display:block;color:var(--muted);font-size:.86rem}
+/* results */
+.big{font-size:clamp(2.6rem,11vw,4rem);font-weight:700;line-height:1;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stats div{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.stats b{display:block;font-size:1.4rem}
+@media(max-width:760px){
+  .board{grid-template-columns:1fr}
+  /* Column A becomes a compact grid that stays visible while choosing answers */
+  .colA{position:sticky;top:0;z-index:2;background:#fff;padding:8px 0;border-bottom:1px solid var(--line)}
+  .colA .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .colA .card{min-height:46px;padding:6px 8px;gap:6px;font-size:.84rem}
+  .colA .key{width:22px;height:22px}
+  .colA .link{padding:2px 6px}
+  .colA .clear{width:30px;flex:none}
+  .colA .row{min-width:0;gap:4px}
+  .colA .card{min-width:0;flex-wrap:wrap;column-gap:5px;row-gap:2px}
+  .colA .text{white-space:nowrap}
+  .options{grid-template-columns:1fr}
+  .actions .btn{flex:1 1 140px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<header class="top"><div>
+  <h1>Revocation of a Patent — Section 64</h1>
+  <p>Match the Columns · Competitive examination practice</p>
+</div></header>
 
-<div class="wrap">
-
-  <header>
-    <h1>Revocation of a Patent — Section 64</h1>
-    <p class="sub">
-      A patent may be revoked by the <strong>High Court</strong> on a petition of
-      <strong>any person interested</strong>, of the <strong>Central Government</strong>, or on a
-      <strong>counter-claim in a suit for infringement</strong>, on any of the grounds (a)–(q).
-      <br>
-      <strong>Adaptive review:</strong> any item you get wrong is queued
-      <span class="rev-key">↻</span> and reappears in the next round until you answer it correctly.
-    </p>
-  </header>
-
-  <div class="tabs">
-    <button class="tab active" data-mode="match">Match the Grounds</button>
-    <button class="tab" data-mode="classify">Revocation vs Opposition</button>
-  </div>
-
-  <!-- ================= MATCH MODE ================= -->
-  <div id="matchMode">
-
-    <div class="hud">
-      <span>Round <b id="mRoundNum">1</b> · Matched <b id="mMatchedNum">0</b>/<b id="mRoundSize">6</b></span>
-      <span class="ok">Correct <b id="mCorrectNum">0</b></span>
-      <span class="bad">Mistakes <b id="mWrongNum">0</b></span>
-      <span class="review">Review queue <b id="mReviewNum">0</b></span>
-      <span>Progress <b id="mProgressNum">0</b>/<b id="mTotalForms">17</b></span>
+<main class="wrap">
+  <!-- Start screen -->
+  <section id="start" class="panel">
+    <p>A patent may be revoked by the <strong>High Court</strong> on a petition of <strong>any person interested</strong>, of the <strong>Central Government</strong>, or on a <strong>counter-claim in a suit for infringement</strong>, on any of the grounds (a)–(q).</p>
+    <h2>Instructions</h2>
+    <ol class="rules">
+      <li>Select an item in Column A, then select its answer in Column B.</li>
+      <li>To change a match, select the item again and pick another answer. Use × to clear it.</li>
+      <li>Each answer can be used once. Choosing a used answer moves it to the new item.</li>
+      <li>Submit when every item is matched. You then see the answer key.</li>
+      <li><strong>Adaptive review:</strong> anything you get wrong returns in a later question until you answer it correctly.</li>
+      <li>Your score counts first attempts only.</li>
+    </ol>
+    <div class="modes">
+      <button class="mode" data-mode="match"><b>Match the Grounds</b><span>Match clauses (a)–(q) with their descriptions. 17 items.</span><em>Start →</em></button>
+      <button class="mode" data-mode="classify"><b>Revocation vs Opposition</b><span>Decide whether a ground is also available in opposition. 14 statements.</span><em>Start →</em></button>
     </div>
+  </section>
 
-    <div class="board" id="mBoard">
-      <div class="col">
-        <h2>Ground</h2>
-        <div id="mLeftCol" class="list"></div>
-      </div>
-      <div class="col">
-        <h2>Description</h2>
-        <div id="mRightCol" class="list"></div>
-      </div>
+  <!-- Quiz screen -->
+  <section id="quiz" class="panel hidden">
+    <div class="status">
+      <div><b id="qNumber"></b> <span id="reviewTag" class="pill review hidden">Review</span></div>
+      <span class="pill" id="score" aria-live="polite"></span>
     </div>
-
-    <div class="bar" id="mBar">
-      <p id="mStatus"></p>
-      <div class="bar-actions">
-        <button id="mRestartBtn" class="btn ghost">Restart</button>
-        <button id="mNextBtn" class="btn hidden">Next Round →</button>
-      </div>
+    <div class="bar" role="progressbar" aria-label="Quiz completion" aria-valuemin="0" aria-valuemax="100" id="progress"><i></i></div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <div id="body"></div>
+    <div id="feedback" role="status"></div>
+    <div class="actions">
+      <button class="btn ghost" id="quitBtn">Back to start</button>
+      <button class="btn ghost" id="resetBtn">Reset Question</button>
+      <button class="btn" id="submitBtn">Submit Answer</button>
+      <button class="btn hidden" id="nextBtn">Next Question</button>
     </div>
+  </section>
 
-    <div id="mResults" class="results hidden">
-      <h2>Grounds Mastered! 🎉</h2>
-      <p id="mFinalText"></p>
-      <button class="btn" id="mAgainBtn">Play Again</button>
-    </div>
-
-  </div>
-
-  <!-- ================= CLASSIFY MODE ================= -->
-  <div id="classifyMode" class="hidden">
-
-    <div class="hud">
-      <span>Round <b id="cRoundNum">1</b> · Question <b id="cQNum">1</b>/<b id="cRoundSize">5</b></span>
-      <span class="ok">Correct <b id="cCorrectNum">0</b></span>
-      <span class="bad">Mistakes <b id="cWrongNum">0</b></span>
-      <span class="review">Review queue <b id="cReviewNum">0</b></span>
-      <span>Progress <b id="cProgressNum">0</b>/<b id="cTotalForms">14</b></span>
-    </div>
-
-    <div class="quiz-card" id="cCard">
-      <div class="q-progress" id="cProgress"></div>
-      <div class="q-text" id="cQuestion"></div>
-      <div class="q-options" id="cOptions">
-        <button class="q-opt" data-ans="rev">Revocation only</button>
-        <button class="q-opt" data-ans="both">Also available in opposition</button>
-      </div>
-      <div class="q-feedback" id="cFeedback"></div>
-      <button class="btn hidden" id="cNextBtn">Next →</button>
-    </div>
-
-    <div class="bar" id="cBar">
-      <p id="cStatus"></p>
-      <div class="bar-actions">
-        <button id="cRestartBtn" class="btn ghost">Restart</button>
-      </div>
-    </div>
-
-    <div id="cResults" class="results hidden">
-      <h2>Comparison Mastered! 🎉</h2>
-      <p id="cFinalText"></p>
-      <button class="btn" id="cAgainBtn">Play Again</button>
-    </div>
-
-  </div>
-
-</div>
+  <!-- Results screen -->
+  <section id="results" class="panel hidden"></section>
+</main>
 
 <script>
-/* =========================================================
-   DATA — REVOCATION GROUNDS (Section 64, clauses (a)–(q))
-   ========================================================= */
+/* ---------- Data (from the original quiz) ---------- */
 const GROUNDS = [
   { id:"a", letter:"(a)", desc:"Invention was claimed in a valid claim of earlier priority date in the complete specification of another patent granted in India" },
   { id:"b", letter:"(b)", desc:"Patent was granted on the application of a person not entitled under the Act to apply" },
@@ -317,9 +165,6 @@ const GROUNDS = [
   { id:"q", letter:"(q)", desc:"Invention was anticipated having regard to knowledge, oral or otherwise, available within a local or indigenous community" }
 ];
 
-/* =========================================================
-   DATA — REVOCATION-ONLY vs SHARED WITH OPPOSITION
-   ========================================================= */
 const CLASSIFY = [
   { id:1,  text:"Ground (b) — patent granted on the application of a person not entitled to apply.", ans:"rev" },
   { id:2,  text:"Ground (g) — the invention, so far as claimed, is not useful.", ans:"rev" },
@@ -338,413 +183,193 @@ const CLASSIFY = [
 ];
 
 const ANS_LABEL = { rev:"Revocation only", both:"Also available in opposition" };
+/* Matching Section 25(1) clause for grounds shared with opposition */
+const OPPOSITION = { c:"(a)", d:"(f)", f:"(e)", k:"(f)", m:"(h)", p:"(j)", q:"(k)" };
 
-const byGroundId  = new Map(GROUNDS.map(g => [g.id, g]));
-const classifyById = new Map(CLASSIFY.map(c => [c.id, c]));
+const MODES = {
+  match:    { items:GROUNDS,  size:6 },
+  classify: { items:CLASSIFY, size:1 }
+};
 
-/* =========================================================
-   HELPERS
-   ========================================================= */
-function shuffle(arr){
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+/* ---------- State ---------- */
+let S;
 const $ = id => document.getElementById(id);
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]} return a; };
+const chunk = (a,n) => a.length ? [a.slice(0,n), ...chunk(a.slice(n),n)] : [];
+const show = id => ['start','quiz','results'].forEach(s => $(s).classList.toggle('hidden', s!==id));
 
-/* =========================================================
-   MODE 1 — MATCH THE GROUNDS
-   ========================================================= */
-const M_ROUND_SIZE = 6;
-let mMistake = new Set(), mIntroduced = new Set(), mWrongThisRound = new Set();
-let mCurrent = [], mRound = 0;
-let mSelLeft = null, mSelRight = null, mLocked = false;
-let mStats = { correct:0, wrong:0 };
+function startQuiz(mode){
+  const {items,size} = MODES[mode];
+  S = { mode, total:items.length, queue:chunk(shuffle(items),size).map(items=>({items,review:false})),
+        index:0, score:0, mistakes:0, mastered:new Set(), missed:new Map() };
+  show('quiz');
+  loadQuestion();
+}
 
-function buildMatchRound(){
-  const review = shuffle([...mMistake].map(id => byGroundId.get(id)).filter(Boolean));
-  const fresh  = shuffle(GROUNDS.filter(g => !mIntroduced.has(g.id)));
+function loadQuestion(){
+  const q = S.queue[S.index];
+  S.picks = {};            // item id -> chosen answer id (or 'rev' / 'both')
+  S.selected = null;       // Column A item awaiting an answer
+  S.submitted = false;
+  S.order = shuffle(q.items);
+  S.answers = shuffle(q.items);
+  $('qNumber').textContent = `Question ${S.index+1} of ${S.queue.length}`;
+  $('reviewTag').classList.toggle('hidden', !q.review);
+  $('feedback').innerHTML = '';
+  $('submitBtn').classList.remove('hidden');
+  $('resetBtn').classList.remove('hidden');
+  $('nextBtn').classList.add('hidden');
+  render();
+  updateStatus();
+}
 
-  const chosen = [], used = new Set();
-  for (const g of review){
-    if (chosen.length >= M_ROUND_SIZE) break;
-    if (used.has(g.id)) continue;
-    used.add(g.id); chosen.push(g);
+function updateStatus(){
+  const pct = Math.round(S.mastered.size / S.total * 100);
+  $('score').textContent = `Score ${S.score} / ${S.total}`;
+  $('progress').setAttribute('aria-valuenow', pct);
+  $('progress').firstElementChild.style.width = pct + '%';
+}
+
+/* ---------- Rendering ---------- */
+const letter = i => "PQRSTU"[i];   // answer keys, so they are not confused with clauses (a)-(q)
+
+function render(){
+  // remember keyboard focus across re-renders
+  const focus = document.activeElement?.dataset?.f;
+  S.mode === 'match' ? renderMatch() : renderClassify();
+  if (focus) document.querySelector(`[data-f="${focus}"]`)?.focus({preventScroll:true});
+  const q = S.queue[S.index];
+  $('submitBtn').disabled = q.items.some(i => !S.picks[i.id]);
+  $('resetBtn').disabled = !Object.keys(S.picks).length && !S.selected;
+}
+
+function renderMatch(){
+  const done = S.submitted, items = S.order;
+  const left = items.map((g,n) => {
+    const pick = S.picks[g.id], idx = S.answers.findIndex(a => a.id===pick);
+    const state = done ? (pick===g.id?'correct':'wrong') : S.selected===g.id ? 'selected' : pick ? 'matched' : '';
+    return `<div class="row">
+      <button class="card ${state}" data-item="${g.id}" data-f="i${g.id}" aria-pressed="${S.selected===g.id}" ${done?'disabled':''}>
+        <span class="key">${n+1}</span><span class="text"><b>Ground ${g.letter}</b></span>
+        ${pick ? `<span class="link">${done?(pick===g.id?'✓ ':'✗ '):'→ '}${letter(idx)}</span>` : ''}
+      </button>
+      ${pick && !done ? `<button class="clear" data-clear="${g.id}" data-f="c${g.id}" aria-label="Clear match for ground ${g.letter}">×</button>` : ''}
+    </div>`;
+  }).join('');
+  const right = S.answers.map((a,i) => {
+    const owner = items.findIndex(g => S.picks[g.id]===a.id);
+    const state = owner<0 ? '' : done ? (items[owner].id===a.id?'correct':'wrong') : 'matched';
+    return `<button class="card ${state}" data-answer="${a.id}" data-f="a${a.id}" ${done?'disabled':''}>
+      <span class="key">${letter(i)}</span><span class="text">${a.desc}</span>
+      ${owner>=0 ? `<span class="link">${done?(state==='correct'?'✓ ':'✗ '):''}${owner+1}</span>` : ''}
+    </button>`;
+  }).join('');
+  $('body').innerHTML = `<div class="board">
+    <div class="colA"><h3>Column A · Grounds</h3><div class="list">${left}</div></div>
+    <div><h3>Column B · Descriptions</h3><div class="list">${right}</div></div></div>`;
+  const sel = items.find(g => g.id===S.selected);
+  $('hint').textContent = done ? '' : sel ? `Ground ${sel.letter} selected. Now choose its description in Column B.`
+    : `Select a ground in Column A. ${Object.keys(S.picks).length} of ${items.length} matched.`;
+}
+
+function renderClassify(){
+  const item = S.order[0], pick = S.picks[item.id];
+  const opts = Object.entries(ANS_LABEL).map(([v,label],i) => {
+    const state = !S.submitted ? (pick===v?'selected':'') : v===item.ans ? 'correct' : pick===v ? 'wrong' : '';
+    const mark = state==='correct' ? '✓ ' : state==='wrong' ? '✗ ' : '';
+    return `<button class="card ${state}" data-choice="${v}" data-f="o${v}" aria-pressed="${pick===v}" ${S.submitted?'disabled':''}>
+      <span class="key">${i+1}</span><span class="text"><b>${mark}${label}</b></span></button>`;
+  }).join('');
+  $('body').innerHTML = `<p class="statement">${item.text}</p><div class="options">${opts}</div>`;
+  $('hint').textContent = S.submitted ? '' : 'Choose one answer, then submit.';
+}
+
+/* ---------- Interaction ---------- */
+$('body').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || S.submitted) return;
+  const {item, answer, clear, choice} = b.dataset;
+  if (item) S.selected = S.selected===item ? null : item;
+  if (clear) delete S.picks[clear];
+  if (choice) S.picks[S.order[0].id] = choice;
+  if (answer){
+    const owner = Object.keys(S.picks).find(k => S.picks[k]===answer);
+    if (!S.selected){
+      // tapping a used answer with nothing selected picks up its item
+      if (owner) S.selected = owner;
+      else { $('hint').textContent = 'First select a ground in Column A.'; return; }
+    } else {
+      if (owner) delete S.picks[owner];   // one answer, one item
+      S.picks[S.selected] = answer;
+      S.selected = null;
+    }
   }
-  for (const g of fresh){
-    if (chosen.length >= M_ROUND_SIZE) break;
-    if (used.has(g.id)) continue;
-    used.add(g.id); chosen.push(g);
-  }
-  chosen.forEach(g => mIntroduced.add(g.id));
-  return chosen;
-}
-
-function renderMatchRound(){
-  mSelLeft = null; mSelRight = null; mLocked = false;
-  mWrongThisRound = new Set();
-
-  const leftCol  = $('mLeftCol');
-  const rightCol = $('mRightCol');
-  leftCol.innerHTML = '';
-  rightCol.innerHTML = '';
-
-  shuffle(mCurrent).forEach(item => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'card' + (mMistake.has(item.id) ? ' review' : '');
-    btn.dataset.id = item.id;
-    btn.innerHTML = `<span class="tag">Ground ${item.letter}</span>`;
-    btn.addEventListener('click', () => onPickMatch(btn, 'left'));
-    leftCol.appendChild(btn);
-  });
-
-  shuffle(mCurrent).forEach(item => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'card';
-    btn.dataset.id = item.id;
-    btn.textContent = item.desc;
-    btn.addEventListener('click', () => onPickMatch(btn, 'right'));
-    rightCol.appendChild(btn);
-  });
-
-  $('mStatus').textContent = '';
-  $('mNextBtn').classList.add('hidden');
-  updateMatchHud();
-}
-
-function onPickMatch(el, side){
-  if (mLocked || el.classList.contains('matched')) return;
-
-  if (side === 'left'){
-    if (mSelLeft === el){ el.classList.remove('selected'); mSelLeft = null; return; }
-    if (mSelLeft) mSelLeft.classList.remove('selected');
-    mSelLeft = el; el.classList.add('selected');
-  } else {
-    if (mSelRight === el){ el.classList.remove('selected'); mSelRight = null; return; }
-    if (mSelRight) mSelRight.classList.remove('selected');
-    mSelRight = el; el.classList.add('selected');
-  }
-
-  if (mSelLeft && mSelRight) checkMatch();
-}
-
-function checkMatch(){
-  const l = mSelLeft, r = mSelRight;
-
-  if (l.dataset.id === r.dataset.id){
-    const id = l.dataset.id;
-    l.classList.remove('selected');
-    r.classList.remove('selected');
-    l.classList.add('matched');
-    r.classList.add('matched');
-
-    if (!mWrongThisRound.has(id)) mMistake.delete(id);
-
-    mStats.correct++;
-    mSelLeft = null; mSelRight = null;
-    updateMatchHud();
-
-    const matched = $('mLeftCol').querySelectorAll('.card.matched').length;
-    if (matched === mCurrent.length) onMatchRoundComplete();
-
-  } else {
-    const missedId = l.dataset.id;
-    mWrongThisRound.add(missedId);
-    mMistake.add(missedId);
-
-    mStats.wrong++;
-    mLocked = true;
-    l.classList.add('wrong');
-    r.classList.add('wrong');
-    updateMatchHud();
-
-    setTimeout(() => {
-      l.classList.remove('wrong', 'selected');
-      r.classList.remove('wrong', 'selected');
-      mSelLeft = null; mSelRight = null; mLocked = false;
-    }, 560);
-  }
-}
-
-function updateMatchHud(){
-  $('mRoundNum').textContent    = mRound;
-  $('mRoundSize').textContent   = mCurrent.length;
-  $('mMatchedNum').textContent  = $('mLeftCol').querySelectorAll('.card.matched').length;
-  $('mCorrectNum').textContent  = mStats.correct;
-  $('mWrongNum').textContent    = mStats.wrong;
-  $('mReviewNum').textContent   = mMistake.size;
-  $('mProgressNum').textContent = mIntroduced.size;
-  $('mTotalForms').textContent  = GROUNDS.length;
-}
-
-function matchComplete(){
-  return mMistake.size === 0 && mIntroduced.size === GROUNDS.length;
-}
-
-function onMatchRoundComplete(){
-  const done = matchComplete();
-  const pending = mMistake.size;
-
-  if (done){
-    $('mStatus').textContent = 'All grounds mastered! 🎉';
-  } else if (pending > 0){
-    $('mStatus').textContent =
-      `Round complete — ${pending} ground${pending === 1 ? '' : 's'} queued for review next round.`;
-  } else {
-    $('mStatus').textContent = 'Round complete — moving on to new grounds.';
-  }
-
-  const btn = $('mNextBtn');
-  btn.textContent = done ? 'View Results' : 'Next Round →';
-  btn.classList.remove('hidden');
-}
-
-function nextMatchRound(){
-  $('mNextBtn').classList.add('hidden');
-  $('mStatus').textContent = '';
-
-  if (matchComplete()){ showMatchResults(); return; }
-
-  mCurrent = buildMatchRound();
-  mRound++;
-  renderMatchRound();
-}
-
-function showMatchResults(){
-  $('mBoard').classList.add('hidden');
-  $('mBar').classList.add('hidden');
-
-  const attempts = mStats.correct + mStats.wrong;
-  const accuracy = attempts ? Math.round((mStats.correct / attempts) * 100) : 0;
-
-  $('mFinalText').innerHTML =
-    `You mastered all <b>${GROUNDS.length}</b> revocation grounds in ` +
-    `<b>${mRound}</b> round${mRound === 1 ? '' : 's'}.<br>` +
-    `Correct matches: <b>${mStats.correct}</b> · ` +
-    `Mistakes: <b>${mStats.wrong}</b> · ` +
-    `Accuracy: <b>${accuracy}%</b>`;
-
-  $('mResults').classList.remove('hidden');
-}
-
-function startMatch(){
-  mStats = { correct:0, wrong:0 };
-  mMistake = new Set();
-  mIntroduced = new Set();
-  mWrongThisRound = new Set();
-  mRound = 0;
-
-  mCurrent = buildMatchRound();
-  mRound = 1;
-
-  $('mResults').classList.add('hidden');
-  $('mBoard').classList.remove('hidden');
-  $('mBar').classList.remove('hidden');
-
-  renderMatchRound();
-}
-
-/* =========================================================
-   MODE 2 — REVOCATION ONLY vs SHARED WITH OPPOSITION
-   ========================================================= */
-const C_ROUND_SIZE = 5;
-let cMistake = new Set(), cIntroduced = new Set(), cWrongThisRound = new Set();
-let cQueue = [], cIndex = 0, cRound = 0;
-let cAnswered = false;
-let cStats = { correct:0, wrong:0 };
-
-function buildClassifyRound(){
-  const review = shuffle([...cMistake].map(id => classifyById.get(id)).filter(Boolean));
-  const fresh  = shuffle(CLASSIFY.filter(c => !cIntroduced.has(c.id)));
-
-  const chosen = [], used = new Set();
-  for (const c of review){
-    if (chosen.length >= C_ROUND_SIZE) break;
-    if (used.has(c.id)) continue;
-    used.add(c.id); chosen.push(c);
-  }
-  for (const c of fresh){
-    if (chosen.length >= C_ROUND_SIZE) break;
-    if (used.has(c.id)) continue;
-    used.add(c.id); chosen.push(c);
-  }
-  chosen.forEach(c => cIntroduced.add(c.id));
-  return chosen;
-}
-
-function renderClassifyQuestion(){
-  cAnswered = false;
-  const item = cQueue[cIndex];
-
-  $('cProgress').textContent = `Question ${cIndex + 1} of ${cQueue.length}`;
-  $('cQuestion').textContent = item.text;
-  $('cFeedback').textContent = '';
-  $('cFeedback').className = 'q-feedback';
-  $('cNextBtn').classList.add('hidden');
-
-  document.querySelectorAll('#cOptions .q-opt').forEach(btn => {
-    btn.disabled = false;
-    btn.classList.remove('correct', 'wrong');
-  });
-
-  updateClassifyHud();
-}
-
-function onClassifyAnswer(ans, btn){
-  if (cAnswered) return;
-  cAnswered = true;
-
-  const item = cQueue[cIndex];
-  const correct = item.ans === ans;
-
-  document.querySelectorAll('#cOptions .q-opt').forEach(b => b.disabled = true);
-
-  if (correct){
-    btn.classList.add('correct');
-    $('cFeedback').textContent = '✓ Correct';
-    $('cFeedback').className = 'q-feedback ok';
-
-    if (!cWrongThisRound.has(item.id)) cMistake.delete(item.id);
-    cStats.correct++;
-  } else {
-    btn.classList.add('wrong');
-    document.querySelectorAll('#cOptions .q-opt').forEach(b => {
-      if (b.dataset.ans === item.ans) b.classList.add('correct');
-    });
-
-    cWrongThisRound.add(item.id);
-    cMistake.add(item.id);
-
-    $('cFeedback').textContent =
-      `✗ Incorrect — correct answer: ${ANS_LABEL[item.ans]}`;
-    $('cFeedback').className = 'q-feedback bad';
-
-    cStats.wrong++;
-  }
-
-  updateClassifyHud();
-
-  const nextBtn = $('cNextBtn');
-  const isLast = cIndex === cQueue.length - 1;
-  nextBtn.textContent = isLast ? 'Finish Round →' : 'Next →';
-  nextBtn.classList.remove('hidden');
-}
-
-function updateClassifyHud(){
-  $('cRoundNum').textContent    = cRound;
-  $('cRoundSize').textContent   = cQueue.length;
-  $('cQNum').textContent        = cIndex + 1;
-  $('cCorrectNum').textContent  = cStats.correct;
-  $('cWrongNum').textContent    = cStats.wrong;
-  $('cReviewNum').textContent   = cMistake.size;
-  $('cProgressNum').textContent = cIntroduced.size;
-  $('cTotalForms').textContent  = CLASSIFY.length;
-}
-
-function classifyComplete(){
-  return cMistake.size === 0 && cIntroduced.size === CLASSIFY.length;
-}
-
-function nextClassifyQuestion(){
-  $('cNextBtn').classList.add('hidden');
-  $('cFeedback').textContent = '';
-
-  if (cIndex < cQueue.length - 1){
-    cIndex++;
-    renderClassifyQuestion();
-    return;
-  }
-
-  if (classifyComplete()){
-    showClassifyResults();
-    return;
-  }
-
-  const pending = cMistake.size;
-  cQueue = buildClassifyRound();
-  cIndex = 0;
-  cRound++;
-  cWrongThisRound = new Set();
-  $('cStatus').textContent = pending > 0
-    ? `Round complete — ${pending} statement${pending === 1 ? '' : 's'} queued for review.`
-    : 'Round complete — moving on.';
-  renderClassifyQuestion();
-}
-
-function showClassifyResults(){
-  $('cCard').classList.add('hidden');
-  $('cBar').classList.add('hidden');
-
-  const attempts = cStats.correct + cStats.wrong;
-  const accuracy = attempts ? Math.round((cStats.correct / attempts) * 100) : 0;
-
-  $('cFinalText').innerHTML =
-    `You mastered all <b>${CLASSIFY.length}</b> statements in ` +
-    `<b>${cRound}</b> round${cRound === 1 ? '' : 's'}.<br>` +
-    `Correct answers: <b>${cStats.correct}</b> · ` +
-    `Mistakes: <b>${cStats.wrong}</b> · ` +
-    `Accuracy: <b>${accuracy}%</b>`;
-
-  $('cResults').classList.remove('hidden');
-}
-
-function startClassify(){
-  cStats = { correct:0, wrong:0 };
-  cMistake = new Set();
-  cIntroduced = new Set();
-  cWrongThisRound = new Set();
-  cRound = 0;
-  cIndex = 0;
-
-  cQueue = buildClassifyRound();
-  cRound = 1;
-
-  $('cResults').classList.add('hidden');
-  $('cCard').classList.remove('hidden');
-  $('cBar').classList.remove('hidden');
-
-  renderClassifyQuestion();
-}
-
-/* =========================================================
-   TAB SWITCHING
-   ========================================================= */
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-
-    const mode = tab.dataset.mode;
-    $('matchMode').classList.toggle('hidden', mode !== 'match');
-    $('classifyMode').classList.toggle('hidden', mode !== 'classify');
-  });
+  render();
 });
 
-/* =========================================================
-   EVENT BINDINGS
-   ========================================================= */
-$('mNextBtn').addEventListener('click', nextMatchRound);
-$('mRestartBtn').addEventListener('click', startMatch);
-$('mAgainBtn').addEventListener('click', startMatch);
+function submit(){
+  const q = S.queue[S.index];
+  if (S.submitted || q.items.some(i => !S.picks[i.id])) return;
+  S.submitted = true;
+  S.selected = null;
+  const wrong = [];
+  q.items.forEach(i => {
+    const ok = S.picks[i.id] === (S.mode==='match' ? i.id : i.ans);
+    if (ok){ S.mastered.add(i.id); if (!q.review) S.score++; }
+    else { wrong.push(i); S.mistakes++; S.missed.set(i.id,i); }
+  });
+  // queue missed items again
+  if (wrong.length) S.queue.push({items:wrong, review:true});
+  $('qNumber').textContent = `Question ${S.index+1} of ${S.queue.length}`;
+  render();
+  updateStatus();
 
-$('cNextBtn').addEventListener('click', nextClassifyQuestion);
-$('cRestartBtn').addEventListener('click', startClassify);
-$('cAgainBtn').addEventListener('click', startClassify);
+  const key = q.items.map(i => {
+    const miss = wrong.includes(i) ? 'miss' : '';
+    if (S.mode==='match') return `<li class="${miss}"><b>${miss?'✗':'✓'} Ground ${i.letter}</b> — ${i.desc}</li>`;
+    const ground = i.text.match(/\(([a-q])\)/)[1];
+    const why = i.ans==='both' ? `Shared with opposition: see Section 25(1)${OPPOSITION[ground]}.` : 'No matching opposition ground in Section 25.';
+    return `<li class="${miss}"><b>${ANS_LABEL[i.ans]}</b><small>${why}</small></li>`;
+  }).join('');
+  const n = q.items.length, right = n-wrong.length;
+  $('feedback').innerHTML = `<div class="feedback">
+    <p class="verdict">${n>1 ? `${right} of ${n} correct` : right ? '✓ Correct' : '✗ Incorrect'}${wrong.length?' · queued for review':''}</p>
+    <h3>Answer key</h3><ul class="key-list">${key}</ul></div>`;
+  $('submitBtn').classList.add('hidden');
+  $('resetBtn').classList.add('hidden');
+  $('nextBtn').textContent = S.index===S.queue.length-1 ? 'View Results' : 'Next Question';
+  $('nextBtn').classList.remove('hidden');
+  $('nextBtn').focus({preventScroll:true});
+}
 
-document.querySelectorAll('#cOptions .q-opt').forEach(btn => {
-  btn.addEventListener('click', () => onClassifyAnswer(btn.dataset.ans, btn));
-});
+function next(){
+  if (++S.index < S.queue.length) loadQuestion();
+  else showResults();
+  window.scrollTo({top:0});
+}
 
-/* =========================================================
-   START
-   ========================================================= */
-startMatch();
-startClassify();
+function showResults(){
+  const pct = Math.round(S.score/S.total*100);
+  const summary = pct>=85 ? 'Excellent recall. Revise the few you missed.'
+    : pct>=60 ? 'Good base. Go over the items below once more.'
+    : 'Needs revision. Study the answer key, then retry.';
+  const missed = [...S.missed.values()].map(i => `<li class="miss">${S.mode==='match' ? `<b>Ground ${i.letter}</b> — ${i.desc}` : `${i.text}<small>${ANS_LABEL[i.ans]}</small>`}</li>`).join('');
+  $('results').innerHTML = `<h3>Final result</h3>
+    <div class="big">${pct}%</div>
+    <p><b>${S.score} of ${S.total}</b> correct at first attempt. ${summary}</p>
+    <div class="stats"><div><b>${S.score}</b>Score</div><div><b>${S.mistakes}</b>Mistakes</div><div><b>${S.queue.length}</b>Questions</div></div>
+    ${missed ? `<h3>Missed at least once</h3><ul class="key-list">${missed}</ul>` : ''}
+    <div class="actions"><button class="btn ghost" id="homeBtn">Back to start</button><button class="btn" id="retryBtn">Retry Quiz</button></div>`;
+  show('results');
+  $('homeBtn').onclick = () => show('start');
+  $('retryBtn').onclick = () => startQuiz(S.mode);
+}
+
+document.querySelectorAll('.mode').forEach(b => b.onclick = () => startQuiz(b.dataset.mode));
+$('submitBtn').onclick = submit;
+$('nextBtn').onclick = next;
+$('resetBtn').onclick = () => { S.picks = {}; S.selected = null; render(); };
+$('quitBtn').onclick = () => show('start');
 </script>
 </body>
 </html>
