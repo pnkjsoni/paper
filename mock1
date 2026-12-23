@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patent Agent Examination — Mock Paper I — Practice Quiz</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --ink:#1f2430;
+    --muted:#6b7280;
+    --accent:#3b5bdb;
+    --accent-dark:#2f49b0;
+    --ok:#1a7f4b;
+    --ok-bg:#e8f7ef;
+    --ok-line:#9ad4b5;
+    --bad:#b42318;
+    --bad-bg:#fdecea;
+    --bad-line:#f3b4ad;
+    --line:#e3e6ec;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    padding:2rem 1rem 4rem;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    font-size:16px;
+  }
+  .wrap{max-width:820px;margin:0 auto}
+
+  header{text-align:center;margin-bottom:1.6rem}
+  header h1{margin:0 0 .35rem;font-size:1.6rem;letter-spacing:-.02em}
+  header p{margin:0;color:var(--muted);font-size:.94rem}
+
+  .summary{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.1rem 1.2rem;
+    margin-bottom:1.3rem;
+    box-shadow:0 2px 10px rgba(20,30,60,.05);
+  }
+  .summary h2{margin:0 0 .6rem;font-size:1.15rem}
+  .score-line{font-size:1.02rem;margin:0 0 .8rem}
+  .score-line b{font-size:1.35rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+  .chip{
+    font-size:.85rem;font-weight:600;padding:.28rem .7rem;border-radius:999px;
+    border:1px solid var(--line);background:#fbfcff;color:var(--muted);
+  }
+  .chip.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+  .chip.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+
+  .sec-head{
+    font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--muted);margin:1.6rem 0 .7rem;font-weight:700;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.15rem 1.25rem 1.25rem;
+    margin-bottom:1.1rem;
+    box-shadow:0 2px 10px rgba(20,30,60,.05);
+  }
+  .card.correct{border-left:5px solid var(--ok)}
+  .card.wrong{border-left:5px solid var(--bad)}
+
+  .qhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;margin-bottom:.5rem}
+  .qnum{
+    font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;
+    color:#fff;background:var(--accent);padding:.2rem .6rem;border-radius:6px;
+  }
+  .qmeta{font-size:.8rem;color:var(--muted)}
+  .qtext{margin:.15rem 0 .9rem;font-weight:600;white-space:pre-line}
+
+  .options{display:grid;gap:.5rem}
+  .option{
+    display:flex;gap:.65rem;align-items:flex-start;
+    padding:.6rem .75rem;border:1px solid var(--line);border-radius:10px;
+    background:#fff;cursor:pointer;transition:border-color .15s,background .15s;
+  }
+  .option:hover{border-color:#c3cbe0;background:#fafbff}
+  .option input{margin-top:.3rem;accent-color:var(--accent);flex:none}
+  .option .txt{font-size:.95rem}
+  .option .txt b{color:var(--accent-dark)}
+  .option.locked{cursor:default}
+  .option.locked:hover{border-color:var(--line);background:#fff}
+
+  .option.is-correct{border-color:var(--ok-line);background:var(--ok-bg)}
+  .option.is-correct:hover{background:var(--ok-bg)}
+  .option.is-wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+  .option.is-wrong:hover{background:var(--bad-bg)}
+
+  .feedback{margin-top:.9rem;padding-top:.85rem;border-top:1px dashed var(--line);display:none}
+  .feedback.show{display:block}
+  .verdict{font-weight:700;margin:0 0 .45rem}
+  .verdict.ok{color:var(--ok)}
+  .verdict.bad{color:var(--bad)}
+  .feedback p{margin:.25rem 0;font-size:.92rem}
+  .feedback .lbl{color:var(--muted);font-weight:600}
+  .feedback .reason{margin-top:.55rem;padding:.6rem .75rem;background:#f7f8fc;border-radius:9px;color:#333a4a}
+
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:1.4rem 0 .4rem}
+  .btn{
+    font:inherit;font-weight:600;border-radius:10px;padding:.7rem 1.4rem;
+    border:1px solid transparent;cursor:pointer;transition:.15s;
+  }
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover:not(:disabled){background:var(--accent-dark)}
+  .btn.primary:disabled{background:#c3cbe0;cursor:not-allowed}
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:#b9c2d6}
+  .hint{color:var(--muted);font-size:.88rem}
+
+  .note{
+    margin-top:1.6rem;padding:.9rem 1.1rem;border-left:4px solid #d8b04a;
+    background:#fdf8ea;border-radius:0 10px 10px 0;font-size:.9rem;color:#5b4b1e;
+  }
+  .note b{color:#7a641f}
+
+  .hidden{display:none !important}
+  @media (max-width:560px){
+    body{padding:1.2rem .7rem 3rem;font-size:15px}
+    .card{padding:1rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="homebar">
+  <a href="index.html">&#8592; Home</a>
+  </div>
+
+  <header>
+    <h1>Patent Agent Examination — Mock Paper I</h1>
+    <p>Under Section 126 of the Patents Act, 1970 &middot; Practice Quiz &middot; 50 questions &middot; 100 marks</p>
+  </header>
+
+  <div id="summary" class="summary hidden" aria-live="polite">
+    <h2>Result</h2>
+    <p class="score-line" id="scoreLine"></p>
+    <ul class="chips" id="chips"></ul>
+  </div>
+
+  <form id="quiz" autocomplete="off"></form>
+
+  <div class="actions">
+    <button id="submitBtn" class="btn primary" type="button" disabled>Submit all answers</button>
+    <button id="resetBtn" class="btn ghost" type="button">Reset</button>
+    <span id="hint" class="hint">Answer all 50 questions to submit.</span>
+  </div>
+
+  <div class="note">
+    <b>Answer key:</b> Answers and brief explanations are reproduced from the supplied Mock Paper I key
+    (Patents Act, 1970 / Patents Rules, 2003 as amended, including the Patents (Amendment) Rules, 2024 and
+    the Jan Vishwas (Amendment of Provisions) Act, 2023). Please verify against the official key before relying on them.
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+     MOCK PAPER I — FULL DATA
+     ===================================================================== */
+  var S = function (title, m) { return { s: title, m: m }; };
+  var Q = function (t, o, a, free) { return { t: t, o: o, a: a, free: !!free }; };
+
+  /* Common option sets */
+  var AR = [
+    "Both (A) and (R) are true, and (R) is a correct explanation of (A).",
+    "Both (A) and (R) are true, but (R) is NOT a correct explanation of (A).",
+    "(A) is true, but (R) is false.",
+    "(A) is false, but (R) is true."
+  ];
+
+  var TF = [
+    "Statement I is True, and Statement II is False.",
+    "Statement I is False, and Statement II is True.",
+    "Both Statements I and II are True.",
+    "Both Statements I and II are False."
+  ];
+
+  var DATA = [
+    S("Part A — Multiple Choice (2 marks each)", 2),
+
+    Q("An Indian startup filed an ordinary patent application on 10/04/2024 with a provisional specification, followed by a complete specification on 10/04/2025. What is the last date for filing a Request for Examination (RFE) under the amended Patents Rules?",
+      ["10/04/2028","10/11/2026","10/04/2027","10/11/2027"],"b"),
+
+    Q("Under the Patents Act, 1970, which of the following statements is/are correct regarding a \"divisional application\" filed under Section 16?\n\nI. It can be filed at any time before the grant of the parent patent.\nII. The complete specification of a divisional application cannot include any matter not in substance disclosed in the complete specification of the first-mentioned application.\nIII. A divisional application can be filed even if the parent application was filed with a provisional specification, provided the invention was disclosed therein.\nIV. The term of a patent granted on a divisional application is 20 years from the filing date of the divisional application itself.",
+      ["I and II only","I, II, and III only","II and III only","I, III, and IV only"],"b"),
+
+    Q("Dr. Kavita invented a biodegradable stent and displayed it at an industrial exhibition in Bengaluru on 01/05/2025, which was duly notified by the Central Government in the Official Gazette under Section 31. However, a third party, Mr. Verma, attended the exhibition and published a detailed technical article about the stent in a journal on 15/06/2025 without Dr. Kavita's consent. Dr. Kavita filed her patent application on 20/04/2026. Which of the following is true?",
+      [
+        "The application lacks novelty because Mr. Verma published the article without Dr. Kavita's consent.",
+        "The application is protected under Section 31(b) because the publication occurred in consequence of the display at a notified exhibition and the application was filed within 12 months.",
+        "Grace period under Section 31 applies only if the inventor herself publishes the description, not a third party.",
+        "Dr. Kavita can claim grace period only if she files a formal petition under Rule 137 along with Form 28."
+      ],"b"),
+
+    Q("Consider the following details of three patent applications filed in India:\n\n\u2022 App X (Ordinary): Filed on 15/03/2022 (No priority).\n\u2022 App Y (Convention): Filed on 15/03/2022 claiming priority from a German application dated 15/03/2021.\n\u2022 App Z (PCT National Phase): Entered India on 15/08/2022; International Filing Date: 15/01/2020; Priority Date (US): 15/01/2019.\n\nAssuming all three patents are granted and maintained, in which chronological order will their 20-year patent terms expire (earliest to latest)?",
+      [
+        "App Z, App Y, App X",
+        "App Z, App X, App Y (App X and App Y expire on the same date)",
+        "App Y, App Z, App X",
+        "App X, App Y, App Z"
+      ],"b"),
+
+    Q("Under Section 25(1) of the Patents Act, 1970 (Pre-grant Opposition), which of the following procedural rules apply after the 2024 amendments to the Patents Rules?\n\nI. Any person may file a representation for pre-grant opposition at any time after publication and before the grant of the patent.\nII. The Controller must first decide whether a prima facie case is made out before issuing a notice to the applicant.\nIII. If the applicant does not file a reply statement and evidence within two months from the date of notice, the patent application shall be deemed to have been abandoned.\nIV. A hearing must be granted to the opponent even if no prima facie case is found by the Controller.",
+      ["I and II only","I, II, and III only","II and IV only","I, III, and IV only"],"b"),
+
+    Q("A researcher at an Indian institute seeks to file a patent application directly with the USPTO without first filing in India. Which of the following is/are required under Section 39 read with Rule 71?\n\nI. Written permission from the Controller by filing Form 25.\nII. The Controller must dispose of the request within 21 days from the date of filing of such request, provided the invention is not relevant for defence or atomic energy.\nIII. If the invention is relevant for defence purposes, the Controller cannot grant permission without the prior consent of the Central Government.\nIV. If the applicant is a non-resident Indian (NRI) residing permanently in the USA, prior permission under Section 39 is mandatory.",
+      ["I, II, and III only","I and III only","II and IV only","All of the above"],"a"),
+
+    Q("Under the Designs Act, 2000, which of the following combinations of articles would NOT be considered a \"set\" under Section 2(1)(i)?",
+      [
+        "A teapot, milk jug, and sugar bowl of the same pattern and character, ordinarily sold together.",
+        "A dining table and four matching chairs sold together as a dining set.",
+        "A set of six dessert spoons of identical ornamental design sold in a single box.",
+        "A wall clock and a matching wristwatch sold together as a promotional combo."
+      ],"d"),
+
+    Q("MediCorp holds a patent for a novel anti-cancer drug. BioGen Ltd. manufactures and sells an identical drug in India without authorization. When MediCorp sues for infringement, BioGen Ltd. proves that its manufacture and sale were solely for the purpose of generating clinical trial data required for regulatory approval in Germany. Under the Patents Act, 1970:",
+      [
+        "BioGen Ltd. is liable for infringement because the regulatory approval is sought outside India.",
+        "BioGen Ltd. is protected under Section 107A(a) (Bolar exemption), as making, constructing, using, selling, or importing a patented invention solely for uses reasonably related to the development and submission of information required under any law in India or in a country other than India is not infringement.",
+        "BioGen Ltd. is protected only if it obtains a compulsory license under Section 92A first.",
+        "Section 107A(a) covers \"making and using\" for regulatory submission, but \"selling\" the patented product for such purposes always amounts to infringement."
+      ],"b"),
+
+    Q("Under the Jan Vishwas (Amendment of Provisions) Act, 2023, what is the penalty prescribed under Section 120 for falsely representing that an article sold by a person is patented in India?",
+      [
+        "Imprisonment up to 6 months, or fine up to \u20B91,00,000, or both.",
+        "Penalty up to \u20B910,00,000, and in case of continuing claim, a further penalty of \u20B91,000 for every day after the first during which such claim continues.",
+        "Penalty up to \u20B95,00,000, and in case of continuing claim, a further penalty of \u20B9500 per day.",
+        "Penalty up to \u20B91,00,000 with no daily continuing penalty."
+      ],"b"),
+
+    Q("Which of the following inventions is/are NOT patentable under Section 3 of the Patents Act, 1970?\n\nI. A computer program per se that provides a technical effect of reducing memory latency in a server.\nII. A method of treating tuberculosis in cattle using a newly discovered herbal extract.\nIII. A method of playing a newly invented board game involving a mathematical algorithm.\nIV. A genetically modified microorganism isolated from soil that degrades plastic waste.",
+      ["II and III only","I, II, and III only","III only","II, III, and IV only"],"a"),
+
+    Q("Under Section 53(4) of the Patents Act, 1970, if a patent ceases to have effect due to non-payment of renewal fees, within what period from the date on which the patent ceased to have effect can an application for restoration (Form 15) be filed?",
+      ["12 months","18 months","6 months","24 months"],"b"),
+
+    Q("An applicant files a complete specification with 45 pages (including 15 pages of sequence listing) and 14 claims. How many excess pages and excess claims are payable over the basic threshold?",
+      [
+        "15 excess pages and 4 excess claims",
+        "0 excess pages and 4 excess claims",
+        "15 excess pages and 0 excess claims",
+        "10 excess pages and 4 excess claims"
+      ],"a"),
+
+    Q("Under the Designs Act, 2000, what is the consequence if a registered design is not applied to any article in India within a reasonable time, or is published in India prior to the date of registration?",
+      [
+        "Any person interested may file a petition for cancellation before the High Court under Section 19 on both grounds.",
+        "Any person interested may file a petition for cancellation before the Controller under Section 19 on the ground of prior publication in India; however, non-working is not a ground for cancellation under Section 19.",
+        "The Controller can suo-motu cancel the design under Section 19 for non-working.",
+        "Cancellation petitions can only be filed within 1 year of registration."
+      ],"b"),
+
+    Q("Match the following Forms under the Patents Rules, 2003 (as amended) with their respective purposes:\n\n1. Form 3  \u2014  (i) Statement regarding working of patented invention\n2. Form 13  \u2014  (ii) Statement and undertaking regarding foreign filings\n3. Form 27  \u2014  (iii) Application for amendment of application/complete specification\n4. Form 31  \u2014  (iv) Application for grace period under Section 31",
+      [
+        "1-(ii), 2-(iii), 3-(i), 4-(iv)",
+        "1-(ii), 2-(i), 3-(iii), 4-(iv)",
+        "1-(iii), 2-(ii), 3-(i), 4-(iv)",
+        "1-(iv), 2-(iii), 3-(i), 4-(ii)"
+      ],"a"),
+
+    Q("Co-applicants Mr. A (residing in Gangtok, Sikkim) and Ms. B (residing in Panaji, Goa) jointly file an Indian patent application. Neither has a principal place of business in India, and they have not appointed a patent agent. Which Patent Office has jurisdiction?",
+      [
+        "Kolkata Patent Office, because Mr. A is named first and Sikkim falls under Kolkata jurisdiction.",
+        "Mumbai Patent Office, because Goa falls under Mumbai jurisdiction.",
+        "Delhi Patent Office, as default jurisdiction for conflicting union territories/states.",
+        "Either Kolkata or Mumbai Patent Office, at the option of the applicants."
+      ],"a"),
+
+    Q("Which of the following statements regarding \"Certificate of Inventorship\" introduced under Rule 70A of the Patents (Amendment) Rules, 2024 is/are correct?\n\nI. The Controller may issue a Certificate of Inventorship to an inventor in respect of a patent in force upon request in Form 8A.\nII. A duplicate Certificate of Inventorship may be issued if the original is lost, destroyed, or damaged, upon payment of prescribed fees.\nIII. Only the patentee (assignee) can apply for a Certificate of Inventorship on behalf of the inventor.\nIV. The certificate confers independent commercial monopoly rights on the inventor separate from the patentee.",
+      ["I and II only","I, II, and III only","I and IV only","All of the above"],"a"),
+
+    Q("Under Section 21(1) of the Patents Act, 1970, an application for a patent shall be deemed to have been abandoned unless the applicant has complied with all requirements imposed on him within the prescribed period. What is the normal prescribed period and maximum extendable period from the date of issuance of the First Examination Report (FER)?",
+      [
+        "6 months normal period, extendable by 3 months upon filing Form 4 before the expiry of the 6-month period.",
+        "6 months normal period, extendable by 3 months upon filing Form 4 even after the expiry of the 6-month period (within the 3-month window).",
+        "12 months normal period, non-extendable.",
+        "6 months normal period, extendable by 6 months upon filing Form 4."
+      ],"a"),
+
+    Q("In a patent infringement suit, the defendant counter-claims for revocation of the patent under Section 64. Which court has jurisdiction to try the infringement suit and the counter-claim?",
+      [
+        "Both the infringement suit and the counter-claim are tried by the District Court.",
+        "The infringement suit is tried by the District Court, while only the counter-claim is transferred to the High Court.",
+        "The suit along with the counter-claim for revocation shall be transferred to the High Court for decision.",
+        "The counter-claim must be stayed until the Controller decides a parallel post-grant opposition."
+      ],"c"),
+
+    Q("Under the PCT system, an applicant receives the International Search Report (ISR) and Written Opinion (WO) on 10/08/2025. The priority date of the PCT application is 10/01/2024. What is the last date for filing a Demand for International Preliminary Examination (Chapter II)?",
+      ["10/11/2025","10/10/2025","10/07/2026","10/08/2026"],"a"),
+
+    Q("Which of the following is/are true regarding the \"Budapest Treaty on the International Recognition of the Deposit of Microorganisms for the Purposes of Patent Procedure\"?\n\nI. Deposit of biological material with an International Depositary Authority (IDA) must be made not later than the date of filing of the patent application in India.\nII. Reference to the deposit in the specification must be made within 3 months from the date of filing of the application.\nIII. Institute of Microbial Technology (IMTECH), Chandigarh is an IDA in India.\nIV. Deposition is mandatory even if the biological material is well-known and freely available to the public.",
+      ["I and III only","I, II, and III only","II and IV only","All of the above"],"b"),
+
+    Q("Under Section 84 of the Patents Act, 1970, an application for a compulsory license can be made after the expiration of three years from the date of grant of a patent on which of the following grounds?\n\nI. That the reasonable requirements of the public with respect to the patented invention have not been satisfied.\nII. That the patented invention is not available to the public at a reasonably affordable price.\nIII. That the patented invention is not worked in the territory of India.\nIV. That the patentee has refused to grant a voluntary license on royalty-free terms.",
+      ["I and II only","I, II, and III only","II and III only","All of the above"],"b"),
+
+    Q("Under the Designs Act, 2000, what is the fee structure when an applicant requests registration of the same design in two different classes (Class 07 and Class 09)?",
+      [
+        "A single application with a single fee covers both classes.",
+        "Two separate applications must be filed, one for each class, with full prescribed fees for each application.",
+        "One application can be filed, paying full fee for the first class and 50% fee for the second class.",
+        "A design cannot be registered in more than one class by the same proprietor."
+      ],"b"),
+
+    Q("A patent specification contains the following claim: \"A pharmaceutical tablet comprising Compound X, wherein Compound X is prepared by the process of reacting A with B at 80\u00B0C.\" In patent law jurisprudence (e.g., Vifor International Ltd. v. MSN Laboratories), how is the patentability of such a product-by-process claim assessed?",
+      [
+        "The product is novel if the process of reacting A with B at 80\u00B0C is novel, even if Compound X itself is already known in prior art.",
+        "The product itself must satisfy the tests of novelty and inventive step independent of the process by which it is made; if Compound X is known, the claim lacks novelty unless the process imparts novel structural/functional properties to the product.",
+        "Product-by-process claims are per se barred under Section 3(d) of the Patents Act, 1970.",
+        "Such claims are construed strictly as process claims during infringement analysis."
+      ],"b"),
+
+    Q("Under Section 146(2) read with Rule 131 of the Patents Rules (as amended in 2024), how frequently must a patentee or licensee furnish a statement regarding the commercial working of a patented invention (Form 27)?",
+      [
+        "Once every financial year, within 6 months from the expiry of each financial year.",
+        "Once in respect of every period of three financial years, starting from the financial year commencing immediately after the financial year in which the patent was granted, within 6 months from the expiry of each such period.",
+        "Once every calendar year, on or before 31st March.",
+        "Only once during the 20-year term of the patent, within 3 years of grant."
+      ],"b"),
+
+    Q("Which of the following statements regarding \"anticipation by prior claiming\" under Section 13(1)(b) of the Patents Act, 1970 is correct?",
+      [
+        "An invention is anticipated if it is claimed in any claim of any other complete specification published on or after the priority date of the applicant's claim, provided the earlier specification was filed in India and had an earlier priority date.",
+        "Prior claiming applies even if the earlier unpublished application was filed in the USPTO or EPO and never entered India.",
+        "Prior claiming destroys novelty even if the subject matter was merely disclosed in the description of the earlier Indian application without being claimed.",
+        "Prior claiming is examined only during post-grant opposition and not by the Examiner during substantive examination."
+      ],"a"),
+
+    Q("Under Section 100 of the Patents Act, 1970, the Central Government or any person authorized by it may use an invention for the purposes of Government. Which of the following is/are true regarding such use?\n\nI. If the invention has been recorded in a document or tested by the Government before the priority date (otherwise than in consequence of communication from the applicant), the Government use is royalty-free.\nII. In all other cases, the Government use is subject to payment of adequate remuneration/royalty to the patentee.\nIII. In case of any dispute regarding the terms of Government use or quantum of remuneration, the matter is referred to the Controller for final adjudication.\nIV. The right to use an invention for the purposes of Government includes the power to sell goods made in exercise of that power, and the purchaser gets full title to deal with such goods.",
+      ["I, II, and IV only","I and II only","II, III, and IV only","All of the above"],"a"),
+
+    Q("Which of the following acts is/are NOT open to public inspection under Section 145 and Rule 27 of the Patents Act and Rules?\n\nI. The Register of Patents.\nII. Complete specification after publication under Section 11A.\nIII. Reports of Examiners to the Controller (prior to grant, unless directed by the Controller or required in legal proceedings).\nIV. Information submitted under Section 146(1) on demand by the Controller, unless the Controller directs otherwise.",
+      ["III only","III and IV only","I and III only","II, III, and IV only"],"b"),
+
+    Q("A company, AgroTech Pvt. Ltd., holds a patent for a smart irrigation valve. It enters into a licensing agreement with FarmEquip Ltd. containing a clause that states: \"This license shall remain in force for 25 years, and FarmEquip Ltd. shall continue to pay royalties even after the expiry of the patent.\" Under Section 140 of the Patents Act, 1970:",
+      [
+        "The entire license agreement becomes automatically void ab initio.",
+        "The condition requiring royalty payment after the patent ceases to be in force is unlawful and void, and the patentee may terminate the contract on giving 3 months' notice in writing, but the remaining valid terms of the license survive.",
+        "Such a clause is valid if mutually agreed upon in writing by two commercial entities.",
+        "Only the Controller can declare such a clause void upon an application by the licensee."
+      ],"b"),
+
+    Q("Under the Designs Rules, 2001, what is the maximum period for which the registration of a design can be extended beyond the initial period of 10 years, and when must the application for extension be filed?",
+      [
+        "Extended for 5 years; application (Form 3) must be filed before the expiration of the original period of 10 years.",
+        "Extended for 10 years; application must be filed within 6 months after the expiry of the initial 10 years.",
+        "Extended for 5 years; application can be filed up to 12 months after the expiry of the initial 10 years with late fee.",
+        "Extended for two consecutive terms of 5 years each (total 20 years)."
+      ],"a"),
+
+    Q("Which of the following entities is eligible for the 80% fee reduction (same tier as natural persons/startups/small entities) under the First Schedule of the Patents Rules, 2003 (as amended)?",
+      [
+        "Only Indian Government-aided universities.",
+        "Any educational institution, whether Indian or foreign, recognized by competent authority.",
+        "Only MSMEs registered in India under the MSMED Act, 2006.",
+        "Any non-profit research organization, even if not an educational institution."
+      ],"b"),
+
+    S("Part B1 — Assertion & Reasoning (1 mark each)", 1),
+
+    Q("Assertion (A): A patent of addition expires simultaneously with the patent for the main invention, and no separate renewal fee is payable for it during the subsistence of the main patent.\n\nReasoning (R): If the patent for the main invention is revoked under the Act, the patent of addition must also be automatically revoked by the Controller.",
+      AR,"c"),
+
+    Q("Assertion (A): Under the Designs Act, 2000, a mechanical contrivance or mere functional shape cannot be registered as a design.\n\nReasoning (R): The definition of \"design\" under Section 2(d) expressly excludes any mode or principle of construction or anything which is in substance a mere mechanical device.",
+      AR,"a"),
+
+    Q("Assertion (A): In India, an applicant can file a request for expedited examination (Form 18A) if India has been indicated as the competent International Searching Authority (ISA) or elected as an International Preliminary Examining Authority (IPEA) in the corresponding PCT application.\n\nReasoning (R): Expedited examination under Rule 24C is restricted exclusively to Indian startups and small entities.",
+      AR,"c"),
+
+    Q("Assertion (A): Under the Patents Act, 1970, a patentee cannot recover damages or an account of profits from an infringer for any infringement committed between the date of publication of the application and the date of grant of the patent.\n\nReasoning (R): Although an applicant enjoys like privileges and rights from the date of publication under Section 11A(7), no suit or proceeding for infringement can be instituted until the patent has been granted.",
+      AR,"d"),
+
+    Q("Assertion (A): Under the WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge (2024), patent offices are required to verify the authenticity of the country of origin disclosed by the patent applicant before granting a patent.\n\nReasoning (R): The Treaty mandates that Contracting Parties require applicants to disclose the country of origin of genetic resources when the claimed invention is based on genetic resources.",
+      AR,"d"),
+
+    S("Part B2 — True/False Statements (1 mark each)", 1),
+
+    Q("Statement I: Under Section 10(4) of the Patents Act, 1970, the complete specification must disclose the best method of performing the invention which is known to the applicant and for which he is entitled to claim protection.\n\nStatement II: Failure to disclose the best method known to the applicant is a valid ground for revocation of a granted patent under Section 64(1)(h).",
+      TF,"c"),
+
+    Q("Statement I: A person whose name has been removed from the Register of Patent Agents for non-payment of renewal fees can apply for restoration in Form 23 within 3 years from the date of removal.\n\nStatement II: A registered patent agent is entitled to practice before the Controller of Patents as well as appear and argue patent infringement suits in the High Court without being enrolled as an Advocate.",
+      TF,"a"),
+
+    Q("Statement I: Under the Designs Act, 2000, copyright in a registered design is infringed if any person, for the purpose of sale, applies the design or any fraudulent or obvious imitation thereof to any article in any class of articles in which the design is registered, without the license or written consent of the registered proprietor.\n\nStatement II: In a suit for piracy of a registered design under Section 22, the total sum recoverable as a contract debt for any one design cannot exceed \u20B950,000.",
+      TF,"c"),
+
+    Q("Statement I: When a patent is granted to two or more persons jointly, each co-owner is entitled to an equal undivided share in the patent unless an agreement to the contrary is in force.\n\nStatement II: A co-owner of a patent can independently assign his share in the patent to a third party without the consent of the other co-owners.",
+      TF,"a"),
+
+    Q("Statement I: Under Section 11A of the Patents Act, 1970, every patent application is ordinarily published after the expiry of 18 months from the date of filing or date of priority, whichever is earlier, unless a request for early publication (Form 9) is filed.\n\nStatement II: Once a request for early publication in Form 9 is filed, the Controller must publish the application within 1 month from the date of such request, even if a secrecy direction under Section 35 is in force.",
+      TF,"a"),
+
+    S("Part C1 — Multiple Choice (3 marks each)", 3),
+
+    Q("Examine the following claims and prior art disclosures for an automated smart coffee machine:\n\nClaim 1: A coffee machine comprising a water heating chamber (A), a burr grinder (B), and a pressure pump (C).\nClaim 2 (dependent on Claim 1): The coffee machine of Claim 1, further comprising an optical bean-level sensor (D).\nClaim 3 (dependent on Claim 2): The coffee machine of Claim 2, wherein the optical bean-level sensor (D) is calibrated to adjust the burr grinder speed (E).\n\nPrior Art Documents (all in the same technical field):\nD1: Discloses a coffee machine having a water heating chamber (A) and a pressure pump (C).\nD2: Discloses a coffee grinder using a burr grinder (B) and an optical bean-level sensor (D).\nD3: Discloses a manual blade grinder with a speed-control dial.\n\nWhich of the following conclusions regarding novelty and inventive step is most accurate?\n\nI. Claim 1 is novel over D1, D2, and D3 individually, as no single document discloses A + B + C.\nII. Claim 1 lacks inventive step over a combination of D1 and D2.\nIII. Claim 2 lacks inventive step over a combination of D1 and D2.\nIV. Claim 3 is both novel and inventive over D1, D2, and D3, because none of the prior art documents teaches or suggests calibrating the optical sensor (D) to adjust burr grinder speed (E).",
+      ["I, II, and III only","I, II, III, and IV","I and IV only","II, III, and IV only"],"b"),
+
+    Q("Dr. Nair (sole inventor and applicant) filed an Indian patent application on 12/02/2023. During prosecution, he assigned 50% of his rights in the patent application to MedTech Corp (a large entity) on 15/09/2023 via a written assignment deed, making them joint applicants. What are the legal and fee implications under the Patents Act and Rules?\n\nI. An application for recording the assignment before grant must be filed in Form 16 along with the assignment deed.\nII. Since MedTech Corp (a large entity) has become a joint applicant, the balance difference in fees between the natural person scale and the large entity scale must be paid for all subsequent proceedings as well as retrospectively for fees already paid.\nIII. The balance difference in fees is payable only for future filings after the transfer, and no retrospective differential fee is payable for actions completed before 15/09/2023.\nIV. If the assignment deed is not registered in writing, it is not valid under Section 68 of the Patents Act, 1970.",
+      ["I, II, and IV only","I, III, and IV only","I and III only","II and IV only"],"b"),
+
+    Q("Consider the following scenarios relating to opposition and revocation under the Patents Act, 1970:\n\nI. A post-grant opposition under Section 25(2) can be filed by \"any person\" within 12 months from the date of publication of grant of the patent.\nII. Upon receiving a notice of post-grant opposition, the Controller constitutes an Opposition Board consisting of three members, which submits its recommendation within 3 months from the date on which documents are forwarded to it.\nIII. The recommendation of the Opposition Board is binding on the Controller.\nIV. A revocation petition under Section 64 can be filed before the High Court by \"any person interested\" or by the Central Government.\nV. A person who has unsuccessfully opposed a patent in post-grant opposition proceedings is statutorily barred from filing a revocation petition under Section 64 on the same grounds.\n\nWhich of the above statements are correct?",
+      ["II and IV only","I, II, and IV only","II, IV, and V only","I, III, and IV only"],"a"),
+
+    Q("GreenFuel Pvt. Ltd. owns a granted patent for a biofuel catalyst (Patent No. 456789). In March 2025, GreenFuel discovers that PetroChem Ltd. has been importing and selling the patented catalyst in India without permission. GreenFuel files a patent infringement suit in the Delhi High Court. Which of the following defences and reliefs are applicable under the Patents Act, 1970?\n\nI. PetroChem Ltd. can plead that the patent is invalid on any ground specified under Section 64, even without filing a separate counter-claim for revocation.\nII. If the Court finds infringement, it may grant an injunction and, at the option of the plaintiff, either damages or an account of profits.\nIII. If PetroChem Ltd. proves that at the date of infringement it was not aware and had no reasonable grounds for believing that the patent existed, the Court shall not grant damages or an account of profits, even though an injunction may still be granted.\nIV. The Court can order the infringing goods to be seized, forfeited, or destroyed without payment of any compensation to the defendant.",
+      ["I, II, and III only","II, III, and IV only","I, II, III, and IV","I and II only"],"c"),
+
+    Q("With respect to Patent of Addition under Sections 54, 55, and 56 of the Patents Act, 1970, identify which of the following statements are correct:\n\nI. A patent of addition can be filed in respect of any improvement in or modification of an invention described or disclosed in the complete specification of the main invention.\nII. Where an independent patent has already been granted for an improvement/modification, the Controller may, on request by the patentee, revoke the independent patent and grant a patent of addition in its place bearing the same date as the revoked patent.\nIII. A patent of addition can be granted before the grant of the patent for the main invention, provided the main application has already been published.\nIV. If the patent for the main invention is revoked, the Court or Controller may order that the patent of addition shall become an independent patent for the remainder of the term of the main patent.\nV. Once a patent of addition becomes an independent patent upon revocation of the main patent, renewal fees become payable on it at the same times and amounts as if it had been originally granted as an independent patent.",
+      ["I, II, IV, and V only","I, III, IV, and V only","I, II, and IV only","All of the above"],"a"),
+
+    S("Part C2 — Matching (3 marks each)", 3),
+
+    Q("Match the following landmark Indian IP judicial decisions with the legal principle established in each:\n\na. Novartis AG v. Union of India  \u2014  i. Interpretation of \"enhanced efficacy\" under Section 3(d) as therapeutic efficacy for pharmaceutical substances\nb. Bayer Corporation v. Union of India  \u2014  ii. Export of patented API for regulatory submission abroad falls within Section 107A(a)\nc. F. Hoffmann-La Roche Ltd. v. Cipla Ltd.  \u2014  iii. Public interest in pricing/access as a crucial factor in deciding interim injunctions; construction of claims\nd. Ferid Allani v. Union of India  \u2014  iv. Computer-related inventions demonstrating a \"technical effect\" or \"technical contribution\" are not barred by Section 3(k)\ne. Bharat Glass Tube Ltd. v. Gopal Glass Works Ltd.  \u2014  v. Prior publication of a design requires clear visual disclosure of the design applied to an article; mere conceptual similarity is insufficient",
+      [
+        "a-i, b-ii, c-iii, d-iv, e-v",
+        "a-i, b-iii, c-ii, d-iv, e-v",
+        "a-ii, b-i, c-iii, d-v, e-iv",
+        "a-i, b-ii, c-iv, d-iii, e-v"
+      ],"a"),
+
+    Q("Match the following statutory timelines under the Patents Act, 1970 and Patents Rules, 2003 (as amended in 2024):\n\n1. Filing Request for Examination (Form 18) for an application filed on or after 15/03/2024  \u2014  (a) Within 31 months from priority date\n2. Entering PCT National Phase in India  \u2014  (b) Within 3 months from the date of issue of FER\n3. Furnishing updated foreign filing details (Form 3) after issuance of FER  \u2014  (c) Within 31 months from priority date / filing date\n4. Filing Notice of Opposition (Post-Grant) under Section 25(2)  \u2014  (d) Within 12 months from date of publication of grant\n5. Restoration of a lapsed patent under Section 60  \u2014  (e) Within 18 months from date on which patent ceased to have effect",
+      [
+        "1-(c), 2-(a), 3-(b), 4-(d), 5-(e)",
+        "1-(a), 2-(c), 3-(d), 4-(b), 5-(e)",
+        "1-(c), 2-(b), 3-(a), 4-(d), 5-(e)",
+        "1-(b), 2-(a), 3-(c), 4-(e), 5-(d)"
+      ],"a"),
+
+    Q("Match the following Sections of the Patents Act, 1970 with their subject matter:\n\n1. Section 26  \u2014  (a) Power of Controller to make orders regarding substitution of applicants\n2. Section 20  \u2014  (b) Power of Controller in cases of obtaining (wrongful obtaining)\n3. Section 57  \u2014  (c) Amendment of application and specification before Controller\n4. Section 78  \u2014  (d) Power of Controller to correct clerical errors\n5. Section 116  \u2014  (e) Appeals to the High Court",
+      [
+        "1-(b), 2-(a), 3-(c), 4-(d), 5-(e)",
+        "1-(a), 2-(b), 3-(c), 4-(d), 5-(e)",
+        "1-(b), 2-(a), 3-(d), 4-(c), 5-(e)",
+        "1-(c), 2-(d), 3-(b), 4-(a), 5-(e)"
+      ],"a"),
+
+    Q("Match the following Definitions under Section 2(1) of the Patents Act, 1970 with their corresponding clauses:\n\n1. \"inventive step\"  \u2014  (a) Section 2(1)(ja)\n2. \"new invention\"  \u2014  (b) Section 2(1)(l)\n3. \"person interested\"  \u2014  (c) Section 2(1)(t)\n4. \"true and first inventor\"  \u2014  (d) Section 2(1)(y)\n5. \"international application\"  \u2014  (e) Section 2(1)(ia)",
+      [
+        "1-(a), 2-(b), 3-(c), 4-(d), 5-(e)",
+        "1-(b), 2-(a), 3-(c), 4-(d), 5-(e)",
+        "1-(a), 2-(b), 3-(d), 4-(c), 5-(e)",
+        "1-(e), 2-(b), 3-(c), 4-(d), 5-(a)"
+      ],"a"),
+
+    Q("Match the following Contraventions/Offences under Chapter XX of the Patents Act, 1970 (as amended by the Jan Vishwas Act, 2023) with their statutory sections:\n\n1. Contravention of secrecy provisions relating to certain inventions (Section 35 / Section 39)  \u2014  (a) Section 118\n2. Falsification of entries in Register of Patents  \u2014  (b) Section 119\n3. Unauthorized claim of patent rights  \u2014  (c) Section 120\n4. Wrongful use of words \"Patent Office\"  \u2014  (d) Section 121\n5. Refusal or failure to supply information (e.g., under Section 146)  \u2014  (e) Section 122",
+      [
+        "1-(a), 2-(b), 3-(c), 4-(d), 5-(e)",
+        "1-(b), 2-(a), 3-(c), 4-(d), 5-(e)",
+        "1-(a), 2-(c), 3-(b), 4-(e), 5-(d)",
+        "1-(e), 2-(d), 3-(c), 4-(b), 5-(a)"
+      ],"a")
+  ];
+
+  /* ---------- Flatten questions ---------- */
+  var QUESTIONS = [];
+  var qNum = 0;
+  DATA.forEach(function (item) {
+    if (item.s) {
+      QUESTIONS.push({ section: item.s, marks: item.m });
+    } else {
+      qNum++;
+      QUESTIONS.push({
+        id: "q" + qNum,
+        num: qNum,
+        text: item.t,
+        options: item.o,
+        answer: item.a,
+        marks: item.m || 1,
+        isMulti: Array.isArray(item.a) && item.a.length > 1,
+        free: !!item.free
+      });
+    }
+  });
+
+  var MCQS = QUESTIONS.filter(function (q) { return q.options; });
+
+  /* ---------- DOM refs ---------- */
+  var form      = document.getElementById("quiz");
+  var submitBtn = document.getElementById("submitBtn");
+  var resetBtn  = document.getElementById("resetBtn");
+  var hint      = document.getElementById("hint");
+  var summary   = document.getElementById("summary");
+  var scoreLine = document.getElementById("scoreLine");
+  var chips     = document.getElementById("chips");
+
+  var submitted = false;
+  var TOTAL = MCQS.length;
+
+  /* ---------- Helpers ---------- */
+  function inputsFor(qid) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('input[name="' + qid + '"]')
+    );
+  }
+
+  function selectionFor(qid) {
+    return inputsFor(qid)
+      .filter(function (i) { return i.checked; })
+      .map(function (i) { return i.value; });
+  }
+
+  function labelOf(input) {
+    return input.closest("label");
+  }
+
+  function pretty(values) {
+    if (!values.length) return "\u2014";
+    if (values.length === 1) return "(" + values[0].toLowerCase() + ")";
+    return values.map(function (v) { return "(" + v.toLowerCase() + ")"; }).join(" and ");
+  }
+
+  function refreshState() {
+    if (submitted) return;
+    var answered = MCQS.filter(function (q) {
+      return selectionFor(q.id).length > 0;
+    }).length;
+    submitBtn.disabled = answered < TOTAL;
+    hint.textContent = answered < TOTAL
+      ? answered + " of " + TOTAL + " questions answered."
+      : "All answered \u2014 submit when ready.";
+  }
+
+  /* ---------- Grading ---------- */
+  function isCorrect(q, sel) {
+    if (!sel.length) return false;
+    if (q.isMulti) {
+      var correctSet = q.answer.split(",");
+      if (sel.length !== correctSet.length) return false;
+      return correctSet.every(function (v) { return sel.indexOf(v) !== -1; });
+    }
+    return sel.length === 1 && sel[0] === q.answer;
+  }
+
+  function renderFeedback(q, sel, ok) {
+    var fb = document.getElementById("fb-" + q.id);
+
+    var correctDisplay;
+    if (q.isMulti) {
+      correctDisplay = q.answer.split(",").map(function (v) {
+        return "(" + v.toLowerCase() + ")";
+      }).join(" and ");
+    } else {
+      correctDisplay = "(" + q.answer.toLowerCase() + ")";
+    }
+
+    fb.innerHTML =
+      '<p class="verdict ' + (ok ? "ok" : "bad") + '">' +
+        (ok ? "&#10004; Correct" : "&#10008; Incorrect") +
+      "</p>" +
+      '<p><span class="lbl">Your answer:</span> ' + pretty(sel) + "</p>" +
+      '<p><span class="lbl">Correct answer:</span> ' + correctDisplay + "</p>";
+
+    if (q.free) {
+      fb.innerHTML += '<p class="reason">Note: full marks were awarded to all candidates for this question.</p>';
+    }
+
+    fb.classList.add("show");
+
+    /* Mark the option rows */
+    inputsFor(q.id).forEach(function (inp) {
+      var lab = labelOf(inp);
+      lab.classList.add("locked");
+      var v = inp.value;
+      var correctSet = q.isMulti ? q.answer.split(",") : [q.answer];
+      if (correctSet.indexOf(v) !== -1) {
+        lab.classList.add("is-correct");
+      } else if (inp.checked) {
+        lab.classList.add("is-wrong");
+      }
+    });
+
+    var card = document.getElementById("card-" + q.id);
+    card.classList.add(ok ? "correct" : "wrong");
+  }
+
+  function submitQuiz() {
+    if (submitted) return;
+
+    var results = [];
+    MCQS.forEach(function (q) {
+      var sel = selectionFor(q.id);
+      var ok  = q.free || isCorrect(q, sel);
+      results.push({ q: q, ok: ok });
+      renderFeedback(q, sel, ok);
+      inputsFor(q.id).forEach(function (i) { i.disabled = true; });
+    });
+
+    var score = results.filter(function (r) { return r.ok; }).length;
+    var totalMarks = results.reduce(function (sum, r) {
+      return sum + (r.ok ? r.q.marks : 0);
+    }, 0);
+    var maxMarks = results.reduce(function (sum, r) {
+      return sum + r.q.marks;
+    }, 0);
+
+    scoreLine.innerHTML = "You scored <b>" + score + "</b> out of " + TOTAL +
+      " questions &nbsp;&middot;&nbsp; <b>" + totalMarks + "</b> / " + maxMarks + " marks" +
+      (score === TOTAL ? " &nbsp;&middot;&nbsp; Perfect run!" : "");
+
+    chips.innerHTML = results.map(function (r) {
+      return '<li class="chip ' + (r.ok ? "ok" : "bad") + '">' +
+        "Q" + r.q.num + " " + (r.ok ? "&#10004;" : "&#10008;") +
+      "</li>";
+    }).join("");
+
+    summary.classList.remove("hidden");
+    summary.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    submitted = true;
+    submitBtn.disabled = true;
+    hint.textContent = "Submitted. Press Reset to try again.";
+  }
+
+  function resetQuiz() {
+    submitted = false;
+    form.reset();
+
+    MCQS.forEach(function (q) {
+      inputsFor(q.id).forEach(function (inp) {
+        inp.disabled = false;
+        var lab = labelOf(inp);
+        lab.classList.remove("is-correct", "is-wrong", "locked");
+      });
+      var fb = document.getElementById("fb-" + q.id);
+      fb.innerHTML = "";
+      fb.classList.remove("show");
+      document.getElementById("card-" + q.id).classList.remove("correct", "wrong");
+    });
+
+    summary.classList.add("hidden");
+    chips.innerHTML = "";
+    scoreLine.innerHTML = "";
+    refreshState();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------- Render form ---------- */
+  function renderQuiz() {
+    var html = "";
+    var lastSection = null;
+
+    MCQS.forEach(function (q) {
+      if (q.section !== lastSection) {
+        lastSection = q.section;
+        html += '<h2 class="sec-head">' + lastSection + "</h2>";
+      }
+
+      html += '<section class="card" id="card-' + q.id + '">';
+      html += '<div class="qhead">';
+      html += '<span class="qnum">Q' + q.num + "</span>";
+      html += '<span class="qmeta">' + q.marks + " mark" + (q.marks > 1 ? "s" : "") + (q.isMulti ? " \u00B7 multiple correct" : "") + "</span>";
+      html += "</div>";
+      html += '<p class="qtext">' + q.text + "</p>";
+      html += '<div class="options">';
+      q.options.forEach(function (opt, oi) {
+        var letter = String.fromCharCode(97 + oi);
+        var inputType = q.isMulti ? "checkbox" : "radio";
+        html += '<label class="option">';
+        html += '<input type="' + inputType + '" name="' + q.id + '" value="' + letter + '">';
+        html += '<span class="txt"><b>(' + letter + ")</b> " + opt + "</span>";
+        html += "</label>";
+      });
+      html += "</div>";
+      html += '<div class="feedback" id="fb-' + q.id + '"></div>';
+      html += "</section>";
+    });
+
+    form.innerHTML = html;
+  }
+
+  /* ---------- Wiring ---------- */
+  form.addEventListener("change", refreshState);
+  submitBtn.addEventListener("click", submitQuiz);
+  resetBtn.addEventListener("click", resetQuiz);
+
+  renderQuiz();
+  refreshState();
+})();
+</script>
+</body>
+</html>
