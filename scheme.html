@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPR Schemes &amp; Initiatives in India | KAPILA, NIPAM, CIPAM, TISC, SPRIHA, CIPIE</title>
+<style>
+:root{
+  --navy:#0b2545;
+  --navy-2:#13315c;
+  --teal:#0d7377;
+  --teal-2:#14a3a0;
+  --gold:#c9a227;
+  --ink:#16212b;
+  --muted:#5a6b78;
+  --line:#dfe6ea;
+  --bg:#f4f6f7;
+  --card:#ffffff;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ================= HERO ================= */
+.hero{
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(20,163,160,.35), transparent 62%),
+    linear-gradient(135deg,#0b2545 0%,#10314f 48%,#0d7377 130%);
+  color:#fff;
+  padding:46px 22px 40px;
+}
+.hero-inner{max-width:1080px;margin:0 auto}
+.hero .eyebrow{
+  display:inline-block;
+  font-size:.7rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#9ee7e4;
+  border:1px solid rgba(158,231,228,.4);
+  border-radius:999px;
+  padding:4px 13px;
+  margin-bottom:14px;
+}
+.hero h1{
+  margin:0 0 10px;
+  font-size:clamp(1.5rem,3.6vw,2.35rem);
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.hero p.lead{
+  margin:0;
+  max-width:760px;
+  color:#cfe3ee;
+  font-size:1rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{
+  font:inherit;
+  font-size:.84rem;
+  padding:9px 18px;
+  border-radius:9px;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  transition:background .18s ease, transform .18s ease;
+}
+.btn:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:.8rem;color:#a9c8d8}
+.hero-meta span b{color:#fff;font-weight:650}
+
+/* ================= STICKY NAV ================= */
+.topnav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topnav-inner{
+  max-width:1080px;
+  margin:0 auto;
+  display:flex;
+  gap:4px;
+  overflow-x:auto;
+  padding:0 12px;
+  scrollbar-width:thin;
+}
+.topnav a{
+  flex:0 0 auto;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:.8rem;
+  font-weight:600;
+  padding:13px 12px;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  transition:color .16s ease, border-color .16s ease;
+}
+.topnav a:hover{color:var(--teal)}
+.topnav a.active{color:var(--navy);border-bottom-color:var(--teal)}
+
+/* ================= QUICK STATS ================= */
+.stats{
+  max-width:1080px;
+  margin:-26px auto 0;
+  padding:0 22px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  position:relative;
+  z-index:5;
+}
+.stat{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 16px 15px;
+  box-shadow:0 8px 22px rgba(11,37,69,.08);
+}
+.stat .num{
+  font-size:1.4rem;
+  font-weight:750;
+  color:var(--teal);
+  line-height:1.2;
+  letter-spacing:-.01em;
+}
+.stat .lbl{
+  font-size:.74rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:4px;
+  font-weight:600;
+}
+
+/* ================= MAIN ================= */
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 70px}
+
+section.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 28px 28px;
+  margin-bottom:22px;
+  box-shadow:0 2px 10px rgba(11,37,69,.045);
+}
+.card-head{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding-bottom:14px;
+  margin-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.idx{
+  flex:0 0 auto;
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:10px;
+  background:linear-gradient(140deg,var(--navy),var(--teal));
+  color:#fff;
+  font-weight:750;
+  font-size:.92rem;
+}
+.card-head h2{
+  margin:0;
+  font-size:1.14rem;
+  line-height:1.4;
+  font-weight:680;
+  letter-spacing:-.005em;
+}
+.card-head .full{
+  display:block;
+  margin-top:3px;
+  font-size:.78rem;
+  font-weight:500;
+  color:var(--muted);
+  letter-spacing:.01em;
+}
+
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+strong{font-weight:650}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{
+  position:relative;
+  padding-left:22px;
+  margin:7px 0;
+}
+ul.clean li::before{
+  content:"";
+  position:absolute;
+  left:2px;top:.62em;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--teal-2);
+}
+
+h3.sub{
+  font-size:.74rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--teal);
+  font-weight:750;
+  margin:20px 0 9px;
+}
+h3.sub:first-of-type{margin-top:14px}
+
+/* ================= TABLES ================= */
+.tbl-wrap{overflow-x:auto;margin:12px 0 6px}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.9rem;
+  min-width:440px;
+}
+th,td{
+  border:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  background:#eef4f6;
+  color:var(--navy);
+  font-weight:680;
+  font-size:.82rem;
+  letter-spacing:.02em;
+}
+tbody tr:nth-child(even) td{background:#fafcfd}
+
+/* ================= CALLOUT ================= */
+.callout{
+  background:#f0faf9;
+  border-left:4px solid var(--teal);
+  border-radius:0 10px 10px 0;
+  padding:12px 16px;
+  font-size:.9rem;
+  margin:14px 0 0;
+}
+.callout.gold{background:#fdf8ea;border-left-color:var(--gold)}
+.callout b{color:var(--navy)}
+
+/* ================= TIMELINE ================= */
+.timeline{position:relative;margin:14px 0 4px;padding-left:26px}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:7px;top:6px;bottom:6px;
+  width:2px;
+  background:linear-gradient(var(--teal-2),#d7e6e8);
+}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item:last-child{margin-bottom:0}
+.tl-item::before{
+  content:"";
+  position:absolute;
+  left:-23px;top:.5em;
+  width:11px;height:11px;
+  border-radius:50%;
+  background:#fff;
+  border:2.5px solid var(--teal);
+}
+.tl-item h4{
+  margin:0 0 4px;
+  font-size:.92rem;
+  font-weight:680;
+  color:var(--navy);
+}
+.tl-item .date{
+  display:inline-block;
+  font-size:.72rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:700;
+  margin-bottom:4px;
+}
+.tl-item p{margin:0;font-size:.92rem;color:#33414d}
+
+/* ================= MINI CHIPS ================= */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{
+  font-size:.76rem;
+  font-weight:600;
+  color:var(--navy);
+  background:#eef4f6;
+  border:1px solid #d8e4e8;
+  border-radius:999px;
+  padding:5px 12px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 22px 50px;
+  font-size:.8rem;
+  color:var(--muted);
+  text-align:center;
+}
+footer a{color:var(--teal);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:880px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .hero{padding:34px 18px 30px}
+  .stats{grid-template-columns:1fr;padding:0 18px}
+  .wrap{padding:26px 16px 56px}
+  section.card{padding:20px 17px 22px}
+  .card-head{gap:11px}
+}
+
+/* ================= PRINT ================= */
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .topnav,.hero-actions,.stats{display:none}
+  .hero{
+    background:#fff !important;
+    color:#000;
+    padding:0 0 14px;
+    border-bottom:2px solid #000;
+  }
+  .hero h1{color:#000}
+  .hero p.lead{color:#222}
+  .hero-meta{color:#333}
+  .hero-meta span b{color:#000}
+  .hero .eyebrow{color:#000;border-color:#666}
+  .wrap{padding:16px 0 0}
+  section.card{
+    box-shadow:none;
+    border:1px solid #bbb;
+    break-inside:avoid;
+    page-break-inside:avoid;
+    margin-bottom:14px;
+  }
+  .idx{background:#333 !important;color:#fff}
+  h3.sub{color:#000}
+  .callout{background:#f6f6f6;border-left-color:#666}
+  footer{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Intellectual Property · India</span>
+    <h1>IPR Schemes &amp; Initiatives in India</h1>
+    <p class="lead">A consolidated reference on the key programmes driving intellectual property literacy, protection and commercialisation — KAPILA, NIPAM, the National IPR Policy 2016, CIPAM, TISCs, SPRIHA and CIPIE.</p>
+    <div class="hero-actions">
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <div class="hero-meta">
+      <span><b>Policy:</b> National IPR Policy, 2016</span>
+      <span><b>Nodal:</b> DPIIT, Ministry of Commerce &amp; Industry</span>
+      <span><b>Statutory:</b> CGPDTM</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STICKY NAV ============ -->
+<nav class="topnav" aria-label="Section navigation">
+  <div class="topnav-inner">
+    <a href="#kapila">KAPILA</a>
+    <a href="#nipam">NIPAM</a>
+    <a href="#pct">NIPAM on PCT</a>
+    <a href="#policy">National IPR Policy</a>
+    <a href="#cipam">CIPAM</a>
+    <a href="#tisc">TISCs</a>
+    <a href="#spriha">SPRIHA</a>
+    <a href="#cipie">CIPIE</a>
+  </div>
+</nav>
+
+<!-- ============ QUICK STATS ============ -->
+<div class="stats">
+  <div class="stat">
+    <div class="num">₹12,000</div>
+    <div class="lbl">KAPILA aid per patent</div>
+  </div>
+  <div class="stat">
+    <div class="num">1 Million</div>
+    <div class="lbl">Students trained under NIPAM</div>
+  </div>
+  <div class="stat">
+    <div class="num">7</div>
+    <div class="lbl">Objectives of the IPR Policy</div>
+  </div>
+  <div class="stat">
+    <div class="num">159</div>
+    <div class="lbl">PCT Contracting States</div>
+  </div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div class="wrap">
+
+  <!-- ---------- 1. KAPILA ---------- -->
+  <section class="card" id="kapila">
+    <div class="card-head">
+      <div class="idx">01</div>
+      <h2>KAPILA
+        <span class="full">Kalam Program for Intellectual Property Literacy and Awareness</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Launched 15 October 2020</span>
+      <span class="chip">Ministry of Education — Innovation Cell</span>
+      <span class="chip">With AICTE</span>
+    </div>
+
+    <p>KAPILA is an initiative launched on <strong>15 October 2020</strong> by the Ministry of Education's Innovation Cell (MIC) in association with the All India Council for Technical Education (AICTE).</p>
+
+    <p>The primary objective of the scheme is to promote Intellectual Property Rights (IPR) literacy and awareness among students, faculty members and Higher Education Institutions (HEIs), and to encourage patent filing and protection of innovations.</p>
+
+    <h3 class="sub">Major Objectives</h3>
+    <ol>
+      <li>Promoting IP literacy and awareness.</li>
+      <li>Encouraging protection of innovations through IPR.</li>
+      <li>Facilitating patent and design filings.</li>
+      <li>Developing an innovation and IP protection culture in educational institutions.</li>
+    </ol>
+
+    <h3 class="sub">Financial Assistance</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Application Type</th><th>Assistance Available</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Patent applications</td><td>Up to <strong>₹12,000</strong></td></tr>
+          <tr><td>Design applications</td><td>Up to <strong>₹1,000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Working Mechanism</h3>
+    <p>The scheme follows four stages:</p>
+    <ol>
+      <li>Submission of application</li>
+      <li>Screening</li>
+      <li>Final decision by MIC</li>
+      <li>Release of funds to the institution</li>
+    </ol>
+
+    <h3 class="sub">Expected Outcomes</h3>
+    <ul class="clean">
+      <li>Establishing a strong IP-filing ecosystem in HEIs</li>
+      <li>Increasing patent and design filings</li>
+      <li>Encouraging innovation and entrepreneurship</li>
+      <li>Strengthening India's innovation ecosystem</li>
+    </ul>
+    <p>The reference material mentions annual targets of <strong>15,000 patent applications</strong> and <strong>5,000 design applications</strong>. KAPILA also collaborates with NIPAM to promote IPR awareness.</p>
+
+    <div class="callout">
+      <b>Conclusion:</b> KAPILA aims to transform India into a global hub of innovation, knowledge and creativity by encouraging IP awareness, protection and commercialisation.
+    </div>
+  </section>
+
+  <!-- ---------- 2. NIPAM ---------- -->
+  <section class="card" id="nipam">
+    <div class="card-head">
+      <div class="idx">02</div>
+      <h2>NIPAM
+        <span class="full">National Intellectual Property Awareness Mission</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Launched 2021</span>
+      <span class="chip">Intellectual Property Office — CGPDTM</span>
+      <span class="chip">Ministry of Commerce &amp; Industry</span>
+    </div>
+
+    <p>NIPAM is a pan-India flagship initiative launched in <strong>2021</strong> by the Intellectual Property Office under the Office of the Controller General of Patents, Designs and Trade Marks (CGPDTM), Ministry of Commerce and Industry.</p>
+
+    <p>The primary objective of NIPAM is to create awareness about Intellectual Property Rights (IPR) and provide basic IP training to <strong>1 million students</strong> across India.</p>
+
+    <h3 class="sub">Major Objectives</h3>
+    <ol>
+      <li>Creating awareness about Intellectual Property Rights.</li>
+      <li>Promoting creativity and innovation among students.</li>
+      <li>Encouraging students to protect their inventions and creations through IPR.</li>
+      <li>Developing an IP-aware ecosystem in educational institutions.</li>
+      <li>Providing basic IP training to students and faculty.</li>
+    </ol>
+
+    <h3 class="sub">Achievements</h3>
+    <p>NIPAM achieved its target of training 1 million students <strong>ahead of the deadline of 15 August 2022</strong>.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Period</th><th>Students &amp; Faculty Trained</th><th>Institutions Covered</th><th>Coverage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>8 December 2021 – 31 July 2022</td>
+            <td><strong>10,05,272</strong></td>
+            <td><strong>3,662</strong> educational institutions</td>
+            <td>28 States &amp; 7 Union Territories</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Role of RGNIIPM</h3>
+    <p>Rajiv Gandhi National Institute of Intellectual Property Management, <strong>Nagpur</strong>, actively conducts online and offline IPR awareness programmes under NIPAM.</p>
+
+    <div class="callout">
+      <b>Conclusion:</b> NIPAM plays an important role in developing an IP-aware culture, encouraging innovation and motivating students to protect their intellectual creations.
+    </div>
+  </section>
+
+  <!-- ---------- 3. NIPAM on PCT ---------- -->
+  <section class="card" id="pct">
+    <div class="card-head">
+      <div class="idx">03</div>
+      <h2>NIPAM on the Patent Cooperation Treaty (PCT)
+        <span class="full">Awareness on international patent protection</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">WIPO</span>
+      <span class="chip">CGPDTM, India</span>
+      <span class="chip">In cooperation with AICTE</span>
+    </div>
+
+    <p>The National IP Awareness Mission (NIPAM) on the Patent Cooperation Treaty is an initiative to create awareness among Indian innovators, startups, researchers, academics and students about international patent protection through the PCT system.</p>
+
+    <p>The programme is organised by the <strong>World Intellectual Property Organization (WIPO)</strong> and the <strong>Office of CGPDTM, India</strong>, in cooperation with <strong>AICTE</strong>.</p>
+
+    <h3 class="sub">Programme Phases</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="date">Phase I</span>
+        <h4>Foundations of the PCT system</h4>
+        <p>Introduced the PCT system, its importance for obtaining patent protection outside India, and the ePCT electronic filing system.</p>
+      </div>
+      <div class="tl-item">
+        <span class="date">Phase II · 28 October 2026</span>
+        <h4>Practical aspects of PCT filing</h4>
+        <p>Focused on the practical aspects of PCT filing, covering:</p>
+        <ol>
+          <li>PCT fees and cost-saving opportunities.</li>
+          <li>Electronic filing and application management through ePCT.</li>
+          <li>Processing of international applications by the Indian Patent Office as Receiving Office.</li>
+          <li>International search and optional International Preliminary Examination.</li>
+        </ol>
+      </div>
+    </div>
+
+    <p>The programme also explains how a single international patent application can be used to seek protection in <strong>159 PCT Contracting States</strong>.</p>
+
+    <div class="callout">
+      <b>Conclusion:</b> NIPAM on PCT aims to encourage Indian innovators to utilise the international patent system, understand PCT procedures and expand opportunities for protecting their inventions abroad.
+    </div>
+  </section>
+
+  <!-- ---------- 4. National IPR Policy ---------- -->
+  <section class="card" id="policy">
+    <div class="card-head">
+      <div class="idx">04</div>
+      <h2>National Intellectual Property Rights (IPR) Policy, 2016
+        <span class="full">“Creative India; Innovative India”</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Approved 12 May 2016</span>
+      <span class="chip">Nodal: DPIIT</span>
+      <span class="chip">7 Objectives</span>
+    </div>
+
+    <p>The National IPR Policy was approved on <strong>12 May 2016</strong> by the Government of India. It is a vision document that provides a roadmap for the development, protection and commercialisation of Intellectual Property Rights in India.</p>
+
+    <p>Its tagline is <strong>“Creative India; Innovative India”</strong>. The Department for Promotion of Industry and Internal Trade (DPIIT) is the nodal department responsible for coordinating, guiding and monitoring its implementation.</p>
+
+    <h3 class="sub">The Seven Objectives</h3>
+    <ol>
+      <li><strong>IPR Awareness</strong> – Outreach and Promotion.</li>
+      <li><strong>Generation of IPRs.</strong></li>
+      <li><strong>Legal and Legislative Framework.</strong></li>
+      <li><strong>Administration and Management.</strong></li>
+      <li><strong>Commercialisation of IPRs.</strong></li>
+      <li><strong>Enforcement and Adjudication.</strong></li>
+      <li><strong>Human Capital Development.</strong></li>
+    </ol>
+
+    <h3 class="sub">Important Initiatives Under the Policy</h3>
+    <ul class="clean">
+      <li><strong>CIPAM</strong> — Cell for IPR Promotion and Management, established under DPIIT to promote and manage IPR activities and implement the policy's objectives.</li>
+      <li><strong>SPRIHA</strong> — Scheme for Pedagogy &amp; Research in IPRs for Holistic Education and Academia, formulated in 2018 to promote IPR education, research, courses, seminars and workshops. According to the reference material, <strong>33 IPR Chairs</strong> have been established.</li>
+    </ul>
+
+    <h3 class="sub">IPR Administration</h3>
+    <p>DPIIT is the nodal department, while <strong>CGPDTM</strong>, a subordinate office under DPIIT, performs statutory functions relating to patents, trademarks, designs and other specified IPRs.</p>
+
+    <h3 class="sub">International Commitment</h3>
+    <p>The policy reiterates India's commitment to the <strong>TRIPS Agreement</strong> and the <strong>Doha Development Agenda</strong>.</p>
+
+    <div class="callout">
+      <b>Conclusion:</b> The National IPR Policy aims to establish a strong, transparent and innovation-friendly IPR ecosystem in India by promoting awareness, creation, protection, commercialisation and enforcement of intellectual property.
+    </div>
+  </section>
+
+  <!-- ---------- 5. CIPAM ---------- -->
+  <section class="card" id="cipam">
+    <div class="card-head">
+      <div class="idx">05</div>
+      <h2>CIPAM
+        <span class="full">Cell for IPR Promotion and Management</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Under DPIIT</span>
+      <span class="chip">Ministry of Commerce &amp; Industry</span>
+      <span class="chip">Established under National IPR Policy, 2016</span>
+    </div>
+
+    <p>CIPAM stands for Cell for IPR Promotion and Management. It is a dedicated body functioning under the aegis of the Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry. It was established pursuant to the <strong>National IPR Policy, 2016</strong>.</p>
+
+    <p>The primary objective of CIPAM is to implement initiatives aligned with the seven objectives of the National IPR Policy and promote awareness, commercialisation and effective enforcement of intellectual property rights in India.</p>
+
+    <h3 class="sub">Major Functions</h3>
+    <ol>
+      <li>Develop and implement strategies for achieving the objectives of the National IPR Policy.</li>
+      <li>Coordinate with Central Ministries, State Governments, industry associations and international organisations.</li>
+      <li>Conduct nationwide IPR awareness campaigns in schools, colleges, universities and industries.</li>
+      <li>Organise training and sensitisation programmes for police officials, enforcement agencies and the judiciary.</li>
+      <li>Identify and promote global best practices in IPR management and commercialisation.</li>
+    </ol>
+
+    <h3 class="sub">Key Initiatives</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Initiative</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>IPR Enforcement Toolkit</strong></td>
+            <td>Launched by CIPAM in collaboration with <strong>FICCI</strong> on <strong>4 January 2017</strong> for Police Officials, to assist law enforcement agencies in dealing with counterfeiting and piracy.</td>
+          </tr>
+          <tr>
+            <td><strong>Judicial Sensitisation</strong></td>
+            <td>DPIIT collaborates with the National Judicial Academy and State Judicial Academies to sensitise judges about IPR laws and policies.</td>
+          </tr>
+          <tr>
+            <td><strong>Global Innovation Index</strong></td>
+            <td>India ranked <strong>38th among 133 economies</strong> in GII 2025, improving from <strong>39th in 2024</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>Conclusion:</b> CIPAM plays a significant role in strengthening India's IPR ecosystem through awareness, stakeholder coordination, capacity building, commercialisation and enforcement of intellectual property rights.
+    </div>
+  </section>
+
+  <!-- ---------- 6. TISCs ---------- -->
+  <section class="card" id="tisc">
+    <div class="card-head">
+      <div class="idx">06</div>
+      <h2>Technology and Innovation Support Centres (TISCs)
+        <span class="full">WIPO initiative · CIPAM as National Focal Point</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">WIPO initiative</span>
+      <span class="chip">DPIIT–WIPO agreement</span>
+      <span class="chip">CIPAM: National Focal Point</span>
+    </div>
+
+    <p>Technology and Innovation Support Centres (TISCs) are an initiative of the <strong>World Intellectual Property Organization (WIPO)</strong> aimed at providing innovators in developing countries with access to locally based, high-quality technology information and related services.</p>
+
+    <p>Their primary objective is to help researchers, inventors and entrepreneurs exploit their innovative potential and create, protect and manage their intellectual property rights.</p>
+
+    <h3 class="sub">Establishment in India</h3>
+    <p>DPIIT and WIPO signed an agreement to establish TISCs in India. <strong>CIPAM</strong> has been designated as the <strong>National Focal Point</strong> for the Indian TISC network.</p>
+
+    <h3 class="sub">Role of CIPAM</h3>
+    <ol>
+      <li>Identifying potential TISC host institutions.</li>
+      <li>Assessing their capacities.</li>
+      <li>Supporting institutions in joining the TISC programme.</li>
+      <li>Acting as an intermediary between WIPO and host institutions.</li>
+      <li>Coordinating activities of the national TISC network.</li>
+    </ol>
+
+    <h3 class="sub">Major Services Offered by TISCs</h3>
+    <ol>
+      <li>Access to patent and non-patent scientific and technical databases.</li>
+      <li>Patent searches, including novelty, state-of-the-art and infringement searches.</li>
+      <li>Training in patent database searching.</li>
+      <li>IP protection and management.</li>
+      <li>Technology monitoring and competitor analysis.</li>
+      <li>Licensing, technology transfer and commercialisation.</li>
+    </ol>
+
+    <h3 class="sub">WIPO's Role</h3>
+    <p>WIPO supports TISCs through training, specialised resources, technology platforms, learning materials and networking.</p>
+
+    <div class="callout">
+      <b>Conclusion:</b> TISCs bridge the gap between research and commercialisation by providing technology information, IP-related assistance and innovation support to researchers, inventors and entrepreneurs.
+    </div>
+  </section>
+
+  <!-- ---------- 7. SPRIHA ---------- -->
+  <section class="card" id="spriha">
+    <div class="card-head">
+      <div class="idx">07</div>
+      <h2>SPRIHA
+        <span class="full">Scheme for Pedagogy and Research in IPRs for Holistic Education and Academia</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">DPIIT initiative</span>
+      <span class="chip">Institutional applications only</span>
+      <span class="chip">IPR Chairs: 5 + 5 years</span>
+    </div>
+
+    <p>The Scheme for Pedagogy and Research in IPRs for Holistic Education and Academia (SPRIHA) is an initiative of the Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry. It aims to promote Intellectual Property Rights education, research, innovation and awareness in higher educational institutions through the establishment of <strong>DPIIT IPR Chairs</strong>.</p>
+
+    <p>The scheme provides institutional and financial support to eligible universities, colleges and institutions of higher learning. <strong>Individual applications are not permitted.</strong></p>
+
+    <h3 class="sub">Major Areas of Support</h3>
+    <ol>
+      <li>Appointment of IPR Chair Professors.</li>
+      <li>Appointment of research assistants and provision of fellowships and internships.</li>
+      <li>Conducting IPR courses, workshops, seminars and conferences.</li>
+      <li>Supporting research activities, books and journals.</li>
+      <li>Promoting policy inputs, capacity building, awareness and IPR filings.</li>
+    </ol>
+
+    <h3 class="sub">Tenure &amp; Financial Assistance</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tenure of an IPR Chair</td><td><strong>5 years</strong>, extendable by another <strong>5 years</strong> based on performance</td></tr>
+          <tr><td>Full-time IPR Chair</td><td><strong>₹1.50 lakh per month</strong></td></tr>
+          <tr><td>Research assistant support</td><td>Provided as part of the scheme</td></tr>
+          <tr><td>Student scholarships</td><td>Provided as part of the scheme</td></tr>
+          <tr><td>Establishment grant</td><td>One-time <strong>₹5 lakh</strong> for a new Chair</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>Conclusion:</b> SPRIHA strengthens IPR education and research capacity in academic institutions and contributes to the development of an innovation-oriented ecosystem.
+    </div>
+  </section>
+
+  <!-- ---------- 8. CIPIE ---------- -->
+  <section class="card" id="cipie">
+    <div class="card-head">
+      <div class="idx">08</div>
+      <h2>Centre for Intellectual Property &amp; Innovation Exchange (CIPIE)
+        <span class="full">“Patent to Product to Profit”</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">MeitY / C-DAC ecosystem</span>
+      <span class="chip">Deep-tech focus</span>
+      <span class="chip">Commercialisation-led</span>
+    </div>
+
+    <p>The Centre for Intellectual Property &amp; Innovation Exchange (CIPIE) is a strategic initiative aimed at strengthening India's intellectual property, innovation and technology commercialization ecosystem, particularly in <strong>Electronics, Information Technology, Digital Technologies and emerging deep-tech sectors</strong>.</p>
+
+    <p>CIPIE evolved from the experience of supporting innovation and IP activities through initiatives led by the IP Cell at <strong>C-DAC</strong> across the MeitY ecosystem. It follows the vision of <strong>“Patent to Product to Profit”</strong>, emphasizing that innovation should progress beyond patent filing towards technology transfer and commercialization.</p>
+
+    <h3 class="sub">Major Services</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Service Area</th><th>What It Covers</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>IP support</strong></td>
+            <td>Patent filing, prosecution, copyright, trademark and design facilitation, and IP portfolio management.</td>
+          </tr>
+          <tr>
+            <td><strong>Technology analysis</strong></td>
+            <td>Technology landscaping, patentability assessment, prior-art analysis and competitor intelligence.</td>
+          </tr>
+          <tr>
+            <td><strong>Commercialization</strong></td>
+            <td>Licensing, technology transfer, co-development and industry matchmaking.</td>
+          </tr>
+          <tr>
+            <td><strong>Innovation showcase</strong></td>
+            <td>Technology discovery, IP pooling and TRL-based categorization.</td>
+          </tr>
+          <tr>
+            <td><strong>Capacity building</strong></td>
+            <td>Workshops, training, startup mentoring and IP awareness.</td>
+          </tr>
+          <tr>
+            <td><strong>Research support</strong></td>
+            <td>Policy advisory, innovation studies and commercialization frameworks.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Who It Serves</h3>
+    <p>CIPIE serves startups, MSMEs, MeitY R&amp;D organizations, academic institutions, industry and researchers. It aims to connect stakeholders and facilitate the complete innovation lifecycle, from idea generation and IP protection to product development and market deployment.</p>
+
+    <div class="callout">
+      <b>Conclusion:</b> CIPIE seeks to bridge the gap between research outcomes and market commercialization, contributing to India's technology-led and knowledge-driven economy.
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Consolidated reference on Indian IPR schemes and initiatives · For academic and awareness purposes.</p>
+  <p><a href="#kapila">Back to top ↑</a></p>
+</footer>
+
+<script>
+/* Lightweight scroll-spy: highlights the nav link of the section in view */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.topnav a'));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      links.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+      });
+    });
+  }, { rootMargin: '-72px 0px -65% 0px', threshold: 0 });
+
+  sections.forEach(function (sec) { observer.observe(sec); });
+})();
+</script>
+</body>
+</html>
