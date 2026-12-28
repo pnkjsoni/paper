@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patent Agent Exam 2027 — IITG Quiz II</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --ink:#1f2430;
+    --muted:#6b7280;
+    --accent:#4f46e5;
+    --accent-dark:#4338ca;
+    --ok:#1a7f4b;
+    --ok-bg:#e8f7ef;
+    --ok-line:#9ad4b5;
+    --bad:#b42318;
+    --bad-bg:#fdecea;
+    --bad-line:#f3b4ad;
+    --line:#e3e6ec;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    padding:2rem 1rem 4rem;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    font-size:16px;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+
+  header{text-align:center;margin-bottom:1.6rem}
+  header h1{margin:0 0 .35rem;font-size:1.6rem;letter-spacing:-.02em}
+  header p{margin:0;color:var(--muted);font-size:.94rem}
+
+  .homebar{display:flex;justify-content:center;margin-bottom:1.2rem}
+  .homebar a{
+    font-size:.9rem;font-weight:600;text-decoration:none;color:var(--accent);
+    padding:.4rem 1rem;border:1px solid var(--line);border-radius:10px;background:#fff;
+  }
+  .homebar a:hover{border-color:var(--accent)}
+
+  .summary{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.1rem 1.2rem;
+    margin-bottom:1.3rem;
+    box-shadow:0 2px 10px rgba(20,30,60,.05);
+  }
+  .summary h2{margin:0 0 .6rem;font-size:1.15rem}
+  .score-line{font-size:1.02rem;margin:0 0 .8rem}
+  .score-line b{font-size:1.35rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+  .chip{
+    font-size:.85rem;font-weight:600;padding:.28rem .7rem;border-radius:999px;
+    border:1px solid var(--line);background:#fbfcff;color:var(--muted);
+  }
+  .chip.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+  .chip.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.15rem 1.25rem 1.25rem;
+    margin-bottom:1.1rem;
+    box-shadow:0 2px 10px rgba(20,30,60,.05);
+  }
+  .card.correct{border-left:5px solid var(--ok)}
+  .card.wrong{border-left:5px solid var(--bad)}
+
+  .qhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;margin-bottom:.5rem}
+  .qnum{
+    font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;
+    color:#fff;background:var(--accent);padding:.2rem .6rem;border-radius:6px;
+  }
+  .qtext{margin:.15rem 0 .9rem;font-weight:600;white-space:pre-line}
+
+  .options{display:grid;gap:.5rem}
+  .option{
+    display:flex;gap:.65rem;align-items:flex-start;
+    padding:.6rem .75rem;border:1px solid var(--line);border-radius:10px;
+    background:#fff;cursor:pointer;transition:border-color .15s,background .15s;
+  }
+  .option:hover{border-color:#c3cbe0;background:#fafbff}
+  .option input{margin-top:.3rem;accent-color:var(--accent);flex:none}
+  .option .txt{font-size:.95rem}
+  .option .txt b{color:var(--accent-dark)}
+  .option.locked{cursor:default}
+  .option.locked:hover{border-color:var(--line);background:#fff}
+
+  .option.is-correct{border-color:var(--ok-line);background:var(--ok-bg)}
+  .option.is-wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+
+  .feedback{margin-top:.9rem;padding-top:.85rem;border-top:1px dashed var(--line);display:none}
+  .feedback.show{display:block}
+  .verdict{font-weight:700;margin:0 0 .45rem}
+  .verdict.ok{color:var(--ok)}
+  .verdict.bad{color:var(--bad)}
+  .feedback p{margin:.25rem 0;font-size:.92rem}
+  .feedback .lbl{color:var(--muted);font-weight:600}
+  .feedback .reason{margin-top:.55rem;padding:.6rem .75rem;background:#f7f8fc;border-radius:9px;color:#333a4a}
+
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:1.4rem 0 .4rem}
+  .btn{
+    font:inherit;font-weight:600;border-radius:10px;padding:.7rem 1.4rem;
+    border:1px solid transparent;cursor:pointer;transition:.15s;
+  }
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover:not(:disabled){background:var(--accent-dark)}
+  .btn.primary:disabled{background:#c3cbe0;cursor:not-allowed}
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:#b9c2d6}
+  .hint{color:var(--muted);font-size:.88rem}
+
+  .hidden{display:none !important}
+  @media (max-width:520px){
+    body{padding:1.2rem .7rem 3rem;font-size:15px}
+    .card{padding:1rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="homebar">
+    <a href="index.html">&#8592; Home</a>
+  </div>
+
+  <header>
+    <h1>Patent Agent Examination — 2027</h1>
+    <p>Paper I &middot; Session 2: Who Can File, What and When &middot; 25 questions</p>
+  </header>
+
+  <div id="summary" class="summary hidden" aria-live="polite">
+    <h2>Result</h2>
+    <p class="score-line" id="scoreLine"></p>
+    <ul class="chips" id="chips"></ul>
+  </div>
+
+  <form id="quiz" autocomplete="off"></form>
+
+  <div class="actions">
+    <button id="submitBtn" class="btn primary" type="button" disabled>Submit all answers</button>
+    <button id="resetBtn" class="btn ghost" type="button">Reset</button>
+    <span id="hint" class="hint">Answer all questions to submit.</span>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+     QUESTION DATA — 2027 Paper I, Session 2, CIPPD model questions
+     Answers prepared with reference to the Patents Act, 1970 and the
+     Patents Rules, 2003 as amended.
+     ===================================================================== */
+  var QUESTIONS = [
+    /* ---------- PART A : Multiple Choice (2 marks each) ---------- */
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "As per Section 6 of the Patents Act, which of the following may apply for a patent?\n\nI. A person claiming to be the true and first inventor\nII. The assignee of the true and first inventor\nIII. The legal representative of a deceased person who was entitled to apply immediately before his death\nIV. A person who funded the research, without any assignment in his favour",
+      options: [
+        { label: "A", text: "I and II only" },
+        { label: "B", text: "I, II and III only" },
+        { label: "C", text: "II and IV only" },
+        { label: "D", text: "All of the above" }
+      ],
+      correct: [1],
+      reason: "Section 6 permits the true and first inventor, an assignee, and the legal representative of a deceased person who was entitled to apply. A mere funder, without an assignment, is not entitled."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Dr. Paul conceived the idea of a new valve and worked out all its features. Mr. Roy, a technician, made the prototype exactly as instructed by him. Ms. Sen arranged the funds. Who should be named as inventor in the patent application?",
+      options: [
+        { label: "A", text: "Dr. Paul only" },
+        { label: "B", text: "Dr. Paul and Mr. Roy" },
+        { label: "C", text: "Dr. Paul and Ms. Sen" },
+        { label: "D", text: "Dr. Paul, Mr. Roy and Ms. Sen" }
+      ],
+      correct: [0],
+      reason: "Inventorship follows the person who conceives and works out the invention. Mr. Roy merely made the prototype as instructed and Ms. Sen only funded the work; neither is an inventor."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "TexLoom Ltd., an assignee, filed a patent application on 10/02/2026 without any proof of its right to apply. Without any extension, the proof of right should be filed by:",
+      options: [
+        { label: "A", text: "10/03/2026" },
+        { label: "B", text: "10/05/2026" },
+        { label: "C", text: "10/02/2027" },
+        { label: "D", text: "10/08/2026" }
+      ],
+      correct: [3],
+      reason: "Rule 10 of the Patents Rules, 2003 requires proof of the right to apply to be furnished within six months from the filing of the application. Six months from 10/02/2026 is 10/08/2026."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Blumen GmbH, a German company, has no place of business or domicile in India. Its invention originated in Germany. The address for service in India given by it is that of its patent agent in Bengaluru. The appropriate office for filing its application is:",
+      options: [
+        { label: "A", text: "Delhi" },
+        { label: "B", text: "Mumbai" },
+        { label: "C", text: "Chennai" },
+        { label: "D", text: "Kolkata" }
+      ],
+      correct: [2],
+      reason: "Under Rule 4, where the applicant has no place of business or domicile in India, the appropriate office is the branch office within whose territorial limits the address for service in India is situated. Bengaluru falls under the Chennai Patent Office."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Consider the following statements regarding the fee payable by an applicant:\n\nStatement I: If a startup ceases to be a startup only because the period of its recognition has ended, it need not pay the difference in the scale of fees for its pending application.\nStatement II: If a natural person transfers a pending application to a large company, the difference in the scale of fees is payable by the new applicant.",
+      options: [
+        { label: "A", text: "Statement I is true and II is false" },
+        { label: "B", text: "Both Statements I and II are true" },
+        { label: "C", text: "Both Statements I and II are false" },
+        { label: "D", text: "Statement I is false and II is true" }
+      ],
+      correct: [1],
+      reason: "Rule 7: where a startup ceases to be a startup merely because its recognition period ends, no difference in the scale of fees is payable. Where an application processed as a natural person is transferred to a person other than a natural person, the difference is payable by the new applicant. Both statements are true."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Mr. Bora filed an application with a provisional specification on 05/01/2026 and the complete specification on 20/06/2026. He finds that the complete specification describes a wholly different version, and that the provisional specification is of no use to him. Before grant, he may request that:",
+      options: [
+        { label: "A", text: "the provisional specification be replaced by a new provisional specification" },
+        { label: "B", text: "the application be treated as a patent of addition to itself" },
+        { label: "C", text: "the provisional specification be cancelled and the application be post-dated to 20/06/2026" },
+        { label: "D", text: "the complete specification be given the date 05/01/2026, whatever its contents" }
+      ],
+      correct: [2],
+      reason: "Section 9(4) permits the Controller, on the applicant's request, to cancel the provisional specification and post-date the application to the date of filing of the complete specification."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "An application was filed on 12/03/2026 with a specification purporting to be complete. The applicant now needs more time to develop the invention. Can the specification be treated as provisional?",
+      options: [
+        { label: "A", text: "Yes, on a request made within twelve months from 12/03/2026; the complete specification must then be filed by 12/03/2027" },
+        { label: "B", text: "No, because a complete specification once filed can never be treated as provisional" },
+        { label: "C", text: "Yes, but only after the First Examination Report is issued" },
+        { label: "D", text: "Yes, at any time before grant; the complete specification is then due twelve months after the request" }
+      ],
+      correct: [0],
+      reason: "Section 9(3) allows the Controller, on request made before acceptance, to direct that a specification purporting to be complete be treated as provisional. The complete specification must then be filed within twelve months from the filing of the application."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "For the same invention, an applicant filed an application in France on 15/05/2025 and another in Germany on 10/07/2025. A single convention application in India, claiming priority of both, must be filed by:",
+      options: [
+        { label: "A", text: "10/07/2026" },
+        { label: "B", text: "15/11/2026" },
+        { label: "C", text: "10/01/2027" },
+        { label: "D", text: "15/05/2026" }
+      ],
+      correct: [3],
+      reason: "Section 137 permits a single convention application with multiple priorities within twelve months from the earliest of the convention applications. Twelve months from 15/05/2025 is 15/05/2026."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "An international application under the PCT was filed on 18/03/2025, claiming priority of a US application dated 20/03/2024. The last date for entering the national phase in India under Rule 20 is:",
+      options: [
+        { label: "A", text: "20/09/2026" },
+        { label: "B", text: "20/10/2026" },
+        { label: "C", text: "18/10/2027" },
+        { label: "D", text: "20/03/2027" }
+      ],
+      correct: [1],
+      reason: "Rule 20(4)(i) prescribes thirty-one months from the priority date. The priority date is 20/03/2024; thirty-one months later is 20/10/2026."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "A provisional specification filed on 01/04/2025 discloses feature A only. The complete specification filed on 25/03/2026 discloses features A and C. Claim 1 is for A. Claim 2 is for A with C. The priority dates are:",
+      options: [
+        { label: "A", text: "Claims 1 and 2: 01/04/2025" },
+        { label: "B", text: "Claims 1 and 2: 25/03/2026" },
+        { label: "C", text: "Claim 1: 01/04/2025; Claim 2: 25/03/2026" },
+        { label: "D", text: "Claim 1: 25/03/2026; Claim 2: 01/04/2025" }
+      ],
+      correct: [2],
+      reason: "Claim 1 is fairly based on feature A, which was disclosed in the provisional specification, so its priority date is 01/04/2025. Claim 2 includes feature C, first disclosed in the complete specification, so its priority date is 25/03/2026."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "In which of the following situations is prior permission under Section 39 required? No secrecy direction has been given in any of them.\n\nI. A French engineer, resident in Chennai for three years, files her first application in France\nII. An Indian citizen, resident in Canada, files his first application in Canada\nIII. A Pune company files in the USA three weeks after filing for the same invention in India\nIV. A Guwahati company files in Japan ten weeks after filing for the same invention in India",
+      options: [
+        { label: "A", text: "I only" },
+        { label: "B", text: "I and III only" },
+        { label: "C", text: "II and IV only" },
+        { label: "D", text: "I, III and IV only" }
+      ],
+      correct: [1],
+      reason: "Section 39 applies to a person resident in India. The French engineer is resident in India and files first abroad, so permission is needed. The Pune company files abroad only three weeks after the Indian filing, which is less than the six-week period, so permission is needed. The Indian citizen resident in Canada is not resident in India, and the Guwahati company waits ten weeks, so no permission is needed in those two cases."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "With regard to the permission for filing a patent application outside India, which of the following is/are correct?\n\nI. The request is made in Form 25.\nII. The Controller ordinarily disposes of the request within twenty-one days.\nIII. For an invention relevant for defence purposes, the prior consent of the Central Government is necessary.\nIV. Permission is also necessary for an invention first filed abroad by a person resident outside India.",
+      options: [
+        { label: "A", text: "I, II and III only" },
+        { label: "B", text: "I and IV only" },
+        { label: "C", text: "II and III only" },
+        { label: "D", text: "All of the above" }
+      ],
+      correct: [0],
+      reason: "Rule 71 requires Form 25 and the Controller ordinarily disposes of the request within twenty-one days. For defence-related inventions, prior consent of the Central Government is required. Section 39(3) expressly excludes inventions first filed outside India by a person resident outside India, so IV is incorrect."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "While a secrecy direction under Section 35 is in force, which of the following is/are correct?\n\nI. The application may proceed up to the stage of grant.\nII. The application is not published and no patent is granted.\nIII. The applicant may appeal to the High Court against the direction.\nIV. No renewal fee is payable for the period of the direction, if a patent is granted later.",
+      options: [
+        { label: "A", text: "I and II only" },
+        { label: "B", text: "II and III only" },
+        { label: "C", text: "I, III and IV only" },
+        { label: "D", text: "I, II and IV only" }
+      ],
+      correct: [3],
+      reason: "Section 37: the application may proceed up to the stage of grant, but it is not published and no patent is granted while the direction is in force. No appeal lies from the Controller's order. If a patent is later granted, no renewal fee is payable for the period during which the directions were in force."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "The complete specification of a pending application describes a bicycle brake and a bicycle lamp, but claims only the brake. Can the applicant file a divisional application for the lamp?",
+      options: [
+        { label: "A", text: "No, because the lamp was not claimed in the first application" },
+        { label: "B", text: "No, because a divisional application can be filed only to meet an objection of the Controller" },
+        { label: "C", text: "Yes, because the lamp is disclosed in the complete specification of the first application" },
+        { label: "D", text: "Yes, and new features of the lamp may also be added to the divisional application" }
+      ],
+      correct: [2],
+      reason: "Section 16 permits a divisional application in respect of an invention disclosed in the provisional or complete specification of the parent application. It is not necessary that the invention was separately claimed, and a divisional may be filed voluntarily. New features, however, cannot be added."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Kiran Tools filed an application for a drill on 10/05/2024, which was granted later. It filed an application for a patent of addition for an improvement of the drill on 20/08/2026. If the main patent is kept in force for its full term, the patent of addition expires on:",
+      options: [
+        { label: "A", text: "10/05/2044" },
+        { label: "B", text: "20/08/2046" },
+        { label: "C", text: "20/08/2044" },
+        { label: "D", text: "10/05/2046" }
+      ],
+      correct: [0],
+      reason: "Under Section 55, a patent of addition has a term equal to that of the main patent and remains in force only until the main patent ceases. The main patent filed on 10/05/2024 expires on 10/05/2044, so the patent of addition also expires on that date."
+    },
+
+    /* ---------- PART B1 : Assertion & Reasoning (1 mark each) ---------- */
+    {
+      section: "Part B1 — Assertion & Reasoning (1 mark each)",
+      qtext: "Assertion (A): An application filed with a provisional specification is deemed to be abandoned, if the complete specification is not filed within twelve months.\n\nReasoning (R): A provisional specification is not required to contain claims.",
+      options: [
+        { label: "A", text: "When both (A) and (R) are true, and (R) is a correct explanation of (A)" },
+        { label: "B", text: "When both (A) and (R) are true, but (R) is NOT a correct explanation of (A)" },
+        { label: "C", text: "When (A) is true but (R) is false" },
+        { label: "D", text: "When (A) is false but (R) is true" }
+      ],
+      correct: [1],
+      reason: "Section 9(1) indeed deems the application abandoned if the complete specification is not filed within twelve months. A provisional specification need not contain claims. Both are true, but the absence of claims is not the reason for the twelve-month rule; hence (R) is not a correct explanation of (A)."
+    },
+    {
+      section: "Part B1 — Assertion & Reasoning (1 mark each)",
+      qtext: "Assertion (A): The filing date of a PCT national phase application in India is its international filing date.\n\nReasoning (R): The term of a patent granted on such an application runs from the date of entry into the national phase in India.",
+      options: [
+        { label: "A", text: "When both (A) and (R) are true, and (R) is a correct explanation of (A)" },
+        { label: "B", text: "When both (A) and (R) are true, but (R) is NOT a correct explanation of (A)" },
+        { label: "C", text: "When (A) is true but (R) is false" },
+        { label: "D", text: "When (A) is false but (R) is true" }
+      ],
+      correct: [2],
+      reason: "The filing date of a PCT national phase application in India is the international filing date. However, the patent term is calculated from the international filing date, not from the date of entry into the national phase. Therefore (A) is true and (R) is false."
+    },
+
+    /* ---------- PART B2 : True / False (1 mark each) ---------- */
+    {
+      section: "Part B2 — True / False Statements (1 mark each)",
+      qtext: "Statement I: Every application for a patent shall be for one invention only.\n\nStatement II: An application may be made jointly by an inventor and an assignee.",
+      options: [
+        { label: "A", text: "When Statement I is True, and Statement II is False" },
+        { label: "B", text: "When Statement I is False, and Statement II is True" },
+        { label: "C", text: "When Both Statements I and II are True" },
+        { label: "D", text: "When Both Statements I and II are False" }
+      ],
+      correct: [2],
+      reason: "Section 10 requires every application to be for one invention only. Section 6 permits an application to be made by any of the persons entitled, including jointly by an inventor and an assignee. Both statements are true."
+    },
+    {
+      section: "Part B2 — True / False Statements (1 mark each)",
+      qtext: "Statement I: The declaration as to inventorship in Form 5 must be filed along with the provisional specification.\n\nStatement II: The statement and undertaking in Form 3 shall be filed within six months from the date of filing of the application.",
+      options: [
+        { label: "A", text: "When Statement I is True, and Statement II is False" },
+        { label: "B", text: "When Statement I is False, and Statement II is True" },
+        { label: "C", text: "When Both Statements I and II are True" },
+        { label: "D", text: "When Both Statements I and II are False" }
+      ],
+      correct: [1],
+      reason: "Rule 13(6) requires Form 5 to be filed with the complete specification or within one month thereafter, not with the provisional specification. Rule 12(1A) requires Form 3 within six months from the date of filing of the application. Statement I is false; Statement II is true."
+    },
+    {
+      section: "Part B2 — True / False Statements (1 mark each)",
+      qtext: "Statement I: A secrecy direction can be given only for an invention made by the Government.\n\nStatement II: A secrecy direction, once given, is reconsidered only if the applicant requests it.",
+      options: [
+        { label: "A", text: "When Statement I is True, and Statement II is False" },
+        { label: "B", text: "When Statement I is False, and Statement II is True" },
+        { label: "C", text: "When Both Statements I and II are True" },
+        { label: "D", text: "When Both Statements I and II are False" }
+      ],
+      correct: [3],
+      reason: "Section 35 permits a secrecy direction for any invention relevant for defence purposes; it is not limited to Government-made inventions. Section 36 requires periodic reconsideration, ordinarily every six months, and also on a reasonable request by the applicant. Both statements are false."
+    },
+
+    /* ---------- PART C1 : Multiple Choice (3 marks each) ---------- */
+    {
+      section: "Part C1 — Multiple Choice (3 marks each)",
+      qtext: "Zephyr Ltd. filed application P with a complete specification on 10/02/2025, disclosing feature A. On 05/02/2026 it filed application Q in India with a complete specification disclosing features A and B, claiming priority from P. Claim 1 of Q is for A. Claim 2 of Q is for A with B. An article by a third party, published on 01/09/2025, discloses A with B. Which of the following statements are correct?\n\nI. The priority date of claim 1 is 10/02/2025.\nII. The priority date of claim 2 is 05/02/2026.\nIII. The article does not affect the novelty of claim 1.\nIV. Claim 2 is not novel in view of the article.",
+      options: [
+        { label: "A", text: "I and II only" },
+        { label: "B", text: "II and III only" },
+        { label: "C", text: "I, III and IV only" },
+        { label: "D", text: "All of the above" }
+      ],
+      correct: [3],
+      reason: "Claim 1 is entitled to the priority date of P (10/02/2025), and the article published later does not destroy its novelty. Claim 2 includes feature B, first disclosed in Q, so its priority date is 05/02/2026; the article published on 01/09/2025 is prior art and destroys its novelty. All four statements are correct."
+    },
+    {
+      section: "Part C1 — Multiple Choice (3 marks each)",
+      qtext: "Three friends, Anil, Bani and Chetan, jointly filed a patent application on 12/03/2026. The patent has not yet been granted. Which of the following statements are correct?\n\nI. If Anil dies, the application may proceed in the names of Bani and Chetan alone, on their request and with the consent of the legal representative of Anil.\nII. If Bani assigns her share in writing to Orbit Ltd., the Controller may direct that the application proceed in the names of the company and the other applicants.\nIII. If the applicants disagree on how to proceed, the Controller may give directions after hearing all of them.\nIV. If any one of them withdraws his support, the application lapses.",
+      options: [
+        { label: "A", text: "I, II and III only" },
+        { label: "B", text: "I and IV only" },
+        { label: "C", text: "II, III and IV only" },
+        { label: "D", text: "All of the above" }
+      ],
+      correct: [0],
+      reason: "Section 20 allows the Controller to direct the application to proceed in the names of the survivors on the death of a joint applicant, with the consent of the deceased's legal representative. It also allows substitution on assignment and gives the Controller power to issue directions after hearing the parties. Withdrawal by one applicant does not cause the application to lapse. Statements I, II and III are correct."
+    },
+
+    /* ---------- PART C2 : Matching (3 marks each) ---------- */
+    {
+      section: "Part C2 — Matching (3 marks each)",
+      qtext: "Match the following Patent Forms with their purposes:\n\nForm 1 — II. Application for grant of a patent\nForm 3 — IV. Statement and undertaking regarding foreign applications, under Section 8\nForm 6 — V. Claim or request regarding a change in the applicant, under Section 20\nForm 25 — III. Request for permission to apply for a patent outside India\nForm 28 — I. To support a claim to the status of startup, small entity or educational institution",
+      options: [
+        { label: "A", text: "1–II, 2–V, 3–IV, 4–III, 5–I" },
+        { label: "B", text: "1–II, 2–IV, 3–V, 4–III, 5–I" },
+        { label: "C", text: "1–IV, 2–II, 3–V, 4–III, 5–I" },
+        { label: "D", text: "1–II, 2–IV, 3–V, 4–I, 5–III" }
+      ],
+      correct: [1],
+      reason: "Form 1 is the application for grant of a patent; Form 3 is the statement and undertaking under Section 8; Form 6 is the claim/request regarding change in applicant under Section 20; Form 25 is the request for permission to file outside India; and Form 28 supports a startup, small entity or educational institution claim. The correct matching is 1–II, 2–IV, 3–V, 4–III, 5–I."
+    },
+    {
+      section: "Part C2 — Matching (3 marks each)",
+      qtext: "Match the following actions with the time prescribed for them:\n\n1. Proof of right, under Rule 10 — III. Six months from filing the application\n2. Form 5, under Rule 13(6) — V. With the complete specification or within one month\n3. Updated foreign particulars, under Rule 12(2) — II. Three months from the first statement of objections\n4. Entry into the national phase, under Rule 20 — IV. Thirty-one months from the priority date\n5. Convention application, under Section 135 — I. Twelve months from the basic application",
+      options: [
+        { label: "A", text: "1–III, 2–V, 3–II, 4–IV, 5–I" },
+        { label: "B", text: "1–II, 2–V, 3–III, 4–IV, 5–I" },
+        { label: "C", text: "1–III, 2–II, 3–V, 4–I, 5–IV" },
+        { label: "D", text: "1–V, 2–III, 3–II, 4–IV, 5–I" }
+      ],
+      correct: [0],
+      reason: "Rule 10 gives six months for proof of right; Rule 13(6) requires Form 5 with the complete specification or within one month; Rule 12(2) requires updated foreign particulars within three months of the first statement of objections; Rule 20 gives thirty-one months from the priority date for national phase entry; and Section 135 gives twelve months from the basic application for a convention application. The correct matching is 1–III, 2–V, 3–II, 4–IV, 5–I."
+    },
+    {
+      section: "Part C2 — Matching (3 marks each)",
+      qtext: "Match the type of application with its feature:\n\n1. Convention application — III. It is filed within twelve months of an application made in a convention country\n2. Divisional application — I. It takes the date of filing of the first application\n3. Patent of addition — II. It protects an improvement in, or a modification of, the main invention\n4. PCT national phase application — IV. Its date of filing is the international filing date\n5. Application with a provisional specification — V. The complete specification follows within twelve months",
+      options: [
+        { label: "A", text: "1–III, 2–II, 3–I, 4–IV, 5–V" },
+        { label: "B", text: "1–IV, 2–I, 3–II, 4–III, 5–V" },
+        { label: "C", text: "1–III, 2–I, 3–II, 4–IV, 5–V" },
+        { label: "D", text: "1–III, 2–I, 3–II, 4–V, 5–IV" }
+      ],
+      correct: [2],
+      reason: "A convention application is filed within twelve months of the convention application; a divisional application takes the date of the parent application; a patent of addition protects an improvement or modification of the main invention; a PCT national phase application has the international filing date as its filing date; and an application with a provisional specification must be followed by a complete specification within twelve months. The correct matching is 1–III, 2–I, 3–II, 4–IV, 5–V."
+    }
+  ];
+
+  /* =====================================================================
+     RENDER & LOGIC
+     ===================================================================== */
+  var form      = document.getElementById("quiz");
+  var submitBtn = document.getElementById("submitBtn");
+  var resetBtn  = document.getElementById("resetBtn");
+  var hint      = document.getElementById("hint");
+  var summary   = document.getElementById("summary");
+  var scoreLine = document.getElementById("scoreLine");
+  var chips     = document.getElementById("chips");
+
+  var submitted = false;
+
+  function buildQuiz() {
+    form.innerHTML = "";
+    var lastSection = "";
+
+    QUESTIONS.forEach(function (q, idx) {
+      if (q.section && q.section !== lastSection) {
+        lastSection = q.section;
+        var sec = document.createElement("div");
+        sec.style.cssText = "margin:1.6rem 0 .6rem;font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);";
+        sec.textContent = q.section;
+        form.appendChild(sec);
+      }
+
+      var card = document.createElement("section");
+      card.className = "card";
+      card.id = "card-q" + idx;
+
+      var head = document.createElement("div");
+      head.className = "qhead";
+      var num = document.createElement("span");
+      num.className = "qnum";
+      num.textContent = "Q" + (idx + 1);
+      head.appendChild(num);
+      card.appendChild(head);
+
+      var qtext = document.createElement("p");
+      qtext.className = "qtext";
+      qtext.textContent = q.qtext;
+      card.appendChild(qtext);
+
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "options";
+
+      q.options.forEach(function (opt, oi) {
+        var label = document.createElement("label");
+        label.className = "option";
+
+        var input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = "q" + idx;
+        input.value = oi;
+
+        var txt = document.createElement("span");
+        txt.className = "txt";
+        txt.innerHTML = "<b>(" + opt.label + ")</b> " + opt.text;
+
+        label.appendChild(input);
+        label.appendChild(txt);
+        optsWrap.appendChild(label);
+      });
+
+      card.appendChild(optsWrap);
+
+      var fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.id = "fb-q" + idx;
+      card.appendChild(fb);
+
+      form.appendChild(card);
+    });
+  }
+
+  function inputsFor(idx) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('input[name="q' + idx + '"]')
+    );
+  }
+
+  function selectionFor(idx) {
+    return inputsFor(idx)
+      .filter(function (i) { return i.checked; })
+      .map(function (i) { return parseInt(i.value, 10); });
+  }
+
+  function labelOf(input) {
+    return input.closest("label");
+  }
+
+  function pretty(values) {
+    if (!values.length) return "—";
+    return values.map(function (v) {
+      return "(" + String.fromCharCode(65 + v) + ")";
+    }).join(", ");
+  }
+
+  function refreshState() {
+    if (submitted) return;
+    var answered = QUESTIONS.filter(function (q, idx) {
+      return selectionFor(idx).length > 0;
+    }).length;
+    submitBtn.disabled = answered < QUESTIONS.length;
+    hint.textContent = answered < QUESTIONS.length
+      ? answered + " of " + QUESTIONS.length + " questions answered."
+      : "All answered — submit when ready.";
+  }
+
+  function isCorrect(idx, sel) {
+    var q = QUESTIONS[idx];
+    if (!sel.length) return false;
+    if (sel.length !== q.correct.length) return false;
+    return q.correct.every(function (v) { return sel.indexOf(v) !== -1; });
+  }
+
+  function renderFeedback(idx, sel, ok) {
+    var q  = QUESTIONS[idx];
+    var fb = document.getElementById("fb-q" + idx);
+
+    fb.innerHTML =
+      '<p class="verdict ' + (ok ? "ok" : "bad") + '">' +
+        (ok ? "&#10004; Correct" : "&#10008; Incorrect") +
+      "</p>" +
+      '<p><span class="lbl">Your answer:</span> ' + pretty(sel) + "</p>" +
+      '<p><span class="lbl">Correct answer:</span> ' + pretty(q.correct) + "</p>" +
+      '<p class="reason">' + q.reason + "</p>";
+
+    fb.classList.add("show");
+
+    inputsFor(idx).forEach(function (inp) {
+      var lab = labelOf(inp);
+      lab.classList.add("locked");
+      var v = parseInt(inp.value, 10);
+      if (q.correct.indexOf(v) !== -1) {
+        lab.classList.add("is-correct");
+      } else if (inp.checked) {
+        lab.classList.add("is-wrong");
+      }
+    });
+
+    var card = document.getElementById("card-q" + idx);
+    card.classList.add(ok ? "correct" : "wrong");
+  }
+
+  function submitQuiz() {
+    if (submitted) return;
+
+    var results = [];
+    QUESTIONS.forEach(function (q, idx) {
+      var sel = selectionFor(idx);
+      var ok  = isCorrect(idx, sel);
+      results.push({ idx: idx, ok: ok });
+      renderFeedback(idx, sel, ok);
+      inputsFor(idx).forEach(function (i) { i.disabled = true; });
+    });
+
+    var score = results.filter(function (r) { return r.ok; }).length;
+
+    scoreLine.innerHTML = "You scored <b>" + score + "</b> out of " + QUESTIONS.length +
+      " &nbsp;&middot;&nbsp; " + (score === QUESTIONS.length ? "Perfect!" : "Review the explanations below.");
+
+    chips.innerHTML = results.map(function (r) {
+      return '<li class="chip ' + (r.ok ? "ok" : "bad") + '">' +
+        "Q" + (r.idx + 1) + " " + (r.ok ? "&#10004;" : "&#10008;") +
+      "</li>";
+    }).join("");
+
+    summary.classList.remove("hidden");
+    summary.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    submitted = true;
+    submitBtn.disabled = true;
+    hint.textContent = "Submitted. Press Reset to try again.";
+  }
+
+  function resetQuiz() {
+    submitted = false;
+    form.reset();
+
+    QUESTIONS.forEach(function (q, idx) {
+      inputsFor(idx).forEach(function (inp) {
+        inp.disabled = false;
+        var lab = labelOf(inp);
+        lab.classList.remove("is-correct", "is-wrong", "locked");
+      });
+      var fb = document.getElementById("fb-q" + idx);
+      fb.innerHTML = "";
+      fb.classList.remove("show");
+      document.getElementById("card-q" + idx).classList.remove("correct", "wrong");
+    });
+
+    summary.classList.add("hidden");
+    chips.innerHTML = "";
+    scoreLine.innerHTML = "";
+    refreshState();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  buildQuiz();
+  form.addEventListener("change", refreshState);
+  submitBtn.addEventListener("click", submitQuiz);
+  resetBtn.addEventListener("click", resetQuiz);
+  refreshState();
+})();
+</script>
+  <script src="timer.js"></script>
+</body>
+</html>
