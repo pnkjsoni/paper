@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patent Agent Exam 2027 — Practice Quiz - IITG - 1</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --ink:#1f2430;
+    --muted:#6b7280;
+    --accent:#4f46e5;
+    --accent-dark:#4338ca;
+    --ok:#1a7f4b;
+    --ok-bg:#e8f7ef;
+    --ok-line:#9ad4b5;
+    --bad:#b42318;
+    --bad-bg:#fdecea;
+    --bad-line:#f3b4ad;
+    --line:#e3e6ec;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    padding:2rem 1rem 4rem;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    font-size:16px;
+  }
+  .wrap{max-width:820px;margin:0 auto}
+
+  header{text-align:center;margin-bottom:1.6rem}
+  header h1{margin:0 0 .35rem;font-size:1.6rem;letter-spacing:-.02em}
+  header p{margin:0;color:var(--muted);font-size:.94rem}
+
+  .homebar{display:flex;justify-content:center;margin-bottom:1.2rem}
+  .homebar a{
+    font-size:.9rem;font-weight:600;text-decoration:none;color:var(--accent);
+    padding:.4rem 1rem;border:1px solid var(--line);border-radius:10px;background:#fff;
+  }
+  .homebar a:hover{border-color:var(--accent)}
+
+  .summary{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.1rem 1.2rem;
+    margin-bottom:1.3rem;
+    box-shadow:0 2px 10px rgba(20,30,60,.05);
+  }
+  .summary h2{margin:0 0 .6rem;font-size:1.15rem}
+  .score-line{font-size:1.02rem;margin:0 0 .8rem}
+  .score-line b{font-size:1.35rem;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+  .chip{
+    font-size:.85rem;font-weight:600;padding:.28rem .7rem;border-radius:999px;
+    border:1px solid var(--line);background:#fbfcff;color:var(--muted);
+  }
+  .chip.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+  .chip.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.15rem 1.25rem 1.25rem;
+    margin-bottom:1.1rem;
+    box-shadow:0 2px 10px rgba(20,30,60,.05);
+  }
+  .card.correct{border-left:5px solid var(--ok)}
+  .card.wrong{border-left:5px solid var(--bad)}
+
+  .qhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;margin-bottom:.5rem}
+  .qnum{
+    font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;
+    color:#fff;background:var(--accent);padding:.2rem .6rem;border-radius:6px;
+  }
+  .qmeta{font-size:.8rem;color:var(--muted)}
+  .qtext{margin:.15rem 0 .9rem;font-weight:600;white-space:pre-line}
+
+  .options{display:grid;gap:.5rem}
+  .option{
+    display:flex;gap:.65rem;align-items:flex-start;
+    padding:.6rem .75rem;border:1px solid var(--line);border-radius:10px;
+    background:#fff;cursor:pointer;transition:border-color .15s,background .15s;
+  }
+  .option:hover{border-color:#c3cbe0;background:#fafbff}
+  .option input{margin-top:.3rem;accent-color:var(--accent);flex:none}
+  .option .txt{font-size:.95rem}
+  .option .txt b{color:var(--accent-dark)}
+  .option.locked{cursor:default}
+  .option.locked:hover{border-color:var(--line);background:#fff}
+
+  .option.is-correct{border-color:var(--ok-line);background:var(--ok-bg)}
+  .option.is-correct:hover{background:var(--ok-bg)}
+  .option.is-wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+  .option.is-wrong:hover{background:var(--bad-bg)}
+
+  .feedback{margin-top:.9rem;padding-top:.85rem;border-top:1px dashed var(--line);display:none}
+  .feedback.show{display:block}
+  .verdict{font-weight:700;margin:0 0 .45rem}
+  .verdict.ok{color:var(--ok)}
+  .verdict.bad{color:var(--bad)}
+  .feedback p{margin:.25rem 0;font-size:.92rem}
+  .feedback .lbl{color:var(--muted);font-weight:600}
+  .feedback .reason{margin-top:.55rem;padding:.6rem .75rem;background:#f7f8fc;border-radius:9px;color:#333a4a}
+
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:1.4rem 0 .4rem}
+  .btn{
+    font:inherit;font-weight:600;border-radius:10px;padding:.7rem 1.4rem;
+    border:1px solid transparent;cursor:pointer;transition:.15s;
+  }
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover:not(:disabled){background:var(--accent-dark)}
+  .btn.primary:disabled{background:#c3cbe0;cursor:not-allowed}
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:#b9c2d6}
+  .hint{color:var(--muted);font-size:.88rem}
+
+  .hidden{display:none !important}
+  @media (max-width:520px){
+    body{padding:1.2rem .7rem 3rem;font-size:15px}
+    .card{padding:1rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="homebar">
+    <a href="index.html">&#8592; Home</a>
+  </div>
+
+  <header>
+    <h1>Patent Agent Examination — 2027</h1>
+    <p>Paper I &middot; Session 1 &middot; Part A (Q1–15) &middot; Select your answers and press Submit.</p>
+  </header>
+
+  <div id="summary" class="summary hidden" aria-live="polite">
+    <h2>Result</h2>
+    <p class="score-line" id="scoreLine"></p>
+    <ul class="chips" id="chips"></ul>
+  </div>
+
+  <form id="quiz" autocomplete="off"></form>
+
+  <div class="actions">
+    <button id="submitBtn" class="btn primary" type="button" disabled>Submit all answers</button>
+    <button id="resetBtn" class="btn ghost" type="button">Reset</button>
+    <span id="hint" class="hint">Answer all questions to submit.</span>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+     QUESTION DATA — 2027 Paper I, Session 1, Part A (Q1–15)
+     Answers are taken from the CIPPD 2027 composite answer sheet.
+     ===================================================================== */
+  var QUESTIONS = [
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "As per Section 2(1)(ja) of the Patents Act, an ‘inventive step’ is a feature of an invention that makes the invention not obvious to a person skilled in the art, and that:",
+      options: [
+        { label: "A", text: "involves a technical advance only; economic significance is not relevant" },
+        { label: "B", text: "involves a technical advance and also has economic significance; both are necessary" },
+        { label: "C", text: "involves a technical advance as compared to the existing knowledge, or has economic significance, or both" },
+        { label: "D", text: "has already led to commercial success in India or elsewhere" }
+      ],
+      correct: [2],
+      reason: "Section 2(1)(ja). Technical advance and economic significance are alternatives, and either or both may be present. In every case the invention must not be obvious to a person skilled in the art."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Dr. Anand of Shillong devised a low-cost water pump. Mr. Sethi was the first to import into India a different pump, which he had bought in Germany. A third pump was devised in Japan, and its details were first communicated from Japan to Ms. Rao in Kochi. Who among them can be a ‘true and first inventor’ within Section 2(1)(y)?",
+      options: [
+        { label: "A", text: "Dr. Anand, Mr. Sethi and Ms. Rao" },
+        { label: "B", text: "Dr. Anand and Mr. Sethi only" },
+        { label: "C", text: "Dr. Anand and Ms. Rao only" },
+        { label: "D", text: "Dr. Anand only" }
+      ],
+      correct: [3],
+      reason: "Section 2(1)(y). The term does not include the first importer of an invention into India, or a person to whom an invention is first communicated from outside India."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Ms. Devi carries out research on solar cells at a university in Assam. She has no business and holds no patent. In relation to a patent on solar cells, is she a 'person interested' as defined in Section 2(1)(t)?",
+      options: [
+        { label: "A", text: "Yes, because the term includes a person engaged in research in the same field as the invention" },
+        { label: "B", text: "Yes, but only if the patentee has threatened her with a suit for infringement" },
+        { label: "C", text: "No, because the term covers only persons who make or sell the patented product" },
+        { label: "D", text: "No, because the term covers only persons who hold a patent in the same field" }
+      ],
+      correct: [0],
+      reason: "Section 2(1)(t). The definition includes a person engaged in, or in promoting, research in the same field. No business, patent or threat of a suit is needed."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Under the Explanation to Section 3(d), which of the following are considered to be the same substance as a known drug, unless they differ significantly in properties with regard to efficacy?\n\nI. A polymorph of the drug\nII. An ester of the drug\nIII. The drug in a smaller particle size\nIV. A chemically unrelated compound used for the same disease",
+      options: [
+        { label: "A", text: "I only" },
+        { label: "B", text: "I, II and III only" },
+        { label: "C", text: "II and IV only" },
+        { label: "D", text: "All of the above" }
+      ],
+      correct: [1],
+      reason: "Explanation to Section 3(d). Polymorphs, esters and particle size are all listed. A chemically unrelated compound is not a form or derivative of the known substance."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Which of the following is NOT excluded by Section 3(d) of the Patents Act?",
+      options: [
+        { label: "A", text: "The use of a known painkiller to treat a skin disease" },
+        { label: "B", text: "The discovery that a known alloy also resists rust" },
+        { label: "C", text: "The mere use of a known grinding machine to grind a different grain" },
+        { label: "D", text: "A known process that employs at least one new reactant" }
+      ],
+      correct: [3],
+      reason: "Section 3(d) does not exclude a known process if it results in a new product or employs at least one new reactant. A is a new use, B is a new property and C is the mere use of a known machine."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Two pain-relief compositions were tested. The average reduction in pain after one hour was as follows:\n\nComposition | First component alone | Second component alone | Both together\nM (P + Q) | 20% | 15% | 62%\nN (R + S) | 25% | 20% | 43%\n\nOn these results, which composition is likely to overcome an objection under Section 3(e)?",
+      options: [
+        { label: "A", text: "M only" },
+        { label: "B", text: "N only" },
+        { label: "C", text: "Both M and N" },
+        { label: "D", text: "Neither M nor N" }
+      ],
+      correct: [0],
+      reason: "P and Q add up to 35%, but M gives 62%, which shows synergy. R and S add up to 45%, and N gives only 43%, so N shows no more than an aggregation of known properties."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Mr. Das fixes an ordinary compass, an ordinary torch and an ordinary whistle on a walking stick. Each of them works exactly as it did before, independently of the others. An application for this walking stick is most likely to face an objection under:",
+      options: [
+        { label: "A", text: "Section 3(c)" },
+        { label: "B", text: "Section 3(e)" },
+        { label: "C", text: "Section 3(f)" },
+        { label: "D", text: "Section 3(m)" }
+      ],
+      correct: [2],
+      reason: "Section 3(f): mere arrangement of known devices, each functioning independently of one another in a known way. Section 3(e) concerns substances obtained by mere admixture."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Which of the following are excluded by Section 3(i) of the Patents Act?\n\nI. A method of removing kidney stones from a patient with a laser\nII. A laser device for removing kidney stones\nIII. A process of treating sheep to increase their yield of wool\nIV. A process of treating tomato plants against a fungal disease",
+      options: [
+        { label: "A", text: "I and II only" },
+        { label: "B", text: "I and III only" },
+        { label: "C", text: "II, III and IV only" },
+        { label: "D", text: "I, III and IV only" }
+      ],
+      correct: [1],
+      reason: "Section 3(i) covers treatment of human beings (I), and of animals to increase the economic value of their products (III). It does not cover devices (II) or the treatment of plants (IV)."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Which of the following claims is most likely to be refused as a business method under Section 3(k), even though it is carried out on a computer network?",
+      options: [
+        { label: "A", text: "“A method in which a server fixes discounts and sends gift vouchers to customers”" },
+        { label: "B", text: "“A method in which a controller adjusts the brakes of a car, using signals from wheel sensors”" },
+        { label: "C", text: "“A method in which a processor compresses a video signal so that it needs less bandwidth”" },
+        { label: "D", text: "“A method in which a controller lowers the power used by a memory chip”" }
+      ],
+      correct: [0],
+      reason: "Fixing discounts and sending vouchers is a commercial activity. OpenTV (Delhi High Court, 2023) treated the bar on business methods as absolute. B, C and D solve technical problems."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Ms. Tara gave the drawings of her invention, in confidence, to a supplier. The supplier published them on its website on 05/03/2026 without her consent. She learnt of this on 20/03/2026 and filed her patent application on 02/04/2026. Which of the following is correct?",
+      options: [
+        { label: "A", text: "The invention is anticipated, because the publication took place before the filing" },
+        { label: "B", text: "The invention is protected only if she files Form 31 within twelve months of the publication" },
+        { label: "C", text: "The invention is protected only if the supplier removes the drawings from its website" },
+        { label: "D", text: "The invention is not deemed to be anticipated, if she proves that the matter was obtained from her and published without her consent, and that she applied as soon as reasonably practicable" }
+      ],
+      correct: [3],
+      reason: "Section 29(2). The applicant must prove both facts and must have applied as soon as reasonably practicable after learning of the publication. Form 31 and the twelve months belong to Section 31."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "RoadTech Ltd. developed a machine for laying road surfaces. In March 2026 it worked the machine openly on a highway in India. This was done only for reasonable trial, and such a machine cannot reasonably be tested in private. It filed a patent application in September 2026. On these facts, the invention is:",
+      options: [
+        { label: "A", text: "anticipated, because any public working before the filing destroys novelty" },
+        { label: "B", text: "anticipated, unless the trial was held at an exhibition notified by the Central Government" },
+        { label: "C", text: "not anticipated by reason only of this trial, because Section 32 protects such working within one year before the priority date" },
+        { label: "D", text: "not anticipated, because public working in India has no effect on novelty" }
+      ],
+      correct: [2],
+      reason: "Section 32. The working was within one year before the priority date, was for reasonable trial only, and had to be done in public because of the nature of the invention."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Consider the following statements on novelty:\n\nStatement I: A prior document that discloses a vessel made of ‘metal’, without naming any metal, destroys the novelty of a later claim to the same vessel made of ‘copper’.\nStatement II: A prior document that discloses a vessel made of ‘copper’ destroys the novelty of a later claim to the same vessel made of ‘metal’.",
+      options: [
+        { label: "A", text: "Statement I is true and II is false" },
+        { label: "B", text: "Both Statements I and II are true" },
+        { label: "C", text: "Both Statements I and II are false" },
+        { label: "D", text: "Statement I is false and II is true" }
+      ],
+      correct: [3],
+      reason: "A general disclosure (metal) does not by itself disclose a specific one (copper), so I is false. A specific disclosure (copper) falls within the general claim (metal), so II is true."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "Which of the following is NOT excluded from patentability by Section 3 of the Patents Act?",
+      options: [
+        { label: "A", text: "A new machine for plucking tea leaves" },
+        { label: "B", text: "A new method of pruning tea bushes to increase their yield" },
+        { label: "C", text: "A new method of playing a board game" },
+        { label: "D", text: "A new topography of an integrated circuit" }
+      ],
+      correct: [0],
+      reason: "A machine is a product and is not excluded. B falls under Section 3(h), C under Section 3(m) and D under Section 3(o)."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "With regard to the assessment of inventive step, which of the following is/are correct?\n\nI. Two or more prior art documents may be read together, if a person skilled in the art would have combined them.\nII. Obviousness is judged from the position of a person skilled in the art on the priority date.\nIII. An invention that is simple is always obvious.\nIV. The applicant's own specification may be used as a guide for selecting and combining the prior art.",
+      options: [
+        { label: "A", text: "I and III only" },
+        { label: "B", text: "I and II only" },
+        { label: "C", text: "II and IV only" },
+        { label: "D", text: "I, II and IV only" }
+      ],
+      correct: [1],
+      reason: "III is wrong: a simple invention may still be inventive. IV is wrong: using the applicant's own specification as a guide is hindsight."
+    },
+    {
+      section: "Part A — Multiple Choice (2 marks each)",
+      qtext: "An old Ayurvedic text describes a paste of two herbs for joint pain. HerbCare Ltd. files a patent application with two claims. Claim 1 is for the same paste, for joint pain. Claim 2 is for a new and inventive machine that grinds herbs at a low temperature. Which claim is open to an objection under Section 3(p)?",
+      options: [
+        { label: "A", text: "Claim 2 only" },
+        { label: "B", text: "Both claims" },
+        { label: "C", text: "Claim 1 only" },
+        { label: "D", text: "Neither claim" }
+      ],
+      correct: [2],
+      reason: "Section 3(p) excludes an invention which, in effect, is traditional knowledge. Claim 1 is the old paste for the old use. Claim 2 is a new machine."
+    }
+  ];
+
+  /* =====================================================================
+     RENDER & LOGIC
+     ===================================================================== */
+  var form      = document.getElementById("quiz");
+  var submitBtn = document.getElementById("submitBtn");
+  var resetBtn  = document.getElementById("resetBtn");
+  var hint      = document.getElementById("hint");
+  var summary   = document.getElementById("summary");
+  var scoreLine = document.getElementById("scoreLine");
+  var chips     = document.getElementById("chips");
+
+  var submitted = false;
+
+  /* ---------- Build question cards ---------- */
+  function buildQuiz() {
+    form.innerHTML = "";
+    var lastSection = "";
+
+    QUESTIONS.forEach(function (q, idx) {
+      if (q.section && q.section !== lastSection) {
+        lastSection = q.section;
+        var sec = document.createElement("div");
+        sec.style.cssText = "margin:1.6rem 0 .6rem;font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);";
+        sec.textContent = q.section;
+        form.appendChild(sec);
+      }
+
+      var card = document.createElement("section");
+      card.className = "card";
+      card.id = "card-q" + idx;
+
+      var head = document.createElement("div");
+      head.className = "qhead";
+      var num = document.createElement("span");
+      num.className = "qnum";
+      num.textContent = "Q" + (idx + 1);
+      head.appendChild(num);
+      card.appendChild(head);
+
+      var qtext = document.createElement("p");
+      qtext.className = "qtext";
+      qtext.textContent = q.qtext;
+      card.appendChild(qtext);
+
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "options";
+
+      q.options.forEach(function (opt, oi) {
+        var label = document.createElement("label");
+        label.className = "option";
+
+        var input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = "q" + idx;
+        input.value = oi;
+
+        var txt = document.createElement("span");
+        txt.className = "txt";
+        txt.innerHTML = "<b>(" + opt.label + ")</b> " + opt.text;
+
+        label.appendChild(input);
+        label.appendChild(txt);
+        optsWrap.appendChild(label);
+      });
+
+      card.appendChild(optsWrap);
+
+      var fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.id = "fb-q" + idx;
+      card.appendChild(fb);
+
+      form.appendChild(card);
+    });
+  }
+
+  function inputsFor(idx) {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('input[name="q' + idx + '"]')
+    );
+  }
+
+  function selectionFor(idx) {
+    return inputsFor(idx)
+      .filter(function (i) { return i.checked; })
+      .map(function (i) { return parseInt(i.value, 10); });
+  }
+
+  function labelOf(input) {
+    return input.closest("label");
+  }
+
+  function pretty(values) {
+    if (!values.length) return "—";
+    return values.map(function (v) {
+      return "(" + String.fromCharCode(65 + v) + ")";
+    }).join(", ");
+  }
+
+  function refreshState() {
+    if (submitted) return;
+    var answered = QUESTIONS.filter(function (q, idx) {
+      return selectionFor(idx).length > 0;
+    }).length;
+    submitBtn.disabled = answered < QUESTIONS.length;
+    hint.textContent = answered < QUESTIONS.length
+      ? answered + " of " + QUESTIONS.length + " questions answered."
+      : "All answered — submit when ready.";
+  }
+
+  function isCorrect(idx, sel) {
+    var q = QUESTIONS[idx];
+    if (!sel.length) return false;
+    if (sel.length !== q.correct.length) return false;
+    return q.correct.every(function (v) { return sel.indexOf(v) !== -1; });
+  }
+
+  function renderFeedback(idx, sel, ok) {
+    var q  = QUESTIONS[idx];
+    var fb = document.getElementById("fb-q" + idx);
+
+    fb.innerHTML =
+      '<p class="verdict ' + (ok ? "ok" : "bad") + '">' +
+        (ok ? "&#10004; Correct" : "&#10008; Incorrect") +
+      "</p>" +
+      '<p><span class="lbl">Your answer:</span> ' + pretty(sel) + "</p>" +
+      '<p><span class="lbl">Correct answer:</span> ' + pretty(q.correct) + "</p>" +
+      '<p class="reason">' + q.reason + "</p>";
+
+    fb.classList.add("show");
+
+    inputsFor(idx).forEach(function (inp) {
+      var lab = labelOf(inp);
+      lab.classList.add("locked");
+      var v = parseInt(inp.value, 10);
+      if (q.correct.indexOf(v) !== -1) {
+        lab.classList.add("is-correct");
+      } else if (inp.checked) {
+        lab.classList.add("is-wrong");
+      }
+    });
+
+    var card = document.getElementById("card-q" + idx);
+    card.classList.add(ok ? "correct" : "wrong");
+  }
+
+  function submitQuiz() {
+    if (submitted) return;
+
+    var results = [];
+    QUESTIONS.forEach(function (q, idx) {
+      var sel = selectionFor(idx);
+      var ok  = isCorrect(idx, sel);
+      results.push({ idx: idx, ok: ok });
+      renderFeedback(idx, sel, ok);
+      inputsFor(idx).forEach(function (i) { i.disabled = true; });
+    });
+
+    var score = results.filter(function (r) { return r.ok; }).length;
+
+    scoreLine.innerHTML = "You scored <b>" + score + "</b> out of " + QUESTIONS.length +
+      " &nbsp;&middot;&nbsp; " + (score === QUESTIONS.length ? "Perfect!" : "Review the explanations below.");
+
+    chips.innerHTML = results.map(function (r) {
+      return '<li class="chip ' + (r.ok ? "ok" : "bad") + '">' +
+        "Q" + (r.idx + 1) + " " + (r.ok ? "&#10004;" : "&#10008;") +
+      "</li>";
+    }).join("");
+
+    summary.classList.remove("hidden");
+    summary.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    submitted = true;
+    submitBtn.disabled = true;
+    hint.textContent = "Submitted. Press Reset to try again.";
+  }
+
+  function resetQuiz() {
+    submitted = false;
+    form.reset();
+
+    QUESTIONS.forEach(function (q, idx) {
+      inputsFor(idx).forEach(function (inp) {
+        inp.disabled = false;
+        var lab = labelOf(inp);
+        lab.classList.remove("is-correct", "is-wrong", "locked");
+      });
+      var fb = document.getElementById("fb-q" + idx);
+      fb.innerHTML = "";
+      fb.classList.remove("show");
+      document.getElementById("card-q" + idx).classList.remove("correct", "wrong");
+    });
+
+    summary.classList.add("hidden");
+    chips.innerHTML = "";
+    scoreLine.innerHTML = "";
+    refreshState();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  buildQuiz();
+  form.addEventListener("change", refreshState);
+  submitBtn.addEventListener("click", submitQuiz);
+  resetBtn.addEventListener("click", resetQuiz);
+  refreshState();
+})();
+</script>
+  <script src="timer.js"></script>
+</body>
+</html>
