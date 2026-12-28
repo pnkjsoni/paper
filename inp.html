@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not Inventions — Section 3 Quiz | Patents Act</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#2C3E50;--coral:#E74C3C;--coral-dark:#B83227;--coral-soft:#FDF0EE;--white:#fff;--bg:#F4F6F8;--line:#DCE2E8;--muted:#5B6A7A;--ok:#17784C;--ok-soft:#E8F5EE;--navy-soft:#EDF1F5;--shadow:0 6px 20px rgba(44,62,80,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font:400 15px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+.hidden{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 56px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--coral);padding:26px 16px}
+.top div{max-width:1008px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(1.3rem,4.5vw,1.8rem);line-height:1.25}
+.top p{margin:6px 0 0;color:#d5dde5}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:clamp(16px,3vw,28px);margin-top:20px;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+h2{margin:0 0 10px;font-size:1.2rem}
+h3{margin:0 0 12px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{min-height:46px;padding:10px 22px;border-radius:10px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;transition:.15s}
+.btn:hover:not(:disabled){box-shadow:0 5px 14px rgba(44,62,80,.22);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:22px}
+/* start screen */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.mode{text-align:left;padding:18px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:.15s}
+.mode:hover{border-color:var(--navy);box-shadow:var(--shadow);transform:translateY(-2px)}
+.mode b{display:block;font-size:1.02rem}
+.mode span{display:block;color:var(--muted);font-size:.88rem;margin:4px 0 12px}
+.mode em{font-style:normal;font-weight:700;color:var(--coral-dark)}
+ol.rules{margin:0;padding-left:20px}
+ol.rules li{margin:5px 0}
+/* quiz status */
+.status{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.status b{font-size:1.05rem}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;background:var(--navy-soft);font-weight:600;font-size:.85rem}
+.pill.review{background:var(--coral-soft);color:var(--coral-dark)}
+.bar{height:8px;background:var(--navy-soft);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s ease}
+.hint{margin:14px 0;color:var(--muted)}
+/* columns */
+.board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:20px}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:6px}
+.card{flex:1;width:100%;min-height:54px;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;background:#fff;border:1.5px solid var(--line);border-radius:10px;transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
+.card:hover:not(:disabled){border-color:var(--navy);box-shadow:var(--shadow);transform:translateY(-1px)}
+.card:disabled{cursor:default}
+.key{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;background:var(--navy-soft);font-weight:700;font-size:.82rem}
+.text{flex:1}
+.link{flex:none;font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:99px;background:var(--navy);color:#fff;white-space:nowrap}
+.card.matched{background:var(--navy-soft);border-color:#8798a9}
+.card.matched .key{background:var(--navy);color:#fff}
+.card.selected{border-color:var(--coral);background:var(--coral-soft);box-shadow:0 0 0 3px rgba(231,76,60,.22)}
+.card.selected .key{background:var(--coral-dark);color:#fff}
+.card.correct{border-color:var(--ok);background:var(--ok-soft)}
+.card.correct .link,.card.correct .key{background:var(--ok);color:#fff}
+.card.wrong{border-color:var(--coral-dark);background:var(--coral-soft);border-style:dashed}
+.card.wrong .link,.card.wrong .key{background:var(--coral-dark);color:#fff}
+.clear{flex:none;width:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:1.2rem}
+.clear:hover{border-color:var(--coral);color:var(--coral-dark)}
+/* classify */
+.statement{font-size:1.12rem;margin:8px 0 20px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+/* feedback */
+.feedback{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;animation:rise .3s ease}
+.verdict{font-weight:700;font-size:1.05rem;margin:0 0 12px}
+.key-list{list-style:none;margin:0;padding:0}
+.key-list li{padding:11px 14px;border-left:4px solid var(--ok);background:var(--bg);border-radius:6px;margin-bottom:8px}
+.key-list li.miss{border-color:var(--coral-dark)}
+.key-list small{display:block;color:var(--muted);font-size:.86rem;margin-top:4px}
+/* results */
+.big{font-size:clamp(2.6rem,11vw,4rem);font-weight:700;line-height:1;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stats div{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.stats b{display:block;font-size:1.4rem}
+@media(max-width:760px){
+  .board{grid-template-columns:1fr}
+  .colA{position:sticky;top:0;z-index:2;background:#fff;padding:8px 0;border-bottom:1px solid var(--line)}
+  .colA .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .colA .card{min-height:46px;padding:6px 8px;gap:6px;font-size:.84rem}
+  .colA .key{width:22px;height:22px}
+  .colA .link{padding:2px 6px}
+  .colA .clear{width:30px;flex:none}
+  .colA .row{min-width:0;gap:4px}
+  .colA .card{min-width:0;flex-wrap:wrap;column-gap:5px;row-gap:2px}
+  .colA .text{white-space:nowrap}
+  .options{grid-template-columns:1fr}
+  .actions .btn{flex:1 1 140px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <h1>What Are Not Inventions — Section 3</h1>
+  <p>Match the Clauses · Competitive examination practice</p>
+</div></header>
+
+<main class="wrap">
+  <!-- Start screen -->
+  <section id="start" class="panel">
+    <p>Based on <strong>Section 3</strong> of the Patents Act — the categories of subject matter that are <strong>not inventions</strong> and therefore cannot be patented.</p>
+    <h2>Instructions</h2>
+    <ol class="rules">
+      <li>Select an item in Column A, then select its answer in Column B.</li>
+      <li>To change a match, select the item again and pick another answer. Use × to clear it.</li>
+      <li>Each answer can be used once. Choosing a used answer moves it to the new item.</li>
+      <li>Submit when every item is matched. You then see the answer key.</li>
+      <li><strong>Adaptive review:</strong> anything you get wrong returns in a later question until you answer it correctly.</li>
+      <li>Your score counts first attempts only.</li>
+    </ol>
+    <p style="color:var(--muted);font-size:.9rem">Note: clause <strong>(g)</strong> has been omitted from the Act, so only clauses (a)–(f) and (h)–(p) are covered.</p>
+    <div class="modes">
+      <button class="mode" data-mode="match"><b>Match the Clauses</b><span>Match clauses (a)–(p) with their descriptions. 15 items.</span><em>Start →</em></button>
+      <button class="mode" data-mode="classify"><b>Patentable or Not?</b><span>Decide whether each subject matter is excluded by Section 3. 18 statements.</span><em>Start →</em></button>
+    </div>
+  </section>
+
+  <!-- Quiz screen -->
+  <section id="quiz" class="panel hidden">
+    <div class="status">
+      <div><b id="qNumber"></b> <span id="reviewTag" class="pill review hidden">Review</span></div>
+      <span class="pill" id="score" aria-live="polite"></span>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Quiz completion" aria-valuemin="0" aria-valuemax="100" id="progress"><i></i></div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <div id="body"></div>
+    <div id="feedback" role="status"></div>
+    <div class="actions">
+      <button class="btn ghost" id="quitBtn">Back to start</button>
+      <button class="btn ghost" id="resetBtn">Reset Question</button>
+      <button class="btn" id="submitBtn">Submit Answer</button>
+      <button class="btn hidden" id="nextBtn">Next Question</button>
+    </div>
+  </section>
+
+  <!-- Results screen -->
+  <section id="results" class="panel hidden"></section>
+</main>
+
+<script>
+/* ---------- Data: Section 3 clauses (a)-(f), (h)-(p) ---------- */
+const CLAUSES = [
+  { id:"a", letter:"(a)",
+    desc:"Frivolous claim, or one obviously contrary to well-established natural laws",
+    full:"An invention which is frivolous or which claims anything obviously contrary to well established natural laws." },
+  { id:"b", letter:"(b)",
+    desc:"Exploitation would be contrary to public order or morality, or seriously harm life, health or the environment",
+    full:"An invention the primary or intended use or commercial exploitation of which could be contrary to public order or morality or which causes serious prejudice to human, animal or plant life or health or to the environment." },
+  { id:"c", letter:"(c)",
+    desc:"Mere discovery of a scientific principle, an abstract theory, or a living/non-living substance found in nature",
+    full:"The mere discovery of a scientific principle or the formulation of an abstract theory or discovery of any living thing or non-living substance occurring in nature." },
+  { id:"d", letter:"(d)",
+    desc:"New form of a known substance with no enhancement of efficacy — salts, esters, polymorphs etc. count as the same substance",
+    full:"The mere discovery of a new form of a known substance which does not result in the enhancement of the known efficacy of that substance or the mere discovery of any new property or new use for a known substance or of the mere use of a known process, machine or apparatus unless such known process results in a new product or employs at least one new reactant. Explanation.—Salts, esters, ethers, polymorphs, metabolites, pure form, particle size, isomers, mixtures of isomers, complexes, combinations and other derivatives of known substance shall be considered to be the same substance, unless they differ significantly in properties with regard to efficacy." },
+  { id:"e", letter:"(e)",
+    desc:"Substance from a mere admixture that only aggregates the properties of its components",
+    full:"A substance obtained by a mere admixture resulting only in the aggregation of the properties of the components thereof or a process for producing such substance." },
+  { id:"f", letter:"(f)",
+    desc:"Mere arrangement, re-arrangement or duplication of known devices that each work independently",
+    full:"The mere arrangement or re-arrangement or duplication of known devices each functioning independently of one another in a known way." },
+  { id:"h", letter:"(h)",
+    desc:"A method of agriculture or horticulture",
+    full:"A method of agriculture or horticulture." },
+  { id:"i", letter:"(i)",
+    desc:"Medicinal, surgical, curative, diagnostic or therapeutic treatment of humans, or similar treatment of animals",
+    full:"Any process for the medicinal, surgical, curative, prophylactic diagnostic, therapeutic or other treatment of human beings or any process for a similar treatment of animals to render them free of disease or to increase their economic value or that of their products." },
+  { id:"j", letter:"(j)",
+    desc:"Plants and animals in whole or in part (other than micro-organisms), including seeds and varieties",
+    full:"Plants and animals in whole or any part thereof other than micro-organisms but including seeds, varieties and species and essentially biological processes for production or propagation of plants and animals." },
+  { id:"k", letter:"(k)",
+    desc:"Mathematical or business method, computer programme per se, or algorithm",
+    full:"A mathematical or business method or a computer programme per se or algorithms." },
+  { id:"l", letter:"(l)",
+    desc:"Literary, dramatic, musical or artistic work, including cinematographic works and TV productions",
+    full:"A literary, dramatic, musical or artistic work or any other aesthetic creation whatsoever including cinematographic works and television productions." },
+  { id:"m", letter:"(m)",
+    desc:"Mere scheme or rule, or method of performing a mental act or of playing a game",
+    full:"A mere scheme or rule or method of performing mental act or method of playing game." },
+  { id:"n", letter:"(n)",
+    desc:"A presentation of information",
+    full:"A presentation of information." },
+  { id:"o", letter:"(o)",
+    desc:"Topography of integrated circuits",
+    full:"Topography of integrated circuits." },
+  { id:"p", letter:"(p)",
+    desc:"Traditional knowledge, or aggregation/duplication of known properties of traditionally known components",
+    full:"An invention which in effect, is traditional knowledge or which is an aggregation or duplication of known properties of traditionally known component or components." }
+];
+
+/* ---------- Classify statements ---------- */
+const CLASSIFY = [
+  { id:1,  text:"A perpetual-motion machine that claims to generate unlimited free energy from nothing.", ans:"no" },
+  { id:2,  text:"A device whose only intended use is to spread a toxic agent as a weapon.", ans:"no" },
+  { id:3,  text:"The discovery of a new scientific relationship in nature.", ans:"no" },
+  { id:4,  text:"A new polymorph of a known medicine that shows no increase in efficacy.", ans:"no" },
+  { id:5,  text:"A mixture of two known medicines that merely adds their individual effects.", ans:"no" },
+  { id:6,  text:"Two known machines mounted side by side, each still working independently as before.", ans:"no" },
+  { id:7,  text:"A new method of grafting mango trees to improve fruit yield.", ans:"no" },
+  { id:8,  text:"A new surgical technique for repairing heart valves in human patients.", ans:"no" },
+  { id:9,  text:"A new variety of wheat plant developed by conventional breeding.", ans:"no" },
+  { id:10, text:"A newly isolated bacterium found in soil, not previously known.", ans:"yes" },
+  { id:11, text:"A novel method of carrying out banking business over a network.", ans:"no" },
+  { id:12, text:"A newly composed song.", ans:"no" },
+  { id:13, text:"A set of rules for playing a new indoor board game.", ans:"no" },
+  { id:14, text:"A chart that presents weather data in a new visual format.", ans:"no" },
+  { id:15, text:"A new three-dimensional layout of an integrated circuit.", ans:"no" },
+  { id:16, text:"Use of a turmeric formulation described in ancient texts, for the same known purpose.", ans:"no" },
+  { id:17, text:"A new chemical process that employs a novel reactant and yields a new product.", ans:"yes" },
+  { id:18, text:"A new tea-packing machine built around a genuinely novel mechanism.", ans:"yes" }
+];
+
+const ANS_LABEL = { no:"Not patentable — Sec 3", yes:"Patentable" };
+
+/* Explanation for the classify answer key */
+const WHY = {
+  1:  "Clause (a) — frivolous, and obviously contrary to well-established natural laws.",
+  2:  "Clause (b) — commercial exploitation would be contrary to public order or morality.",
+  3:  "Clause (c) — mere discovery of a scientific principle or abstract theory.",
+  4:  "Clause (d) — new form of a known substance without enhanced efficacy; the Explanation treats polymorphs as the same substance.",
+  5:  "Clause (e) — mere admixture resulting only in aggregation of properties.",
+  6:  "Clause (f) — mere arrangement/duplication of known devices functioning independently.",
+  7:  "Clause (h) — a method of agriculture or horticulture.",
+  8:  "Clause (i) — process for surgical/curative treatment of human beings.",
+  9:  "Clause (j) — plants and animals including seeds, varieties and species; essentially biological processes.",
+  10: "Clause (j) excludes plants and animals but expressly leaves out micro-organisms — so a novel micro-organism is patentable.",
+  11: "Clause (k) — a business method; also a computer programme per se.",
+  12: "Clause (l) — a literary, dramatic, musical or artistic work (protected by copyright, not patent).",
+  13: "Clause (m) — a mere scheme or rule or method of playing a game.",
+  14: "Clause (n) — a presentation of information.",
+  15: "Clause (o) — topography of integrated circuits (protected under the Semiconductor Layout-Designs Act).",
+  16: "Clause (p) — traditional knowledge; also mere duplication of known properties.",
+  17: "Not excluded — the proviso to clause (d) allows a known process if it results in a new product or employs at least one new reactant.",
+  18: "Not excluded — a genuinely new apparatus is an invention."
+};
+
+const MODES = {
+  match:    { items:CLAUSES,  size:5 },
+  classify: { items:CLASSIFY, size:1 }
+};
+
+/* ---------- State ---------- */
+let S;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]} return a; };
+const chunk = (a,n) => a.length ? [a.slice(0,n), ...chunk(a.slice(n),n)] : [];
+const show = id => ['start','quiz','results'].forEach(s => $(s).classList.toggle('hidden', s!==id));
+
+function startQuiz(mode){
+  const {items,size} = MODES[mode];
+  S = { mode, total:items.length, queue:chunk(shuffle(items),size).map(items=>({items,review:false})),
+        index:0, score:0, mistakes:0, mastered:new Set(), missed:new Map() };
+  show('quiz');
+  loadQuestion();
+}
+
+function loadQuestion(){
+  const q = S.queue[S.index];
+  S.picks = {};
+  S.selected = null;
+  S.submitted = false;
+  S.order = shuffle(q.items);
+  S.answers = shuffle(q.items);
+  $('qNumber').textContent = `Question ${S.index+1} of ${S.queue.length}`;
+  $('reviewTag').classList.toggle('hidden', !q.review);
+  $('feedback').innerHTML = '';
+  $('submitBtn').classList.remove('hidden');
+  $('resetBtn').classList.remove('hidden');
+  $('nextBtn').classList.add('hidden');
+  render();
+  updateStatus();
+}
+
+function updateStatus(){
+  const pct = Math.round(S.mastered.size / S.total * 100);
+  $('score').textContent = `Score ${S.score} / ${S.total}`;
+  $('progress').setAttribute('aria-valuenow', pct);
+  $('progress').firstElementChild.style.width = pct + '%';
+}
+
+/* ---------- Rendering ---------- */
+const letter = i => "PQRSTU"[i];
+
+function render(){
+  const focus = document.activeElement?.dataset?.f;
+  S.mode === 'match' ? renderMatch() : renderClassify();
+  if (focus) document.querySelector(`[data-f="${focus}"]`)?.focus({preventScroll:true});
+  const q = S.queue[S.index];
+  $('submitBtn').disabled = q.items.some(i => !S.picks[i.id]);
+  $('resetBtn').disabled = !Object.keys(S.picks).length && !S.selected;
+}
+
+function renderMatch(){
+  const done = S.submitted, items = S.order;
+  const left = items.map((g,n) => {
+    const pick = S.picks[g.id], idx = S.answers.findIndex(a => a.id===pick);
+    const state = done ? (pick===g.id?'correct':'wrong') : S.selected===g.id ? 'selected' : pick ? 'matched' : '';
+    return `<div class="row">
+      <button class="card ${state}" data-item="${g.id}" data-f="i${g.id}" aria-pressed="${S.selected===g.id}" ${done?'disabled':''}>
+        <span class="key">${n+1}</span><span class="text"><b>Clause ${g.letter}</b></span>
+        ${pick ? `<span class="link">${done?(pick===g.id?'✓ ':'✗ '):'→ '}${letter(idx)}</span>` : ''}
+      </button>
+      ${pick && !done ? `<button class="clear" data-clear="${g.id}" data-f="c${g.id}" aria-label="Clear match for clause ${g.letter}">×</button>` : ''}
+    </div>`;
+  }).join('');
+  const right = S.answers.map((a,i) => {
+    const owner = items.findIndex(g => S.picks[g.id]===a.id);
+    const state = owner<0 ? '' : done ? (items[owner].id===a.id?'correct':'wrong') : 'matched';
+    return `<button class="card ${state}" data-answer="${a.id}" data-f="a${a.id}" ${done?'disabled':''}>
+      <span class="key">${letter(i)}</span><span class="text">${a.desc}</span>
+      ${owner>=0 ? `<span class="link">${done?(state==='correct'?'✓ ':'✗ '):''}${owner+1}</span>` : ''}
+    </button>`;
+  }).join('');
+  $('body').innerHTML = `<div class="board">
+    <div class="colA"><h3>Column A · Clauses</h3><div class="list">${left}</div></div>
+    <div><h3>Column B · Descriptions</h3><div class="list">${right}</div></div></div>`;
+  const sel = items.find(g => g.id===S.selected);
+  $('hint').textContent = done ? '' : sel ? `Clause ${sel.letter} selected. Now choose its description in Column B.`
+    : `Select a clause in Column A. ${Object.keys(S.picks).length} of ${items.length} matched.`;
+}
+
+function renderClassify(){
+  const item = S.order[0], pick = S.picks[item.id];
+  const opts = Object.entries(ANS_LABEL).map(([v,label],i) => {
+    const state = !S.submitted ? (pick===v?'selected':'') : v===item.ans ? 'correct' : pick===v ? 'wrong' : '';
+    const mark = state==='correct' ? '✓ ' : state==='wrong' ? '✗ ' : '';
+    return `<button class="card ${state}" data-choice="${v}" data-f="o${v}" aria-pressed="${pick===v}" ${S.submitted?'disabled':''}>
+      <span class="key">${i+1}</span><span class="text"><b>${mark}${label}</b></span></button>`;
+  }).join('');
+  $('body').innerHTML = `<p class="statement">${item.text}</p><div class="options">${opts}</div>`;
+  $('hint').textContent = S.submitted ? '' : 'Choose one answer, then submit.';
+}
+
+/* ---------- Interaction ---------- */
+$('body').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || S.submitted) return;
+  const {item, answer, clear, choice} = b.dataset;
+  if (item) S.selected = S.selected===item ? null : item;
+  if (clear) delete S.picks[clear];
+  if (choice) S.picks[S.order[0].id] = choice;
+  if (answer){
+    const owner = Object.keys(S.picks).find(k => S.picks[k]===answer);
+    if (!S.selected){
+      if (owner) S.selected = owner;
+      else { $('hint').textContent = 'First select a clause in Column A.'; return; }
+    } else {
+      if (owner) delete S.picks[owner];
+      S.picks[S.selected] = answer;
+      S.selected = null;
+    }
+  }
+  render();
+});
+
+function submit(){
+  const q = S.queue[S.index];
+  if (S.submitted || q.items.some(i => !S.picks[i.id])) return;
+  S.submitted = true;
+  S.selected = null;
+  const wrong = [];
+  q.items.forEach(i => {
+    const ok = S.picks[i.id] === (S.mode==='match' ? i.id : i.ans);
+    if (ok){ S.mastered.add(i.id); if (!q.review) S.score++; }
+    else { wrong.push(i); S.mistakes++; S.missed.set(i.id,i); }
+  });
+  if (wrong.length) S.queue.push({items:wrong, review:true});
+  $('qNumber').textContent = `Question ${S.index+1} of ${S.queue.length}`;
+  render();
+  updateStatus();
+
+  const key = q.items.map(i => {
+    const miss = wrong.includes(i) ? 'miss' : '';
+    if (S.mode==='match') {
+      return `<li class="${miss}"><b>${miss?'✗':'✓'} Clause ${i.letter}</b> — ${i.desc}<small>${i.full}</small></li>`;
+    }
+    return `<li class="${miss}">${i.text}<small><b>${miss?'✗':'✓'} ${ANS_LABEL[i.ans]}</b> · ${WHY[i.id]}</small></li>`;
+  }).join('');
+  const n = q.items.length, right = n-wrong.length;
+  $('feedback').innerHTML = `<div class="feedback">
+    <p class="verdict">${n>1 ? `${right} of ${n} correct` : right ? '✓ Correct' : '✗ Incorrect'}${wrong.length?' · queued for review':''}</p>
+    <h3>Answer key</h3><ul class="key-list">${key}</ul></div>`;
+  $('submitBtn').classList.add('hidden');
+  $('resetBtn').classList.add('hidden');
+  $('nextBtn').textContent = S.index===S.queue.length-1 ? 'View Results' : 'Next Question';
+  $('nextBtn').classList.remove('hidden');
+  $('nextBtn').focus({preventScroll:true});
+}
+
+function next(){
+  if (++S.index < S.queue.length) loadQuestion();
+  else showResults();
+  window.scrollTo({top:0});
+}
+
+function showResults(){
+  const pct = Math.round(S.score/S.total*100);
+  const summary = pct>=85 ? 'Excellent recall. Revise the few you missed.'
+    : pct>=60 ? 'Good base. Go over the items below once more.'
+    : 'Needs revision. Study the answer key, then retry.';
+  const missed = [...S.missed.values()].map(i => `<li class="miss">${S.mode==='match' ? `<b>Clause ${i.letter}</b> — ${i.desc}` : `${i.text}<small>${ANS_LABEL[i.ans]}</small>`}</li>`).join('');
+  $('results').innerHTML = `<h3>Final result</h3>
+    <div class="big">${pct}%</div>
+    <p><b>${S.score} of ${S.total}</b> correct at first attempt. ${summary}</p>
+    <div class="stats"><div><b>${S.score}</b>Score</div><div><b>${S.mistakes}</b>Mistakes</div><div><b>${S.queue.length}</b>Questions</div></div>
+    ${missed ? `<h3>Missed at least once</h3><ul class="key-list">${missed}</ul>` : ''}
+    <div class="actions"><button class="btn ghost" id="homeBtn">Back to start</button><button class="btn" id="retryBtn">Retry Quiz</button></div>`;
+  show('results');
+  $('homeBtn').onclick = () => show('start');
+  $('retryBtn').onclick = () => startQuiz(S.mode);
+}
+
+document.querySelectorAll('.mode').forEach(b => b.onclick = () => startQuiz(b.dataset.mode));
+$('submitBtn').onclick = submit;
+$('nextBtn').onclick = next;
+$('resetBtn').onclick = () => { S.picks = {}; S.selected = null; render(); };
+$('quitBtn').onclick = () => show('start');
+</script>
+</body>
+</html>
