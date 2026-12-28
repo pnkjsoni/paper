@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patent Agent Examination 2026 · Paper II — Model Answer Key</title>
+<style>
+:root{
+  --navy:#0b2545;
+  --navy-2:#13315c;
+  --teal:#0d7377;
+  --teal-2:#14a3a0;
+  --gold:#c9a227;
+  --ink:#16212b;
+  --muted:#5a6b78;
+  --line:#dfe6ea;
+  --bg:#f4f6f7;
+  --card:#ffffff;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ================= HERO ================= */
+.hero{
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(20,163,160,.35), transparent 62%),
+    linear-gradient(135deg,#0b2545 0%,#10314f 48%,#0d7377 130%);
+  color:#fff;
+  padding:46px 22px 40px;
+}
+.hero-inner{max-width:1080px;margin:0 auto}
+.hero .eyebrow{
+  display:inline-block;
+  font-size:.7rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#9ee7e4;
+  border:1px solid rgba(158,231,228,.4);
+  border-radius:999px;
+  padding:4px 13px;
+  margin-bottom:14px;
+}
+.hero h1{
+  margin:0 0 10px;
+  font-size:clamp(1.5rem,3.6vw,2.35rem);
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.hero p.lead{
+  margin:0;
+  max-width:760px;
+  color:#cfe3ee;
+  font-size:1rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{
+  font:inherit;
+  font-size:.84rem;
+  padding:9px 18px;
+  border-radius:9px;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  transition:background .18s ease, transform .18s ease;
+}
+.btn:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:.8rem;color:#a9c8d8}
+.hero-meta span b{color:#fff;font-weight:650}
+
+/* ================= STICKY NAV ================= */
+.topnav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topnav-inner{
+  max-width:1080px;
+  margin:0 auto;
+  display:flex;
+  gap:4px;
+  overflow-x:auto;
+  padding:0 12px;
+  scrollbar-width:thin;
+}
+.topnav a{
+  flex:0 0 auto;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:.8rem;
+  font-weight:600;
+  padding:13px 12px;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  transition:color .16s ease, border-color .16s ease;
+}
+.topnav a:hover{color:var(--teal)}
+.topnav a.active{color:var(--navy);border-bottom-color:var(--teal)}
+
+/* ================= QUICK STATS ================= */
+.stats{
+  max-width:1080px;
+  margin:-26px auto 0;
+  padding:0 22px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  position:relative;
+  z-index:5;
+}
+.stat{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 16px 15px;
+  box-shadow:0 8px 22px rgba(11,37,69,.08);
+}
+.stat .num{
+  font-size:1.4rem;
+  font-weight:750;
+  color:var(--teal);
+  line-height:1.2;
+  letter-spacing:-.01em;
+}
+.stat .lbl{
+  font-size:.74rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:4px;
+  font-weight:600;
+}
+
+/* ================= MAIN ================= */
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 70px}
+
+section.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 28px 28px;
+  margin-bottom:22px;
+  box-shadow:0 2px 10px rgba(11,37,69,.045);
+}
+.card-head{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding-bottom:14px;
+  margin-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.idx{
+  flex:0 0 auto;
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:10px;
+  background:linear-gradient(140deg,var(--navy),var(--teal));
+  color:#fff;
+  font-weight:750;
+  font-size:.92rem;
+}
+.card-head h2{
+  margin:0;
+  font-size:1.14rem;
+  line-height:1.4;
+  font-weight:680;
+  letter-spacing:-.005em;
+}
+.card-head .full{
+  display:block;
+  margin-top:3px;
+  font-size:.78rem;
+  font-weight:500;
+  color:var(--muted);
+  letter-spacing:.01em;
+}
+
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+strong{font-weight:650}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{
+  position:relative;
+  padding-left:22px;
+  margin:7px 0;
+}
+ul.clean li::before{
+  content:"";
+  position:absolute;
+  left:2px;top:.62em;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--teal-2);
+}
+
+h3.sub{
+  font-size:.74rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--teal);
+  font-weight:750;
+  margin:20px 0 9px;
+}
+h3.sub:first-of-type{margin-top:14px}
+
+/* ================= TABLES ================= */
+.tbl-wrap{overflow-x:auto;margin:12px 0 6px}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.9rem;
+  min-width:440px;
+}
+th,td{
+  border:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  background:#eef4f6;
+  color:var(--navy);
+  font-weight:680;
+  font-size:.82rem;
+  letter-spacing:.02em;
+}
+tbody tr:nth-child(even) td{background:#fafcfd}
+
+/* ================= CALLOUT ================= */
+.callout{
+  background:#f0faf9;
+  border-left:4px solid var(--teal);
+  border-radius:0 10px 10px 0;
+  padding:12px 16px;
+  font-size:.9rem;
+  margin:14px 0 0;
+}
+.callout.gold{background:#fdf8ea;border-left-color:var(--gold)}
+.callout b{color:var(--navy)}
+
+/* ================= MINI CHIPS ================= */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{
+  font-size:.76rem;
+  font-weight:600;
+  color:var(--navy);
+  background:#eef4f6;
+  border:1px solid #d8e4e8;
+  border-radius:999px;
+  padding:5px 12px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 22px 50px;
+  font-size:.8rem;
+  color:var(--muted);
+  text-align:center;
+}
+footer a{color:var(--teal);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:880px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .hero{padding:34px 18px 30px}
+  .stats{grid-template-columns:1fr;padding:0 18px}
+  .wrap{padding:26px 16px 56px}
+  section.card{padding:20px 17px 22px}
+  .card-head{gap:11px}
+}
+
+/* ================= PRINT ================= */
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .topnav,.hero-actions,.stats{display:none}
+  .hero{
+    background:#fff !important;
+    color:#000;
+    padding:0 0 14px;
+    border-bottom:2px solid #000;
+  }
+  .hero h1{color:#000}
+  .hero p.lead{color:#222}
+  .hero-meta{color:#333}
+  .hero-meta span b{color:#000}
+  .hero .eyebrow{color:#000;border-color:#666}
+  .wrap{padding:16px 0 0}
+  section.card{
+    box-shadow:none;
+    border:1px solid #bbb;
+    break-inside:avoid;
+    page-break-inside:avoid;
+    margin-bottom:14px;
+  }
+  .idx{background:#333 !important;color:#fff}
+  h3.sub{color:#000}
+  .callout{background:#f6f6f6;border-left-color:#666}
+  footer{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Patent Agent Examination · Paper II</span>
+    <h1>Patent Agent Examination, 2026 — Model Answer Key</h1>
+    <p class="lead">The Patents Act, 1970, The Patents Rules, 2003, The Designs Act, 2000 and The Designs Rules, 2001 — a consolidated, question-wise model answer key with statutory references, comparison tables and suggested marking.</p>
+    <div class="hero-actions">
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <div class="hero-meta">
+      <span><b>Law stated as on:</b> 23.12.2026</span>
+      <span><b>Part A:</b> 40 marks · <b>Part B:</b> 30 marks</span>
+      <span><b>Status:</b> Unofficial study key</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STICKY NAV ============ -->
+<nav class="topnav" aria-label="Section navigation">
+  <div class="topnav-inner">
+    <a href="#manual">Manual Updates</a>
+    <a href="#q1">Q1 Enablement</a>
+    <a href="#q2">Q2 Amendment</a>
+    <a href="#q3">Q3 Novelty</a>
+    <a href="#q4">Q4 Working</a>
+    <a href="#q5">Q5 Marking</a>
+    <a href="#q6">Q6 Addition</a>
+    <a href="#q7">Q7 Designs</a>
+    <a href="#q8">Q8 Japan</a>
+    <a href="#q9">Q9 Inventor</a>
+    <a href="#q10">Q10 Treaties</a>
+  </div>
+</nav>
+
+<!-- ============ QUICK STATS ============ -->
+<div class="stats">
+  <div class="stat">
+    <div class="num">70</div>
+    <div class="lbl">Total marks (Part A + B)</div>
+  </div>
+  <div class="stat">
+    <div class="num">8</div>
+    <div class="lbl">Questions in Part A</div>
+  </div>
+  <div class="stat">
+    <div class="num">2</div>
+    <div class="lbl">Questions in Part B</div>
+  </div>
+  <div class="stat">
+    <div class="num">6</div>
+    <div class="lbl">Manual positions superseded</div>
+  </div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div class="wrap">
+
+  <!-- ---------- 0. MANUAL UPDATES ---------- -->
+  <section class="card" id="manual">
+    <div class="card-head">
+      <div class="idx">00</div>
+      <h2>Points to Remember Where the Patent Manual (v3.0, 2019) Is Out of Date
+        <span class="full">Corrections applied throughout this key</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Patent Manual v3.0 · 2019</span>
+      <span class="chip">Law as on 23.12.2026</span>
+      <span class="chip">Unofficial study key</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Subject</th><th>Position in 2019 Manual</th><th>Position used in this key</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Request for examination</td>
+            <td>48 months</td>
+            <td><strong>31 months</strong> (rule 24B, amended 2024); older applications keep 48 months</td>
+          </tr>
+          <tr>
+            <td>Working statement, Form 27</td>
+            <td>Every calendar year</td>
+            <td><strong>Once for every three financial years</strong>, within six months (rule 131(2))</td>
+          </tr>
+          <tr>
+            <td>Appeals and revocation</td>
+            <td>Appellate Board (IPAB)</td>
+            <td><strong>High Court</strong> (Tribunals Reforms Act, 2021)</td>
+          </tr>
+          <tr>
+            <td>Time for Form 3 details under section 8(2)</td>
+            <td>Older procedure</td>
+            <td>Rule 12 as amended in 2024</td>
+          </tr>
+          <tr>
+            <td>Atomic energy inventions, section 4</td>
+            <td>Complete bar</td>
+            <td>Section 4 replaced by the <strong>SHANTI Act, 2025</strong></td>
+          </tr>
+          <tr>
+            <td>Section 119 (falsification of register)</td>
+            <td>In force</td>
+            <td><strong>Omitted by the Jan Vishwas Act, 2026</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout gold">
+      <b>Note:</b> This is an unofficial study key. It is not issued or approved by the Patent Office. “Act” and “Rules” mean the Patents Act, 1970 and the Patents Rules, 2003 unless stated otherwise. The marks break-up is only a suggestion.
+    </div>
+  </section>
+
+  <!-- ---------- 1. Q.1 ---------- -->
+  <section class="card" id="q1">
+    <div class="card-head">
+      <div class="idx">01</div>
+      <h2>Q.1 Enablement and Sufficiency of Disclosure
+        <span class="full">Part A · 5 marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Section 10</span>
+      <span class="chip">Sections 25, 64</span>
+      <span class="chip">Budapest Treaty</span>
+    </div>
+
+    <h3 class="sub">The Question in Brief</h3>
+    <p>Explain the principle of enablement under the Act, its role in balancing the inventor’s protection and public interest, the relevant sections on sufficient disclosure and the consequences of non-compliance.</p>
+
+    <h3 class="sub">Model Answer</h3>
+
+    <p><strong>1. Principle.</strong> A patent is a bargain. The inventor gets exclusive rights for a limited term. In return, the public gets a disclosure that enables a person skilled in the art to perform the invention. The Act does not use the word “enablement”, but section 10 contains the principle. The wider the claim, the wider must be the disclosure that supports it.</p>
+
+    <p><strong>2. Statutory requirements.</strong></p>
+    <ul class="clean">
+      <li><strong>Section 10(4)(a):</strong> the complete specification shall fully and particularly describe the invention, its operation or use and the method by which it is to be performed.</li>
+      <li><strong>Section 10(4)(b):</strong> it shall disclose the best method of performing the invention which is known to the applicant and for which he is entitled to claim protection.</li>
+      <li><strong>Section 10(4)(c) and (d):</strong> it shall end with claims defining the scope of the invention and be accompanied by an abstract.</li>
+      <li><strong>Proviso to section 10(4):</strong> where biological material cannot be described sufficiently and is not available to the public, it shall be deposited with an International Depository Authority under the Budapest Treaty. The source and geographical origin of biological material shall be disclosed.</li>
+      <li><strong>Section 10(5):</strong> claims shall relate to a single invention or a group linked by a single inventive concept, shall be clear and succinct and shall be fairly based on the matter disclosed.</li>
+      <li><strong>Rule 13</strong> prescribes Form 2, drawings references and the abstract.</li>
+    </ul>
+
+    <p><strong>3. Balance.</strong> The inventor gets protection only for what he has disclosed and claimed. The public can use the teaching for further research (section 47(3)) and can work the invention freely after the patent ends. Overbroad claims, which the description does not support, would block others without giving matching knowledge.</p>
+
+    <p><strong>4. Consequences of non-compliance.</strong></p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Provision</th><th>Consequence</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Examination</td><td>Sections 12, 14, 15</td><td>Objection; Controller may require amendment or refuse the application</td></tr>
+          <tr><td>Pre-grant opposition</td><td>Section 25(1)(g)</td><td>Refusal or amendment</td></tr>
+          <tr><td>Post-grant opposition</td><td>Section 25(2)(g) with 25(4)</td><td>Patent amended or revoked</td></tr>
+          <tr><td>Revocation</td><td>Sections 64(1)(h) and (i)</td><td>Insufficient description or best method not disclosed; claims unclear or not fairly based</td></tr>
+          <tr><td>Biological material</td><td>Sections 25(1)(j), 25(2)(j), 64(1)(p)</td><td>Non-disclosure or wrong mention of source or origin</td></tr>
+          <tr><td>Curing the defect</td><td>Sections 57 and 59</td><td>Only disclaimer, correction or explanation; no new matter can be added</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>Suggested marking:</b> principle 1; sections 10(4) and 10(5) 2; balance 1; consequences 1.
+    </div>
+  </section>
+
+  <!-- ---------- 2. Q.2 ---------- -->
+  <section class="card" id="q2">
+    <div class="card-head">
+      <div class="idx">02</div>
+      <h2>Q.2 Amendment of Application and Specification
+        <span class="full">Part A · 5 marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Sections 57 to 59</span>
+      <span class="chip">Rule 81 · Form 13</span>
+      <span class="chip">Rule 14</span>
+    </div>
+
+    <h3 class="sub">The Question in Brief</h3>
+    <p>State the provisions of the Act and Rules, and their interplay, which govern amendment at various stages of prosecution.</p>
+
+    <h3 class="sub">Model Answer</h3>
+
+    <p><strong>1. General rule.</strong> Section 57 gives the power to amend. Section 59 limits that power. Section 57(6) preserves the applicant’s right to amend to comply with the Controller’s directions.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Stage or purpose</th><th>Provision</th><th>Key point</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>After filing, before grant (voluntary)</td><td>Section 57; rule 81; Form 13</td><td>Controller may allow on such conditions as he thinks fit</td></tr>
+          <tr><td>National phase entry</td><td>Rule 20(1)</td><td>Applicant may delete claims while entering</td></tr>
+          <tr><td>Provisional and complete specification</td><td>Sections 9(3), 9(4), 17</td><td>Treat complete as provisional; cancel provisional and post-date</td></tr>
+          <tr><td>Objections in examination</td><td>Section 15</td><td>Controller may require amendment to meet objections</td></tr>
+          <tr><td>Plurality of inventions</td><td>Section 16; rule 13</td><td>Divisional application before grant</td></tr>
+          <tr><td>Anticipation or potential infringement</td><td>Sections 18 and 19</td><td>Amend claims, or insert reference to another patent</td></tr>
+          <tr><td>Change of applicant or inventor mention</td><td>Sections 20 and 28; Forms 6 and 8</td><td>Substitution of applicant; mention of inventor before grant</td></tr>
+          <tr><td>Opposition</td><td>Sections 25(1), 25(4)</td><td>Amendment may be required before or after grant</td></tr>
+          <tr><td>After grant (voluntary)</td><td>Section 57(3) to (5); rule 81(3); Form 14</td><td>Substantive amendment is published; opposition within three months</td></tr>
+          <tr><td>Revocation proceedings in High Court</td><td>Section 58</td><td>Court may allow amendment instead of revoking</td></tr>
+          <tr><td>Clerical errors</td><td>Section 78</td><td>Correction on request or by Controller himself</td></tr>
+          <tr><td>Irregularity in procedure</td><td>Rule 137</td><td>Where no special provision exists</td></tr>
+          <tr><td>Manner of amending</td><td>Rule 14</td><td>Retyped pages, marked copy, statement of page, line and reason</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>2. Interplay (the limits).</strong></p>
+    <ul class="clean">
+      <li><strong>Section 59(1):</strong> amendment shall be only by way of disclaimer, correction or explanation, for the purpose of incorporation of actual fact. It shall not claim or describe matter not in substance disclosed earlier, and amended claims shall fall wholly within the scope of the earlier claims.</li>
+      <li><strong>Section 59(2):</strong> an amendment allowed after grant becomes part of the specification, is published and cannot be questioned except on the ground of fraud.</li>
+      <li><strong>Section 57(1) proviso:</strong> the Controller shall not decide an amendment while an infringement suit or a High Court revocation proceeding on that patent is pending.</li>
+      <li><strong>Section 57(5):</strong> amendment may include change of the priority date of a claim.</li>
+      <li><strong>Section 64(1)(o):</strong> leave to amend obtained by fraud is a ground of revocation.</li>
+    </ul>
+
+    <div class="callout">
+      <b>Suggested marking:</b> sections 57 to 59 2; other stages with sections 2; rules and forms 1.
+    </div>
+  </section>
+
+  <!-- ---------- 3. Q.3 ---------- -->
+  <section class="card" id="q3">
+    <div class="card-head">
+      <div class="idx">03</div>
+      <h2>Q.3 Closest Prior Art and Novelty
+        <span class="full">Part A · 5 marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Section 2(1)(l)</span>
+      <span class="chip">Section 13</span>
+      <span class="chip">Documents D1 to D4</span>
+    </div>
+
+    <h3 class="sub">The Question in Brief</h3>
+    <p>Claims to an ointment (ingredient X and additive Y, with added limits in claims 2 to 4) are to be assessed against documents D1 to D4.</p>
+
+    <h3 class="sub">Model Answer</h3>
+
+    <p><strong>1. Law.</strong> Under section 2(1)(l) a “new invention” is one not anticipated by publication or use anywhere in the world before the filing of the complete specification; the search for anticipation is made under section 13. A single document must disclose all features of the claim. Documents cannot be combined (no mosaicing) for novelty. A specific disclosure takes away the novelty of a generic claim (Manual, 09.03.02).</p>
+
+    <p><strong>2. Assumptions.</strong> D1 to D4 were published before the priority date. “Consisting of” is read in the sense of “comprising” (see note below). The ranges in claim 4 are not given in the question; it is assumed that D2’s values fall within them.</p>
+
+    <p><strong>3. Feature comparison.</strong></p>
+    <div class="tbl-wrap">
+      <table style="min-width:640px">
+        <thead>
+          <tr><th>Feature</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ointment with X and Y</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>X in microcapsules</td><td>No (liposome)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Y between 1% and 10%</td><td>Yes (6%)</td><td>Yes (7%)</td><td>Yes (5%)</td><td>No (0.8%)</td></tr>
+          <tr><td>X between 30% and 50%</td><td>Yes (35%)</td><td>Yes (40%)</td><td>No (28%)</td><td>Yes (45%)</td></tr>
+          <tr><td>Base surfactant</td><td>25%</td><td>30%</td><td>32%</td><td>35%</td></tr>
+          <tr><td>Moisturizer from F, G, H</td><td>26% (F)</td><td>22% (F, G, H)</td><td>24% (H)</td><td>23% (F+G)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>4. Novelty assessment.</strong></p>
+    <div class="tbl-wrap">
+      <table style="min-width:560px">
+        <thead>
+          <tr><th>Claim</th><th>Anticipated by</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>D1, D2, D3, D4</td><td>Not novel</td></tr>
+          <tr><td>2 (claim 1 + microcapsules + Y 1-10%)</td><td>D2, D3</td><td>Not novel</td></tr>
+          <tr><td>3 (claim 2 + X 30-50%)</td><td>D2 only</td><td>Not novel</td></tr>
+          <tr><td>4 (claim 3 + surfactant + moisturizer)</td><td>D2 only (subject to the ranges)</td><td>Not novel on the above assumption</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>5. Closest prior art: D2.</strong> It is the only document that discloses the ointment with X in microcapsules, X and Y within the claimed ranges, the base surfactant and a moisturizer selected from F, G and H.</p>
+
+    <p><strong>6. Advice.</strong> If the claimed ranges of surfactant or moisturizer exclude D2’s values (30% and 22%), claim 4 becomes novel. It must then be tested for inventive step (section 2(1)(ja)) with D2 as the starting point, and against section 3(e) (mere admixture); synergistic effect should be shown by data.</p>
+
+    <div class="callout gold">
+      <b>Drafting note:</b> “Consisting of” is a closed expression. Read strictly, an ointment containing further ingredients would not anticipate “consisting of X + Y”, and claim 4 could not then add further ingredients to claim 1. The claim should use “comprising”. A candidate who points this out deserves credit.
+    </div>
+
+    <div class="callout">
+      <b>Suggested marking:</b> test of novelty 1; feature comparison 1; claim-wise result 2; closest prior art 1.
+    </div>
+  </section>
+
+  <!-- ---------- 4. Q.4 ---------- -->
+  <section class="card" id="q4">
+    <div class="card-head">
+      <div class="idx">04</div>
+      <h2>Q.4 Balance Between Incentive and Public Interest: Working of Patents
+        <span class="full">Part A · 5 marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Section 83</span>
+      <span class="chip">Sections 84, 92, 92A</span>
+      <span class="chip">Form 27</span>
+    </div>
+
+    <h3 class="sub">The Question in Brief</h3>
+    <p>Critically analyse how Indian patent law balances rewarding innovation and protecting society through provisions on working of patents and operational exceptions.</p>
+
+    <h3 class="sub">Model Answer</h3>
+
+    <p><strong>1. Incentive.</strong> Section 48 gives the patentee the exclusive right to prevent others from making, using, offering for sale, selling or importing the patented product, or product obtained by the patented process. Section 53 gives a term of 20 years.</p>
+
+    <p><strong>2. Duty to work.</strong> Section 83 states that patents are granted to encourage inventions and to secure that they are worked in India on a commercial scale, and not merely to enable a monopoly of importation. They should not impede public health and should make inventions available at reasonably affordable prices.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Mechanism</th><th>Provision</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Working statement</td><td>Section 146; rule 131; Form 27; penalty under section 122</td><td>Information on working, once for every three financial years</td></tr>
+          <tr><td>Compulsory licence</td><td>Section 84; rules 96 to 102; Form 17</td><td>After three years: public requirements not met, price not reasonably affordable, or not worked in India</td></tr>
+          <tr><td>Licence in emergency</td><td>Section 92</td><td>National emergency, extreme urgency or public non-commercial use</td></tr>
+          <tr><td>Export of medicines</td><td>Section 92A</td><td>For countries lacking manufacturing capacity</td></tr>
+          <tr><td>Revocation for non-working</td><td>Section 85</td><td>Two years after first compulsory licence</td></tr>
+          <tr><td>Revocation in public interest</td><td>Section 66</td><td>Patent or its use mischievous or prejudicial to public</td></tr>
+          <tr><td>Government use and acquisition</td><td>Sections 99 to 103</td><td>Use for Government purposes; acquisition for public purpose</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>3. Operational exceptions.</strong></p>
+    <ul class="clean">
+      <li><strong>Section 47:</strong> Government use or import for its own purposes; use for experiment, research or teaching; import of medicines for government or notified hospitals and dispensaries.</li>
+      <li><strong>Section 49:</strong> use on foreign vessels, aircraft or vehicles temporarily or accidentally in India.</li>
+      <li><strong>Section 107A(a):</strong> acts solely for developing and submitting information required under any law (Bolar exemption).</li>
+      <li><strong>Section 107A(b):</strong> import from a person duly authorised under the law to produce and sell (parallel import).</li>
+    </ul>
+
+    <p><strong>4. Critical analysis.</strong> The scheme is strong on paper and consistent with TRIPS flexibilities. In practice, compulsory licensing has been used very rarely (<em>Natco v. Bayer</em>, 2012, is the leading example). An applicant must usually wait three years and first try for a voluntary licence. Filing Form 27 once in three years reduces the burden on patentees but also gives the public less frequent information. The balance therefore depends on timely filing, scrutiny and use of these provisions.</p>
+
+    <div class="callout">
+      <b>Suggested marking:</b> section 83 1; working and licensing 2; exceptions 1; critical view 1.
+    </div>
+  </section>
+
+  <!-- ---------- 5. Q.5 ---------- -->
+  <section class="card" id="q5">
+    <div class="card-head">
+      <div class="idx">05</div>
+      <h2>Q.5 Marking of Articles under the Designs Act, 2000
+        <span class="full">Part A · 5 marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Section 15</span>
+      <span class="chip">Rule 26 · Designs Rules</span>
+      <span class="chip">Section 15(2)</span>
+    </div>
+
+    <h3 class="sub">The Question in Brief</h3>
+    <p>(a) Requirements before delivery on sale; (b) when they are dispensed with; (c) consequences of failure.</p>
+
+    <h3 class="sub">Model Answer</h3>
+
+    <p><strong>(a) Requirements (2 marks).</strong> Under section 15(1) of the Designs Act, before delivery on sale of any article to which the registered design has been applied, the proprietor shall:</p>
+    <ul class="clean">
+      <li>if not already furnished with the application, furnish to the Controller the prescribed number of exact representations or specimens (section 15(1)(a)); and</li>
+      <li>cause each such article to be marked with the prescribed mark or words showing that the design is registered (section 15(1)(b)).</li>
+    </ul>
+    <p>Under rule 26 of the Designs Rules, the article is marked “REGISTERED”, “REGD.” or “RD”, along with the number appearing on the certificate of registration (the rule gives a narrow exception regarding the number). Ms. Riya should mark each earring. Where this is not practicable on the piece itself, it is prudent to mark the card or package also.</p>
+
+    <p><strong>(b) Dispensation (1 mark).</strong> Rule 26 dispenses with the requirement for textile goods with printed or woven designs (other than handkerchiefs) and for articles made of charcoal dust which are brittle and not sold singly. Section 15(2) also allows the Central Government, on representation by a trade or industry, to dispense with or modify the requirement for a class of articles.</p>
+
+    <p><strong>(c) Consequences (2 marks).</strong></p>
+    <ul class="clean">
+      <li><strong>Failure to furnish representations:</strong> the Controller may, after notice, erase the name of the proprietor from the register and copyright in the design ceases.</li>
+      <li><strong>Failure to mark:</strong> the proprietor cannot recover any penalty or damages for infringement, unless he shows that he took all proper steps to ensure marking, or that the infringement took place after the infringer knew or had received notice of the copyright in the design.</li>
+    </ul>
+  </section>
+
+  <!-- ---------- 6. Q.6 ---------- -->
+  <section class="card" id="q6">
+    <div class="card-head">
+      <div class="idx">06</div>
+      <h2>Q.6 Saving a Patent Attacked on the Patentee’s Own Earlier Patents
+        <span class="full">Part A · 5 marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Sections 54 to 56</span>
+      <span class="chip">Patent of addition</span>
+      <span class="chip">Form 1 · Form 2 · Form 30</span>
+    </div>
+
+    <h3 class="sub">The Question in Brief</h3>
+    <p>Feastables’ patent on mabnitib was revoked in post-grant opposition as obvious over D1 and D2, which are Feastables’ own earlier patents. What provisions could have saved it?</p>
+
+    <h3 class="sub">Model Answer</h3>
+
+    <p><strong>1. Answer: Patent of addition (sections 54 to 56).</strong></p>
+    <ul class="clean">
+      <li><strong>Section 54(1):</strong> an improvement in, or modification of, a main invention may be protected by a patent of addition if the applicant is also the applicant or patentee for the main invention.</li>
+      <li><strong>Section 56(1):</strong> a patent of addition shall not be refused, revoked or invalidated on the ground only that it lacks inventive step having regard to publication or use of the main invention, or of an improvement or modification of it described in another patent of addition. So D1 (main patent) and D2 (its addition) could not have been used to show obviousness.</li>
+      <li><strong>Section 54(2):</strong> where the improvement is already the subject of an independent patent and the same patentee holds the main patent, the Controller may, on the patentee’s request, revoke that patent and grant a patent of addition bearing the same date. Feastables could have used this before the mabnitib patent was revoked.</li>
+    </ul>
+
+    <p><strong>2. Conditions.</strong> (i) mabnitib must be an improvement or modification of the invention of D1 (or D2); (ii) same applicant or patentee; (iii) its filing date is not earlier than that of the main patent (section 54(3)); (iv) it is granted not before the main patent (section 54(4)); (v) the main patent is in force. If D2 is a separate patent not linked to D1 as an addition, section 56(1) does not by itself remove D2 from the attack.</p>
+
+    <p><strong>3. Rules and forms.</strong> At filing, mention in Form 1 that a patent of addition is sought; under rule 13 the complete specification (Form 2) shall refer to the number of the main patent or application and state that the invention is an improvement or modification. A request under section 54(2) may be made in Form 30, as no special form is prescribed.</p>
+
+    <p><strong>4. Effect.</strong> Under section 55, the term runs with the unexpired term of the main patent and no separate renewal fee is payable. Section 56(2): the main specification can still be considered for novelty.</p>
+
+    <p><strong>5.</strong> Amendment under sections 57 and 59 could only narrow or explain the claims. It would help only if a narrower claim had its own inventive step.</p>
+
+    <div class="callout">
+      <b>Suggested marking:</b> identifying patent of addition and section 56 2; section 54(2) 1; conditions 1; rules and effect 1.
+    </div>
+  </section>
+
+  <!-- ---------- 7. Q.7 ---------- -->
+  <section class="card" id="q7">
+    <div class="card-head">
+      <div class="idx">07</div>
+      <h2>Q.7 Industrial Design Protection
+        <span class="full">Part A · 5 marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Designs Act, 2000</span>
+      <span class="chip">Section 2(d)</span>
+      <span class="chip">Copyright interface</span>
+    </div>
+
+    <h3 class="sub">The Question in Brief</h3>
+    <p>Scope and objectives; criteria of registrability; functional and aesthetic elements; interface with copyright.</p>
+
+    <h3 class="sub">Model Answer</h3>
+
+    <p><strong>1. Scope and objectives.</strong> The Designs Act, 2000 protects the visual appearance of articles. It aims to reward original designs, promote industrial creativity and prevent copying. Section 2(d) defines “design” as features of shape, configuration, pattern, ornament or composition of lines or colours applied to an article (section 2(a)) by any industrial process, which in the finished article appeal to and are judged solely by the eye.</p>
+
+    <p><strong>2. Registrability (sections 4 and 5).</strong> The design must be new or original; not disclosed to the public anywhere before the filing or priority date; significantly distinguishable from known designs or their combinations; free of scandalous or obscene matter; and not contrary to public order or morality.</p>
+
+    <p><strong>3. Functional and aesthetic elements.</strong> Only eye appeal is protected. Section 2(d) excludes any mode or principle of construction and anything which is in substance a mere mechanical device. A shape dictated solely by function belongs, if at all, to patent law. A useful article may still be registered for its non-functional visual features.</p>
+
+    <p><strong>4. Term and enforcement.</strong> Copyright in a registered design lasts 10 years, extendable by 5 years (section 11). Piracy is actionable under section 22; cancellation lies under section 19.</p>
+
+    <p><strong>5. Interface with copyright.</strong> Section 2(d) excludes artistic works under the Copyright Act, 1957. Under section 15(1) of the Copyright Act, copyright does not subsist in a design registered under the Designs Act. Under section 15(2), copyright in a design capable of registration but not registered ceases once an article bearing it has been reproduced more than 50 times by an industrial process. In <em>Cryogas Equipment v. Inox India</em> (Supreme Court, 2025) the Court applied a two-step approach: first, whether the work is purely an artistic work or a design derived from it for industrial application; second, if it does not enjoy copyright, whether functional utility or visual appeal dominates.</p>
+
+    <div class="callout">
+      <b>Suggested marking:</b> scope 1; criteria 1.5; functional and aesthetic 1; copyright interface 1.5.
+    </div>
+  </section>
+
+  <!-- ---------- 8. Q.8 ---------- -->
+  <section class="card" id="q8">
+    <div class="card-head">
+      <div class="idx">08</div>
+      <h2>Q.8 Japanese Application and Later Filing in India
+        <span class="full">Part A · 5 marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Sections 133 to 139</span>
+      <span class="chip">PCT · Rule 20(4)(i)</span>
+      <span class="chip">Section 31</span>
+    </div>
+
+    <h3 class="sub">The Question in Brief</h3>
+    <p>JPO filing 01.01.2025, publication 06.06.2025, display at a techno-fair in India 03.07.2025. Advise on filing in India.</p>
+
+    <h3 class="sub">Model Answer</h3>
+
+    <p><strong>1. Challenge.</strong> An ordinary Indian application filed now would not be novel, because the invention was published on 06.06.2025 and displayed on 03.07.2025 (sections 13, 25(1)(b), 25(1)(d), 64(1)(e)).</p>
+
+    <p><strong>2. Remedy A: convention application (sections 133 to 139).</strong> Japan is a convention country. File in India within 12 months of the Japanese filing, that is, by <strong>01.01.2026</strong> (section 135(1)). The priority date becomes 01.01.2025, so the later publication and display do not anticipate (section 11).</p>
+
+    <p><strong>3. Remedy B: PCT route.</strong> File an international application claiming the Japanese priority within the same 12 months and enter the Indian national phase within 31 months of the priority date, that is, by <strong>01.08.2027</strong> (rule 20(4)(i)).</p>
+
+    <p><strong>4. Documents and steps for Remedy A.</strong> Form 1; complete specification in Form 2 (section 135(1); no provisional); details of the basic application; Form 3 (section 8; rule 12); Form 5 (rule 13(6)); proof of right; Form 26 for the patent agent; Indian address for service (rule 5); certified priority document with verified English translation within three months when the Controller requires (section 138; rule 121). File request for examination in Form 18 within 31 months of priority (rule 24B). Term is 20 years from the Indian filing date.</p>
+
+    <p><strong>5. Exhibition grace period.</strong> Section 31 helps only where the exhibition is one notified by the Central Government and the application is made within 12 months of its opening (Form 31; rule 29A). It does not cure the earlier JPO publication.</p>
+
+    <p><strong>6. Advice.</strong> File the convention or PCT application before 01.01.2026. If that date has been missed and no PCT application was filed, priority is lost and valid protection in India is generally not available for the same disclosed invention. Only a new, inventive improvement not yet disclosed can be filed. (Seen from 23.12.2026, the 12-month period has expired.)</p>
+
+    <div class="callout">
+      <b>Suggested marking:</b> novelty problem 1; convention and date 2; documents 1; section 31 and advice 1.
+    </div>
+  </section>
+
+  <!-- ---------- 9. Q.9 ---------- -->
+  <section class="card" id="q9">
+    <div class="card-head">
+      <div class="idx">09</div>
+      <h2>Q.9 Mention of Inventor under Section 28
+        <span class="full">Part B · 10 marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Section 28</span>
+      <span class="chip">Rules 66 to 70</span>
+      <span class="chip">Form 8 · Form 8A</span>
+    </div>
+
+    <h3 class="sub">The Question in Brief</h3>
+    <p>Green Matrix Labs (small entity) named Dr. Meera as sole inventor. Three later scenarios concern Mr. Raj and Dr. Nina. Explain procedure and fee.</p>
+
+    <h3 class="sub">Model Answer</h3>
+
+    <p><strong>Common law.</strong> Section 28(1): the Controller shall mention a person as inventor if satisfied that he is the inventor of the invention or of a substantial part of it, and that the application is a direct consequence of his being the inventor. Such mention does not confer or take away any right in the patent. Section 28(4): a request or claim under section 28(2) or (3) must be made before grant. The dates 15.08.2024 and 05.09.2024 satisfy this if the patent was not yet granted.</p>
+
+    <h3 class="sub">Scenario 1: Joint Request to Add Mr. Raj</h3>
+    <ul class="clean">
+      <li><strong>Provision:</strong> section 28(2); rule 66; Form 8.</li>
+      <li><strong>Who may apply:</strong> where the alleged inventor is not an applicant, the applicant and that person jointly. This is correctly done.</li>
+      <li><strong>Contents:</strong> particulars of the application, Mr. Raj’s contribution (the key algorithm) and his signature along with the applicant’s.</li>
+      <li><strong>Procedure:</strong> the Controller, on being satisfied under section 28(1), mentions Mr. Raj as co-inventor (rule 70).</li>
+      <li><strong>Fee:</strong> nil for a request under section 28(2) (First Schedule).</li>
+    </ul>
+
+    <h3 class="sub">Scenario 2: Independent Claim by Dr. Nina</h3>
+    <ul class="clean">
+      <li><strong>Provision:</strong> section 28(3); rule 67; Form 8 with a statement setting out the circumstances of the claim. The applicant’s support is not required.</li>
+      <li><strong>Fee:</strong> Rs. 800 by e-filing (Rs. 880 physical) for a natural person. The applicant’s small entity status does not decide her fee.</li>
+      <li><strong>Procedure:</strong> the Controller sends copies to the applicant and other interested persons and gives notice (section 28(6); rule 67). Under rule 69, the procedure in rules 55A and 57 to 63 applies, without the Opposition Board: written statement, reply within two months, evidence in reply within one month, hearing on at least ten days’ notice and decision.</li>
+      <li><strong>Test:</strong> she must prove she invented a substantial part. Mere consultancy, or work not used in the claimed invention, is not enough.</li>
+    </ul>
+
+    <h3 class="sub">Scenario 3: Dr. Nina Seeks Removal of Mr. Raj</h3>
+    <ul class="clean">
+      <li><strong>Provision:</strong> section 28(7); rule 68; Form 8 with a statement of circumstances and evidence of the alleged fraud.</li>
+      <li><strong>Time:</strong> may be at any time, including after grant.</li>
+      <li><strong>Fee:</strong> Rs. 800 by e-filing (Rs. 880 physical) for a natural person.</li>
+      <li><strong>Procedure:</strong> copies go to the patentee or applicant and interested persons including Mr. Raj; rule 69 procedure applies. After hearing, if satisfied, the Controller issues a certificate that Mr. Raj ought not to have been mentioned and rectifies the specification and the register. The burden of proof is on Dr. Nina.</li>
+      <li><strong>Appeal:</strong> to the High Court within three months (sections 117A(2) and (4)).</li>
+    </ul>
+
+    <div class="callout gold">
+      <b>Additional point:</b> after grant, an inventor named in the patent may obtain a certificate of inventorship in Form 8A (rule 70A; fee Rs. 900 by e-filing).
+    </div>
+
+    <div class="callout">
+      <b>Suggested marking:</b> common conditions 1; each scenario 3 (provision and form 1, fee 1, procedure 1).
+    </div>
+  </section>
+
+  <!-- ---------- 10. Q.10 ---------- -->
+  <section class="card" id="q10">
+    <div class="card-head">
+      <div class="idx">10</div>
+      <h2>Q.10 Non-Patent-Specific Instruments Affecting the Patents Act
+        <span class="full">Part B · 10 marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">TRIPS Agreement, 1994</span>
+      <span class="chip">Doha Declaration, 2001</span>
+      <span class="chip">At least five instruments</span>
+    </div>
+
+    <h3 class="sub">The Question in Brief</h3>
+    <p>Discuss at least five such international agreements, treaties and domestic laws and their relevance.</p>
+
+    <h3 class="sub">Model Answer</h3>
+
+    <p>The Patents Act works together with other laws and treaties. Important ones are:</p>
+
+    <p><strong>1. TRIPS Agreement, 1994 (with the Doha Declaration, 2001).</strong> Sets minimum standards: patents in all fields of technology, 20-year term, burden of proof for process patents. It also permits flexibilities.</p>
+
+    <div class="callout gold">
+      <b>Note:</b> The supplied excerpt of the key ends at this point; the remaining instruments of Q.10 are not included in the source text.
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Patent Agent Examination 2026 · Paper II: Model Answer Key (unofficial) · Law stated as on 23.12.2026 · Not issued or approved by the Patent Office.</p>
+  <p><a href="#manual">Back to top ↑</a></p>
+</footer>
+
+<script>
+/* Lightweight scroll-spy: highlights the nav link of the section in view */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.topnav a'));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      links.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+      });
+    });
+  }, { rootMargin: '-72px 0px -65% 0px', threshold: 0 });
+
+  sections.forEach(function (sec) { observer.observe(sec); });
+})();
+</script>
+</body>
+</html>
