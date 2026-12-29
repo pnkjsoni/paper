@@ -114,7 +114,7 @@ body{
 /* ================= QUICK STATS ================= */
 .stats{
   max-width:1080px;
-  margin:-26px auto 0;
+  margin:24px auto 0;   /* fixed: was -26px auto 0, which caused overlap with sticky nav */
   padding:0 22px;
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -380,6 +380,7 @@ footer a:hover{text-decoration:underline}
 <!-- ============ STICKY NAV ============ -->
 <nav class="topnav" aria-label="Section navigation">
   <div class="topnav-inner">
+    <a href="#comparison">Master Table</a>
     <a href="#kapila">KAPILA</a>
     <a href="#nipam">NIPAM</a>
     <a href="#pct">NIPAM on PCT</a>
@@ -413,6 +414,126 @@ footer a:hover{text-decoration:underline}
 
 <!-- ============ MAIN CONTENT ============ -->
 <div class="wrap">
+
+  <!-- ---------- 0. MASTER COMPARISON & ONE-LINE REVISION ---------- -->
+  <section class="card" id="comparison">
+    <div class="card-head">
+      <div class="idx">00</div>
+      <h2>Master Comparison &amp; One-Line Revision
+        <span class="full">Quick reference table for all initiatives covered on this page</span>
+      </h2>
+    </div>
+
+    <h3 class="sub">Master Comparison Table</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Initiative</th>
+            <th>Full form / Meaning</th>
+            <th>Main purpose</th>
+            <th>Associated body</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>KAPILA</strong></td>
+            <td>Kalam Awareness on IP Literacy and Awareness</td>
+            <td>Financial and institutional support to promote IP awareness and filings in educational institutions</td>
+            <td>Ministry of Education / MIC and AICTE</td>
+          </tr>
+          <tr>
+            <td><strong>NIPAM</strong></td>
+            <td>National Intellectual Property Awareness Mission</td>
+            <td>IPR awareness and basic training for students and faculty</td>
+            <td>CGPDTM / Indian IP Office</td>
+          </tr>
+          <tr>
+            <td><strong>NIPAM on PCT</strong></td>
+            <td>NIPAM programme focused on Patent Cooperation Treaty</td>
+            <td>Practical awareness of international patent filing through PCT</td>
+            <td>WIPO and CGPDTM, with AICTE cooperation</td>
+          </tr>
+          <tr>
+            <td><strong>National IPR Policy 2016</strong></td>
+            <td>National Intellectual Property Rights Policy</td>
+            <td>Overall national framework for IPR development and administration</td>
+            <td>DPIIT</td>
+          </tr>
+          <tr>
+            <td><strong>CIPAM</strong></td>
+            <td>Cell for IPR Promotion and Management</td>
+            <td>Promote, coordinate and manage IPR awareness and enforcement-related initiatives</td>
+            <td>DPIIT</td>
+          </tr>
+          <tr>
+            <td><strong>TISC</strong></td>
+            <td>Technology and Innovation Support Centre</td>
+            <td>Provide access to technology information, patent databases and IP-related support</td>
+            <td>WIPO; in India, CIPAM is National Focal Point</td>
+          </tr>
+          <tr>
+            <td><strong>SPRIHA</strong></td>
+            <td>Scheme for Pedagogy and Research in IPRs for Holistic Education and Academia</td>
+            <td>Promote IPR teaching and research through IPR Chairs</td>
+            <td>DPIIT</td>
+          </tr>
+          <tr>
+            <td><strong>CIPIE</strong></td>
+            <td>Centre for Intellectual Property &amp; Innovation Exchange</td>
+            <td>Connect IP protection with technology transfer and commercialization</td>
+            <td>MeitY ecosystem; evolved from IP Cell initiatives at C-DAC</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Remember Each Initiative in One Sentence</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Initiative</th>
+            <th>One-line memory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>KAPILA</strong></td>
+            <td>Support institutions in IP literacy and IP filings.</td>
+          </tr>
+          <tr>
+            <td><strong>NIPAM</strong></td>
+            <td>Make students and faculty aware of IPR.</td>
+          </tr>
+          <tr>
+            <td><strong>NIPAM on PCT</strong></td>
+            <td>Teach international patent filing through PCT.</td>
+          </tr>
+          <tr>
+            <td><strong>National IPR Policy</strong></td>
+            <td>Provide India's overall roadmap for IPR development.</td>
+          </tr>
+          <tr>
+            <td><strong>CIPAM</strong></td>
+            <td>Promote and coordinate IPR activities.</td>
+          </tr>
+          <tr>
+            <td><strong>TISC</strong></td>
+            <td>Provide technology and patent information support.</td>
+          </tr>
+          <tr>
+            <td><strong>SPRIHA</strong></td>
+            <td>Establish IPR Chairs for academic teaching and research.</td>
+          </tr>
+          <tr>
+            <td><strong>CIPIE</strong></td>
+            <td>Convert patents and research into commercial products.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <!-- ---------- 1. KAPILA ---------- -->
   <section class="card" id="kapila">
