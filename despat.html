@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patents Act, 1970 vs Designs Act, 2000 — Exam Notes</title>
+<style>
+:root{
+  --navy:#0b2545;
+  --navy-2:#13315c;
+  --teal:#0d7377;
+  --teal-2:#14a3a0;
+  --gold:#c9a227;
+  --ink:#16212b;
+  --muted:#5a6b78;
+  --line:#dfe6ea;
+  --bg:#f4f6f7;
+  --card:#ffffff;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ================= HERO ================= */
+.hero{
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(20,163,160,.35), transparent 62%),
+    linear-gradient(135deg,#0b2545 0%,#10314f 48%,#0d7377 130%);
+  color:#fff;
+  padding:46px 22px 40px;
+}
+.hero-inner{max-width:1080px;margin:0 auto}
+.hero .eyebrow{
+  display:inline-block;
+  font-size:.7rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#9ee7e4;
+  border:1px solid rgba(158,231,228,.4);
+  border-radius:999px;
+  padding:4px 13px;
+  margin-bottom:14px;
+}
+.hero h1{
+  margin:0 0 10px;
+  font-size:clamp(1.5rem,3.6vw,2.35rem);
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.hero p.lead{
+  margin:0;
+  max-width:760px;
+  color:#cfe3ee;
+  font-size:1rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{
+  font:inherit;
+  font-size:.84rem;
+  padding:9px 18px;
+  border-radius:9px;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  transition:background .18s ease, transform .18s ease;
+}
+.btn:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:.8rem;color:#a9c8d8}
+.hero-meta span b{color:#fff;font-weight:650}
+
+/* ================= STICKY NAV ================= */
+.topnav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topnav-inner{
+  max-width:1080px;
+  margin:0 auto;
+  display:flex;
+  gap:4px;
+  overflow-x:auto;
+  padding:0 12px;
+  scrollbar-width:thin;
+}
+.topnav a{
+  flex:0 0 auto;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:.8rem;
+  font-weight:600;
+  padding:13px 12px;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  transition:color .16s ease, border-color .16s ease;
+}
+.topnav a:hover{color:var(--teal)}
+.topnav a.active{color:var(--navy);border-bottom-color:var(--teal)}
+
+/* ================= QUICK STATS ================= */
+.stats{
+  max-width:1080px;
+  margin:24px auto 0;   /* fixed: positive margin so cards sit below sticky nav */
+  padding:0 22px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  position:relative;
+  z-index:5;
+}
+.stat{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 16px 15px;
+  box-shadow:0 8px 22px rgba(11,37,69,.08);
+}
+.stat .num{
+  font-size:1.4rem;
+  font-weight:750;
+  color:var(--teal);
+  line-height:1.2;
+  letter-spacing:-.01em;
+}
+.stat .lbl{
+  font-size:.74rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:4px;
+  font-weight:600;
+}
+
+/* ================= MAIN ================= */
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 70px}
+
+section.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 28px 28px;
+  margin-bottom:22px;
+  box-shadow:0 2px 10px rgba(11,37,69,.045);
+}
+.card-head{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding-bottom:14px;
+  margin-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.idx{
+  flex:0 0 auto;
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:10px;
+  background:linear-gradient(140deg,var(--navy),var(--teal));
+  color:#fff;
+  font-weight:750;
+  font-size:.92rem;
+}
+.card-head h2{
+  margin:0;
+  font-size:1.14rem;
+  line-height:1.4;
+  font-weight:680;
+  letter-spacing:-.005em;
+}
+.card-head .full{
+  display:block;
+  margin-top:3px;
+  font-size:.78rem;
+  font-weight:500;
+  color:var(--muted);
+  letter-spacing:.01em;
+}
+
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+strong{font-weight:650}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+ul.clean{list-style:none;padding-left:0}
+ul.clean li{
+  position:relative;
+  padding-left:22px;
+  margin:7px 0;
+}
+ul.clean li::before{
+  content:"";
+  position:absolute;
+  left:2px;top:.62em;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--teal-2);
+}
+
+h3.sub{
+  font-size:.74rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--teal);
+  font-weight:750;
+  margin:20px 0 9px;
+}
+h3.sub:first-of-type{margin-top:14px}
+
+/* ================= TABLES ================= */
+.tbl-wrap{overflow-x:auto;margin:12px 0 6px}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.9rem;
+  min-width:560px;
+}
+th,td{
+  border:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  background:#eef4f6;
+  color:var(--navy);
+  font-weight:680;
+  font-size:.82rem;
+  letter-spacing:.02em;
+}
+tbody tr:nth-child(even) td{background:#fafcfd}
+td:first-child{font-weight:600;color:var(--navy)}
+
+/* ================= CALLOUT ================= */
+.callout{
+  background:#f0faf9;
+  border-left:4px solid var(--teal);
+  border-radius:0 10px 10px 0;
+  padding:12px 16px;
+  font-size:.9rem;
+  margin:14px 0 0;
+}
+.callout.gold{background:#fdf8ea;border-left-color:var(--gold)}
+.callout b{color:var(--navy)}
+
+/* ================= MEMORY LINE ================= */
+.memory{
+  background:linear-gradient(135deg,#0b2545,#0d7377);
+  color:#fff;
+  border-radius:12px;
+  padding:22px 24px;
+  font-size:1.02rem;
+  line-height:1.6;
+  letter-spacing:.005em;
+}
+.memory b{color:#9ee7e4;font-weight:700}
+.memory .tag{
+  display:inline-block;
+  font-size:.68rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#9ee7e4;
+  border:1px solid rgba(158,231,228,.4);
+  border-radius:999px;
+  padding:3px 11px;
+  margin-bottom:12px;
+}
+
+/* ================= MINI CHIPS ================= */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{
+  font-size:.76rem;
+  font-weight:600;
+  color:var(--navy);
+  background:#eef4f6;
+  border:1px solid #d8e4e8;
+  border-radius:999px;
+  padding:5px 12px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 22px 50px;
+  font-size:.8rem;
+  color:var(--muted);
+  text-align:center;
+}
+footer a{color:var(--teal);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:880px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .hero{padding:34px 18px 30px}
+  .stats{grid-template-columns:1fr;padding:0 18px;margin-top:16px}
+  .wrap{padding:26px 16px 56px}
+  section.card{padding:20px 17px 22px}
+  .card-head{gap:11px}
+}
+
+/* ================= PRINT ================= */
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .topnav,.hero-actions,.stats{display:none}
+  .hero{
+    background:#fff !important;
+    color:#000;
+    padding:0 0 14px;
+    border-bottom:2px solid #000;
+  }
+  .hero h1{color:#000}
+  .hero p.lead{color:#222}
+  .hero-meta{color:#333}
+  .hero-meta span b{color:#000}
+  .hero .eyebrow{color:#000;border-color:#666}
+  .wrap{padding:16px 0 0}
+  section.card{
+    box-shadow:none;
+    border:1px solid #bbb;
+    break-inside:avoid;
+    page-break-inside:avoid;
+    margin-bottom:14px;
+  }
+  .idx{background:#333 !important;color:#fff}
+  h3.sub{color:#000}
+  .callout{background:#f6f6f6;border-left-color:#666}
+  .memory{background:#f0f0f0 !important;color:#000;border:1px solid #999}
+  .memory b{color:#000}
+  .memory .tag{color:#000;border-color:#666}
+  footer{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">IP Law · Comparative Exam Notes</span>
+    <h1>Patents Act, 1970 vs Designs Act, 2000</h1>
+    <p class="lead">A side-by-side revision sheet covering similarities, differences, key Design Act provisions, and the latest developments — including the Designs (Amendment) Bill, 2026 and the Jan Vishwas Act, 2026 changes to the Patents Act.</p>
+    <div class="hero-actions">
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <div class="hero-meta">
+      <span><b>Statutes:</b> Patents Act, 1970 · Designs Act, 2000</span>
+      <span><b>Position as on:</b> 1 January 2027</span>
+      <span><b>Nodal:</b> CGPDTM</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STICKY NAV ============ -->
+<nav class="topnav" aria-label="Section navigation">
+  <div class="topnav-inner">
+    <a href="#note">Opening Note</a>
+    <a href="#similarities">Similarities</a>
+    <a href="#differences">Differences</a>
+    <a href="#designpoints">Design Act Points</a>
+    <a href="#updates">Latest Developments</a>
+    <a href="#memory">Memory Line</a>
+  </div>
+</nav>
+
+<!-- ============ QUICK STATS ============ -->
+<div class="stats">
+  <div class="stat">
+    <div class="num">12 vs 6</div>
+    <div class="lbl">Convention priority (months)</div>
+  </div>
+  <div class="stat">
+    <div class="num">31 months</div>
+    <div class="lbl">Request for examination (Form 18)</div>
+  </div>
+  <div class="stat">
+    <div class="num">10 + 5</div>
+    <div class="lbl">Design term (years)</div>
+  </div>
+  <div class="stat">
+    <div class="num">50</div>
+    <div class="lbl">Articles before copyright ceases</div>
+  </div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div class="wrap">
+
+  <!-- ---------- 0. OPENING NOTE ---------- -->
+  <section class="card" id="note">
+    <div class="card-head">
+      <div class="idx">00</div>
+      <h2>Opening Note — Publication Timing
+        <span class="full">A refinement on the two examples</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Designs Act, s.7</span>
+      <span class="chip">Patents Act, s.11A</span>
+      <span class="chip">Form 9 — early publication</span>
+    </div>
+
+    <p><strong>Your two examples are right, with one refinement.</strong> A design is published on registration (s.7). A patent application is published ordinarily after <strong>18 months</strong> from the filing or priority date (s.11A), or earlier on request (Form 9).</p>
+
+    <div class="callout">
+      <b>Exam tip:</b> Publication <em>before</em> grant is a patent feature; publication <em>after</em> registration is a design feature. Keep the two directions straight — it is a common trap in comparison questions.
+    </div>
+  </section>
+
+  <!-- ---------- 1. SIMILARITIES ---------- -->
+  <section class="card" id="similarities">
+    <div class="card-head">
+      <div class="idx">01</div>
+      <h2>A. Similarities
+        <span class="full">Common ground between the two statutes</span>
+      </h2>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Point</th><th>Patents Act</th><th>Designs Act</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Administering authority</td><td>Controller General of Patents, Designs and Trade Marks</td><td>Same (s.3)</td></tr>
+          <tr><td>Nature of right</td><td>Statutory, territorial, by registration or grant</td><td>Same</td></tr>
+          <tr><td>Novelty</td><td>Required</td><td>Required (new or original, s.4)</td></tr>
+          <tr><td>Examination</td><td>Before grant</td><td>Before registration (s.5)</td></tr>
+          <tr><td>Convention priority</td><td>Yes (s.135)</td><td>Yes (s.44)</td></tr>
+          <tr><td>Register</td><td>Register of Patents (s.67)</td><td>Register of Designs (s.10)</td></tr>
+          <tr><td>Lapsed right</td><td>Restoration (s.60)</td><td>Restoration (s.12)</td></tr>
+          <tr><td>Assignment</td><td>In writing and registrable (s.68, 69)</td><td>In writing and registrable (s.30)</td></tr>
+          <tr><td>Challenge after grant</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Government</td><td>Binds Government</td><td>Binds Government (s.20)</td></tr>
+          <tr><td>Appeals</td><td>High Court</td><td>High Court</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ---------- 2. DIFFERENCES ---------- -->
+  <section class="card" id="differences">
+    <div class="card-head">
+      <div class="idx">02</div>
+      <h2>B. Differences
+        <span class="full">The high-yield comparison table</span>
+      </h2>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Point</th><th>Patents Act</th><th>Designs Act</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Subject matter</td><td>Invention: product or process</td><td>Shape, configuration, pattern, ornament or composition of lines or colours applied to an article (s.2(d))</td></tr>
+          <tr><td>Judged by</td><td>Technical function</td><td>Appeal to the eye</td></tr>
+          <tr><td>Test</td><td>Novelty, inventive step, industrial application</td><td>New or original, and significantly distinguishable from known designs</td></tr>
+          <tr><td>Exclusions</td><td>s.3 and s.4</td><td>s.2(d) exclusions (e.g. mechanical device, trade mark, artistic work) and s.4</td></tr>
+          <tr><td>Specification</td><td>Provisional or complete, with claims</td><td>No specification or claims; representations of the article</td></tr>
+          <tr><td>Classification</td><td>No class-wise registration</td><td>Locarno classification</td></tr>
+          <tr><td>Examination request</td><td>Required, within 31 months (Form 18)</td><td>No separate request</td></tr>
+          <tr><td>Publication</td><td>Before grant (s.11A)</td><td>After registration (s.7)</td></tr>
+          <tr><td>Opposition</td><td>Pre-grant s.25(1) and post-grant s.25(2), within 1 year of publication of grant</td><td>None</td></tr>
+          <tr><td>Removal</td><td>Revocation by High Court (s.64), or by Controller through post-grant opposition</td><td>Cancellation by Controller (s.19), any time after registration (Form 8)</td></tr>
+          <tr><td>Term</td><td>20 years from filing date</td><td>10 + 5 years (s.11)</td></tr>
+          <tr><td>Renewal</td><td>Annual, from the 3rd year</td><td>One extension (Form 3)</td></tr>
+          <tr><td>Restoration period</td><td>18 months from lapse</td><td>1 year from lapse</td></tr>
+          <tr><td>Convention priority period</td><td>12 months</td><td>6 months</td></tr>
+          <tr><td>Compulsory licence</td><td>Yes (s.84)</td><td>No</td></tr>
+          <tr><td>Working statement</td><td>Yes (Form 27)</td><td>No</td></tr>
+          <tr><td>Infringement term</td><td>“Infringement”</td><td>“Piracy” (s.22)</td></tr>
+          <tr><td>Remedy</td><td>Injunction, plus damages or account of profits (s.108)</td><td>Up to ₹25,000 per contravention (maximum ₹50,000 per design) as contract debt, <strong>or</strong> suit for damages and injunction</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout gold">
+      <b>Watch the remedy column:</b> the Designs Act gives a statutory monetary ceiling as a contract debt <em>or</em> a suit — not both in the same breath. The Patents Act has no such ceiling.
+    </div>
+  </section>
+
+  <!-- ---------- 3. DESIGN ACT POINTS ---------- -->
+  <section class="card" id="designpoints">
+    <div class="card-head">
+      <div class="idx">03</div>
+      <h2>C. Design Act Points to Memorise
+        <span class="full">Five provisions that carry most of the marks</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">s.19(1) cancellation</span>
+      <span class="chip">s.22(3) defence</span>
+      <span class="chip">s.21 exhibition</span>
+      <span class="chip">s.15 marking</span>
+      <span class="chip">Copyright Act s.15</span>
+    </div>
+
+    <h3 class="sub">s.19(1) — Cancellation Grounds</h3>
+    <ol>
+      <li>Previously registered in India.</li>
+      <li>Published in India or elsewhere before the date of registration.</li>
+      <li>Not new or original.</li>
+      <li>Not registrable under the Act.</li>
+      <li>Not a design under s.2(d).</li>
+    </ol>
+
+    <h3 class="sub">Other Key Provisions</h3>
+    <ul class="clean">
+      <li><strong>s.22(3):</strong> the s.19 grounds are also a defence in a piracy suit. The suit then goes to the High Court.</li>
+      <li><strong>s.21:</strong> display at a notified exhibition does not destroy novelty if the conditions are met and you file within <strong>6 months</strong>.</li>
+      <li><strong>s.15:</strong> the proprietor must mark articles as registered, or risk losing the right to penalty or damages.</li>
+      <li><strong>Copyright Act s.15:</strong> copyright in a registrable but unregistered design ends after more than <strong>50 articles</strong> are made industrially.</li>
+    </ul>
+
+    <div class="callout">
+      <b>Link back:</b> s.15 marking under the Designs Act pairs naturally with the Copyright Act s.15 cutoff — both are about losing a right through inaction, but one is about marking and the other about industrial reproduction.
+    </div>
+  </section>
+
+  <!-- ---------- 4. LATEST DEVELOPMENTS ---------- -->
+  <section class="card" id="updates">
+    <div class="card-head">
+      <div class="idx">04</div>
+      <h2>D. Latest Developments (as of 1 January 2027)
+        <span class="full">Bill status and recent statutory changes</span>
+      </h2>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Designs (Amendment) Bill, 2026</span>
+      <span class="chip">Introduced 28 December 2026</span>
+      <span class="chip">Not yet law</span>
+    </div>
+
+    <div class="callout gold">
+      <b>Status alert:</b> The Designs (Amendment) Bill, 2026 was introduced in the Rajya Sabha on <strong>28 December 2026</strong> and referred to the Standing Committee two days later. <strong>It is not yet law</strong>, so answer exam questions on the existing Act unless the question asks about the Bill.
+    </div>
+
+    <h3 class="sub">Designs (Amendment) Bill, 2026 — Proposals</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Topic</th><th>Proposal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Virtual designs</td><td>Covers graphical user interfaces, icons, graphic symbols, and typefaces</td></tr>
+          <tr><td>Term</td><td>5 years, extendable twice by 5 years each</td></tr>
+          <tr><td>Grace period</td><td>12 months for the applicant’s side’s own disclosures</td></tr>
+          <tr><td>Publication</td><td>Can be deferred up to 12 months from filing</td></tr>
+          <tr><td>Multiple designs</td><td>Up to 100 designs in the same class per application</td></tr>
+          <tr><td>Infringement test</td><td>“Substantial copy” replaces “fraudulent or obvious imitation”</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Patents Act — Jan Vishwas Act, 2026</h3>
+    <p>The Jan Vishwas Act, 2026 changes to the Patents Act took effect on <strong>1 June 2026</strong>. <strong>Section 119 was omitted</strong>, and <strong>s.118 was relaxed</strong> for some foreign filing licence breaches.</p>
+
+    <div class="callout">
+      <b>Answer strategy:</b> If a question asks for the “current position”, state the existing Act first, then add a sentence on the Bill or the Jan Vishwas changes as a forward-looking note. Do not apply the Bill’s proposals as if they were law.
+    </div>
+  </section>
+
+  <!-- ---------- 5. MEMORY LINE ---------- -->
+  <section class="card" id="memory">
+    <div class="card-head">
+      <div class="idx">05</div>
+      <h2>Memory Line
+        <span class="full">One sentence to recall the whole Design Act</span>
+      </h2>
+    </div>
+
+    <div class="memory">
+      <span class="tag">Recall</span><br>
+      <b>Design</b> = no claims, no opposition, no compulsory licence, publication after registration, 10 + 5 years, cancellation before the Controller.
+    </div>
+
+    <div class="callout gold" style="margin-top:16px">
+      <b>Reliability note:</b> The section-by-section points on the existing Acts come from the author’s own knowledge — check them against the bare Acts before the exam.
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Comparative exam notes · Patents Act, 1970 and Designs Act, 2000 · Position as on 1 January 2027 · For study purposes only.</p>
+  <p><a href="#note">Back to top ↑</a></p>
+</footer>
+
+<script>
+/* Lightweight scroll-spy: highlights the nav link of the section in view */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.topnav a'));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      links.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+      });
+    });
+  }, { rootMargin: '-72px 0px -65% 0px', threshold: 0 });
+
+  sections.forEach(function (sec) { observer.observe(sec); });
+})();
+</script>
+</body>
+</html>
