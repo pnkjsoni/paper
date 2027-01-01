@@ -56,12 +56,32 @@ ol.rules li{margin:5px 0}
 .card.wrong .link,.card.wrong .key{background:var(--coral-dark);color:#fff}
 .clear{flex:none;width:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:1.2rem}
 .clear:hover{border-color:var(--coral);color:var(--coral-dark)}
+/* feedback + summary table */
 .feedback{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;animation:rise .3s ease}
 .verdict{font-weight:700;font-size:1.05rem;margin:0 0 12px}
 .key-list{list-style:none;margin:0;padding:0}
 .key-list li{padding:11px 14px;border-left:4px solid var(--ok);background:var(--bg);border-radius:6px;margin-bottom:8px}
 .key-list li.miss{border-color:var(--coral-dark)}
 .key-list small{display:block;color:var(--muted);font-size:.86rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:6px;background:#fff}
+table.summary{width:100%;border-collapse:collapse;font-size:.86rem;min-width:760px}
+table.summary th,table.summary td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+table.summary thead th{background:var(--navy-soft);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+table.summary tbody tr:last-child td{border-bottom:none}
+table.summary tbody tr.bad{background:var(--coral-soft)}
+table.summary tbody tr.bad td:first-child{box-shadow:inset 4px 0 0 var(--coral-dark)}
+table.summary td.num{white-space:nowrap;font-weight:600}
+table.summary td.fee{min-width:250px}
+.mark{display:inline-block;width:18px;font-weight:700}
+.mark.yes{color:var(--ok)}
+.mark.no{color:var(--coral-dark)}
+.frow{display:flex;gap:6px;align-items:baseline;margin-bottom:3px}
+.ftag{flex:none;font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:99px;background:var(--navy-soft);color:var(--navy);white-space:nowrap}
+.ftag.p{background:var(--coral-soft);color:var(--coral-dark)}
+.sep{color:var(--muted)}
+.fnote{display:block;color:var(--muted);font-size:.77rem;margin-top:5px;line-height:1.45}
+.legend{color:var(--muted);font-size:.8rem;margin:10px 0 0}
+/* results */
 .big{font-size:clamp(2.6rem,11vw,4rem);font-weight:700;line-height:1;margin:10px 0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
 .stats div{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
@@ -75,7 +95,6 @@ ol.rules li{margin:5px 0}
   .colA .link{padding:2px 6px;font-size:.68rem}
   .colA .clear{width:30px;flex:none}
   .colA .row{min-width:0;gap:4px}
-  .colA .card{min-width:0}
   .actions .btn{flex:1 1 140px}
 }
 @media(max-width:760px){
@@ -89,7 +108,7 @@ ol.rules li{margin:5px 0}
 </head>
 <body>
 <header class="top"><div>
-  <h1>Patents — Forms, Purpose &amp; Section/Rule</h1>
+  <h1>Patents — Forms, Purpose, Section/Rule &amp; Fees</h1>
   <p>Match the Columns · Competitive examination practice</p>
 </div></header>
 
@@ -97,7 +116,7 @@ ol.rules li{margin:5px 0}
   <!-- Start screen -->
   <section id="start" class="panel">
     <p>Match each <strong>Form Number</strong> with its correct <strong>Purpose/Title</strong> and <strong>Section/Rule</strong>.<br>
-    <small>Source: Office of the Controller General of Patents, Designs &amp; Trade Marks, IP India — Patent Amendment Rules 2024 list.</small></p>
+    <small>Source: Office of the Controller General of Patents, Designs &amp; Trade Marks, IP India — list of forms (Patent Amendment Rules 2024) and fee schedule.</small></p>
     <p><small><strong>Correction applied:</strong> Form 29 — Section 11(b)(4) and rules 7(4A), 24C(5) and 26.</small></p>
     <h2>Instructions</h2>
     <ol class="rules">
@@ -106,6 +125,7 @@ ol.rules li{margin:5px 0}
       <li>To change a match, select the form again and choose another answer. Use × to clear both matches for that form.</li>
       <li>Each title and each section/rule can be used once.</li>
       <li>Submit when every form has both a title and a section/rule match.</li>
+      <li>After submitting you get an <strong>answer key with a summary table of official fees</strong> for each form.</li>
       <li><strong>Adaptive review:</strong> anything you get wrong returns in a later question until you answer it correctly.</li>
       <li>Your score counts first attempts only; a form is correct only when both its title and section/rule are correct.</li>
     </ol>
@@ -135,41 +155,158 @@ ol.rules li{margin:5px 0}
 </main>
 
 <script>
-/* ---------- Data: Form No, Title, Section/Rule ---------- */
+/* ---------- Data: Form No, Title, Section/Rule, Fee ----------
+   Fee columns: e / o  = e-filing  (natural person, startup, small entity, educational institution) / (others)
+                pe / po = physical filing (same two categories)
+---------------------------------------------------------------- */
 const FORMS = [
-  { id:"1",   form:"Form 1",   name:"Application for Grant of Patent", sec:"Sections 7, 54 and 135 and rule 20(i)" },
-  { id:"2",   form:"Form 2",   name:"Provisional / Complete Specification", sec:"Section 10; rule 13" },
-  { id:"3",   form:"Form 3",   name:"Statement and Undertaking Under Section 8", sec:"Section 8 and rule 12" },
-  { id:"4",   form:"Form 4",   name:"Request for Extension of Time or Condonation of Delay", sec:"Sections 53(2) and 142(4), rules 12(5), 13(6), 24B(6), 24C(11), 80(1A), 130 and 138" },
-  { id:"5",   form:"Form 5",   name:"Declaration as to Inventorship", sec:"Section 10(6) and rule 13(6)" },
-  { id:"6",   form:"Form 6",   name:"Claim or Request Regarding any Change in Applicant for Patent", sec:"Sections 20(1), 20(4), 20(5) and rules 34(1), 35(1) or 36(1)" },
-  { id:"7",   form:"Form 7",   name:"Notice of Opposition on Grant of a Patent", sec:"Section 25(3) and rule 55A" },
-  { id:"7A",  form:"Form 7A",  name:"Representation for Opposition to Grant of Patent", sec:"Section 25(1) and rule 55(1)" },
-  { id:"8",   form:"Form 8",   name:"Request or Claim regarding mention of Inventor as such in a Patent", sec:"Sections 28(2), 28(3) or 28(7) and rules 66, 67, 68" },
-  { id:"8A",  form:"Form 8A",  name:"Certificate of Inventorship", sec:"Rule 70A" },
-  { id:"9",   form:"Form 9",   name:"Request for Publication", sec:"Section 11A(2) and rule 24A" },
-  { id:"10",  form:"Form 10",  name:"Application for Amendment of Patent", sec:"Section 44 and rule 75" },
-  { id:"11",  form:"Form 11",  name:"Application for Direction of The Controller", sec:"Sections 51(1), 51(2) and rules 76, 77" },
-  { id:"12",  form:"Form 12",  name:"Request for Grant of Patent Under Section 26(1) and 52(2)", sec:"Sections 26(1) &amp; 52(2) and rules 63A and 79" },
-  { id:"13",  form:"Form 13",  name:"Application for Amendment of The Application for Patent / Complete Specification", sec:"Section 57 and rule 81(1)" },
-  { id:"14",  form:"Form 14",  name:"Notice of Opposition to Amendment / Restoration / Surrender", sec:"Sections 57(4), 61(1), 63(3), 78(5) and 87(2) and rules 81(3)(b), 85(1), 87(2), 98(1), 101(3) or 124" },
-  { id:"15",  form:"Form 15",  name:"Application for Restoration of Patent", sec:"Section 60 and rule 84" },
-  { id:"16",  form:"Form 16",  name:"Application for Registration of Title / Interest", sec:"Sections 69(1) or 69(2) and rules 90(1) and 90(2)" },
-  { id:"17",  form:"Form 17",  name:"Application for Compulsory Licence", sec:"Sections 84(1), 91, 92 or 92(A) and rule 96" },
-  { id:"18",  form:"Form 18",  name:"Request / Express Request for Examination of Application for Patent", sec:"Section 11B and rules 20(4)(ii) and 24B(i)(i)" },
-  { id:"19",  form:"Form 19",  name:"Application for Revocation of a Patent for Non Working", sec:"Section 85(1) and rule 96" },
-  { id:"20",  form:"Form 20",  name:"Application for Revision of Terms And Conditions of Licence", sec:"Section 88(4) and rule 100" },
-  { id:"21",  form:"Form 21",  name:"Request for Termination of Compulsory Licence", sec:"Section 94, rule 102(1)" },
-  { id:"22",  form:"Form 22",  name:"Application for Registration of Patent Agent", sec:"Rules 109(1) and 112" },
-  { id:"23",  form:"Form 23",  name:"Application for The Restoration of Name in The Register of Patent Agents", sec:"Section 130(2) and rule 117(1)" },
-  { id:"24",  form:"Form 24",  name:"Application for Review / Setting Aside Controller Decision / Order", sec:"Sections 77(1)(f), 77(1)(g) and rules 130(1) and 130(2)" },
-  { id:"25",  form:"Form 25",  name:"Request for Permission for Making Patent Application Outside India", sec:"Section 39 and rule 71(1)" },
-  { id:"26",  form:"Form 26",  name:"Authorisation of a Patent Agent / Any Person in a Matter or Proceeding Under The Act", sec:"Sections 127, 132 and rule 135" },
-  { id:"27",  form:"Form 27",  name:"Statement Regarding the Working of the Patented Invention on Commercial Scale in India", sec:"Section 146(2) and rule 131(1)" },
-  { id:"28",  form:"Form 28",  name:"To Be Submitted By Small Entity / Startup", sec:"Rules 2(fa) and 7" },
-  { id:"29",  form:"Form 29",  name:"Request For Withdrawal Of The Application For Patent", sec:"Section 11(b)(4) and rules 7(4A), 24C(5) and 26" },
-  { id:"30",  form:"Form 30",  name:"To Be Used When No Other Form Is Prescribed", sec:"Rule 8(2)" },
-  { id:"31",  form:"Form 31",  name:"Grace Period", sec:"Section 31 and rule 29A" }
+  { id:"1", form:"Form 1", name:"Application for Grant of Patent",
+    sec:"Sections 7, 54 and 135 and rule 20(i)",
+    fee:{ e:"₹1,600", o:"₹8,000", pe:"₹1,750", po:"₹8,800",
+      note:"Every multiple priority: the same amount again. Additional — extra sheet of specification beyond 30: ₹160 / ₹800 (e) · ₹180 / ₹880 (p); extra claim beyond 10: ₹320 / ₹1,600 (e) · ₹350 / ₹1,750 (p); sequence listing: ₹160 / ₹800 per page (e-filing, max ₹24,000 / ₹1,20,000; not allowed in physical filing). Section 54 applications: 50% reduction." } },
+
+  { id:"2", form:"Form 2", name:"Provisional / Complete Specification",
+    sec:"Section 10; rule 13",
+    fee:{ e:"No fee", o:"No fee", pe:"No fee", po:"No fee",
+      note:"No fee for a complete specification up to 30 pages with up to 10 claims. Additional — extra sheet beyond 30: ₹160 / ₹800 (e) · ₹180 / ₹880 (p); extra claim beyond 10: ₹320 / ₹1,600 (e) · ₹350 / ₹1,800 (p, as listed); sequence listing: ₹160 / ₹800 per page (e-filing, max ₹24,000 / ₹1,20,000; not allowed in physical filing). Section 54 specifications: 50% reduction." } },
+
+  { id:"3", form:"Form 3", name:"Statement and Undertaking Under Section 8",
+    sec:"Section 8 and rule 12",
+    fee:{ e:"No fee", o:"No fee", pe:"No fee", po:"No fee" } },
+
+  { id:"4", form:"Form 4", name:"Request for Extension of Time or Condonation of Delay",
+    sec:"Sections 53(2) and 142(4), rules 12(5), 13(6), 24B(6), 24C(11), 80(1A), 130 and 138",
+    fee:{ e:"₹480 – ₹10,000", o:"₹2,400 – ₹50,000", pe:"₹530 – ₹11,000", po:"₹2,600 – ₹55,000",
+      note:"Per month; amount depends on the provision. Secs 53(2), 142(4) &amp; rules 13(6), 80(1A), 130: ₹480 / ₹2,400 (e) · ₹530 / ₹2,600 (p). Rule 12(4) or rule 131(2): ₹2,000 / ₹10,000 · ₹2,200 / ₹11,000. Rule 24B(6): ₹1,000 / ₹4,000 · ₹1,100 / ₹4,400. Rule 24C(11): ₹2,000 / ₹10,000 · ₹2,200 / ₹11,000. Rule 138: ₹10,000 / ₹50,000 · ₹11,000 / ₹55,000." } },
+
+  { id:"5", form:"Form 5", name:"Declaration as to Inventorship",
+    sec:"Section 10(6) and rule 13(6)",
+    fee:{ e:"No fee", o:"No fee", pe:"No fee", po:"No fee" } },
+
+  { id:"6", form:"Form 6", name:"Claim or Request Regarding any Change in Applicant for Patent",
+    sec:"Sections 20(1), 20(4), 20(5) and rules 34(1), 35(1) or 36(1)",
+    fee:{ e:"₹800", o:"₹4,000", pe:"₹880", po:"₹4,400",
+      note:"Same fee for a claim under section 20(1) and for a request for direction under sections 20(4) or 20(5)." } },
+
+  { id:"7", form:"Form 7", name:"Notice of Opposition on Grant of a Patent",
+    sec:"Section 25(3) and rule 55A",
+    fee:{ e:"₹8,000", o:"₹40,000", pe:"Not allowed", po:"Not allowed",
+      note:"Physical filing of this form is not allowed." } },
+
+  { id:"7A", form:"Form 7A", name:"Representation for Opposition to Grant of Patent",
+    sec:"Section 25(1) and rule 55(1)",
+    fee:{ e:"₹4,000", o:"₹20,000", pe:"Not allowed", po:"Not allowed",
+      note:"Physical filing of this form is not allowed." } },
+
+  { id:"8", form:"Form 8", name:"Request or Claim regarding mention of Inventor as such in a Patent",
+    sec:"Sections 28(2), 28(3) or 28(7) and rules 66, 67, 68",
+    fee:{ e:"No fee / ₹800", o:"No fee / ₹4,000", pe:"No fee / ₹880", po:"No fee / ₹4,400",
+      note:"No fee under section 28(2); the amount after the slash applies to sections 28(3) or 28(7)." } },
+
+  { id:"8A", form:"Form 8A", name:"Certificate of Inventorship",
+    sec:"Rule 70A",
+    fee:{ e:"₹900", o:"Not applicable", pe:"₹1,000", po:"Not applicable",
+      note:"Single rate only — the higher “others” rate is not applicable." } },
+
+  { id:"9", form:"Form 9", name:"Request for Publication",
+    sec:"Section 11A(2) and rule 24A",
+    fee:{ e:"₹2,500", o:"₹12,500", pe:"₹2,750", po:"₹13,750" } },
+
+  { id:"10", form:"Form 10", name:"Application for Amendment of Patent",
+    sec:"Section 44 and rule 75",
+    fee:{ e:"₹2,400", o:"₹12,000", pe:"₹2,650", po:"₹13,200" } },
+
+  { id:"11", form:"Form 11", name:"Application for Direction of The Controller",
+    sec:"Sections 51(1), 51(2) and rules 76, 77",
+    fee:{ e:"₹2,400", o:"₹12,000", pe:"₹2,650", po:"₹13,200" } },
+
+  { id:"12", form:"Form 12", name:"Request for Grant of Patent Under Section 26(1) and 52(2)",
+    sec:"Sections 26(1) &amp; 52(2) and rules 63A and 79",
+    fee:{ e:"₹2,400", o:"₹12,000", pe:"₹2,650", po:"₹13,200" } },
+
+  { id:"13", form:"Form 13", name:"Application for Amendment of The Application for Patent / Complete Specification",
+    sec:"Section 57 and rule 81(1)",
+    fee:{ e:"₹800 / ₹1,600 / ₹320", o:"₹4,000 / ₹8,000 / ₹1,600", pe:"₹880 / ₹1,750 / ₹350", po:"₹4,400 / ₹8,800 / ₹1,750",
+      note:"In order: (i) before grant of patent; (ii) after grant of patent; (iii) where the amendment is for changing name, address or nationality or address for service." } },
+
+  { id:"14", form:"Form 14", name:"Notice of Opposition to Amendment / Restoration / Surrender",
+    sec:"Sections 57(4), 61(1), 63(3), 78(5) and 87(2) and rules 81(3)(b), 85(1), 87(2), 98(1), 101(3) or 124",
+    fee:{ e:"₹2,400", o:"₹12,000", pe:"₹2,650", po:"₹13,200" } },
+
+  { id:"15", form:"Form 15", name:"Application for Restoration of Patent",
+    sec:"Section 60 and rule 84",
+    fee:{ e:"₹2,400", o:"₹12,000", pe:"₹2,650", po:"₹13,200",
+      note:"Additional fee for restoration under section 61(3) and rule 86(1): ₹4,800 / ₹24,000 (e) · ₹5,300 / ₹26,400 (p)." } },
+
+  { id:"16", form:"Form 16", name:"Application for Registration of Title / Interest",
+    sec:"Sections 69(1) or 69(2) and rules 90(1) and 90(2)",
+    fee:{ e:"₹1,600", o:"₹8,000", pe:"₹1,750", po:"₹8,800",
+      note:"Payable in respect of each patent." } },
+
+  { id:"17", form:"Form 17", name:"Application for Compulsory Licence",
+    sec:"Sections 84(1), 91, 92 or 92(A) and rule 96",
+    fee:{ e:"₹2,400", o:"₹12,000", pe:"₹2,650", po:"₹13,200" } },
+
+  { id:"18", form:"Form 18", name:"Request / Express Request for Examination of Application for Patent",
+    sec:"Section 11B and rules 20(4)(ii) and 24B(i)(i)",
+    fee:{ e:"₹4,000 / ₹5,600", o:"₹20,000 / ₹28,000", pe:"₹4,400 / ₹6,150", po:"₹22,000 / ₹30,800",
+      note:"First amount: request for examination under section 11B and rule 24(1); second amount: request under rule 20(4)(ii)." } },
+
+  { id:"19", form:"Form 19", name:"Application for Revocation of a Patent for Non Working",
+    sec:"Section 85(1) and rule 96",
+    fee:{ e:"₹2,400", o:"₹12,000", pe:"₹2,650", po:"₹13,200" } },
+
+  { id:"20", form:"Form 20", name:"Application for Revision of Terms And Conditions of Licence",
+    sec:"Section 88(4) and rule 100",
+    fee:{ e:"₹2,400", o:"₹12,000", pe:"₹2,650", po:"₹13,200" } },
+
+  { id:"21", form:"Form 21", name:"Request for Termination of Compulsory Licence",
+    sec:"Section 94, rule 102(1)",
+    fee:{ e:"₹2,400", o:"₹12,000", pe:"₹2,650", po:"₹13,200" } },
+
+  { id:"22", form:"Form 22", name:"Application for Registration of Patent Agent",
+    sec:"Rules 109(1) and 112",
+    fee:{ e:"₹3,200", o:"Not applicable", pe:"₹3,500", po:"Not applicable",
+      note:"Single rate only — the higher “others” rate is not applicable." } },
+
+  { id:"23", form:"Form 23", name:"Application for The Restoration of Name in The Register of Patent Agents",
+    sec:"Section 130(2) and rule 117(1)",
+    fee:{ e:"₹1,600 + continuation fee", o:"Not applicable", pe:"₹1,750 + continuation fee", po:"Not applicable",
+      note:"Plus continuation fee under entry 36 (₹800 e-filing / ₹880 physical for every year)." } },
+
+  { id:"24", form:"Form 24", name:"Application for Review / Setting Aside Controller Decision / Order",
+    sec:"Sections 77(1)(f), 77(1)(g) and rules 130(1) and 130(2)",
+    fee:{ e:"₹1,600", o:"₹8,000", pe:"₹1,750", po:"₹8,800" } },
+
+  { id:"25", form:"Form 25", name:"Request for Permission for Making Patent Application Outside India",
+    sec:"Section 39 and rule 71(1)",
+    fee:{ e:"₹1,600", o:"₹8,000", pe:"₹1,750", po:"₹8,800" } },
+
+  { id:"26", form:"Form 26", name:"Authorisation of a Patent Agent / Any Person in a Matter or Proceeding Under The Act",
+    sec:"Sections 127, 132 and rule 135",
+    fee:{ e:"No fee", o:"No fee", pe:"No fee", po:"No fee" } },
+
+  { id:"27", form:"Form 27", name:"Statement Regarding the Working of the Patented Invention on Commercial Scale in India",
+    sec:"Section 146(2) and rule 131(1)",
+    fee:{ e:"No fee", o:"No fee", pe:"No fee", po:"No fee" } },
+
+  { id:"28", form:"Form 28", name:"To Be Submitted By Small Entity / Startup",
+    sec:"Rules 2(fa) and 7",
+    fee:{ e:"No fee", o:"No fee", pe:"No fee", po:"No fee" } },
+
+  { id:"29", form:"Form 29", name:"Request For Withdrawal Of The Application For Patent",
+    sec:"Section 11(b)(4) and rules 7(4A), 24C(5) and 26",
+    fee:{ e:"No fee", o:"No fee", pe:"No fee", po:"No fee",
+      note:"Fee paid for the request for examination / expedited examination is refundable at 90% under rule 7(4A)." } },
+
+  { id:"30", form:"Form 30", name:"To Be Used When No Other Form Is Prescribed",
+    sec:"Rule 8(2)",
+    fee:{ e:"As applicable", o:"As applicable", pe:"As applicable", po:"As applicable",
+      note:"Miscellaneous form under rule 8(2) — the fee applicable to the proceeding concerned applies; no separate fee for the form itself." } },
+
+  { id:"31", form:"Form 31", name:"Grace Period",
+    sec:"Section 31 and rule 29A",
+    fee:{ e:"₹500", o:"₹2,500", pe:"₹550", po:"₹2,750" } }
 ];
 
 const ROUND_SIZE = 9;
@@ -220,6 +357,22 @@ function updateStatus(){
   $('score').textContent = `Score ${S.score} / ${S.total}`;
   $('progress').setAttribute('aria-valuenow', pct);
   $('progress').firstElementChild.style.width = pct + '%';
+}
+
+/* ---------- Fee rendering ---------- */
+function feeCell(g){
+  const f = g.fee || {};
+  const parts = [];
+  if (f.e || f.o) {
+    parts.push(`<div class="frow"><span class="ftag">e-file</span>
+      <span><b>${f.e || '—'}</b><span class="sep"> / </span>${f.o || '—'}</span></div>`);
+  }
+  if (f.pe || f.po) {
+    parts.push(`<div class="frow"><span class="ftag p">physical</span>
+      <span><b>${f.pe || '—'}</b><span class="sep"> / </span>${f.po || '—'}</span></div>`);
+  }
+  if (f.note) parts.push(`<small class="fnote">${f.note}</small>`);
+  return parts.join('');
 }
 
 /* ---------- Rendering ---------- */
@@ -314,6 +467,37 @@ function renderMatch(){
   }
 }
 
+/* ---------- Summary table (answer key + fees) ---------- */
+function summaryTable(items, wrong){
+  const rows = items.map((g,n) => {
+    const bad = wrong && wrong.some(w => w.id === g.id);
+    return `<tr class="${bad ? 'bad' : ''}">
+      <td class="num"><span class="mark ${bad ? 'no' : 'yes'}">${bad ? '✗' : '✓'}</span>${n+1}</td>
+      <td><b>${g.form}</b></td>
+      <td>${g.name}</td>
+      <td>${g.sec}</td>
+      <td class="fee">${feeCell(g)}</td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="table-wrap">
+      <table class="summary">
+        <thead>
+          <tr>
+            <th>#</th><th>Form</th><th>Purpose / Title</th>
+            <th>Section / Rule</th><th>Official fee</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <p class="legend">
+      Fee is shown for <b>e-filing</b> and <b>physical filing</b>; in each pair the first amount is for a
+      natural person, startup, small entity or educational institution and the second for
+      others (alone or with them). “Not allowed” means that mode of filing is not permitted for the form.
+    </p>`;
+}
+
 /* ---------- Interaction ---------- */
 $('body').addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -382,20 +566,13 @@ function submit(){
   render();
   updateStatus();
 
-  const key = q.items.map(i => {
-    const miss = wrong.includes(i);
-    return `<li class="${miss?'miss':''}">
-      <b>${miss?'✗':'✓'} ${i.form}</b> — ${i.name}
-      <small>Section/Rule: ${i.sec}</small>
-    </li>`;
-  }).join('');
-
   const n = q.items.length;
   const right = n - wrong.length;
 
   $('feedback').innerHTML = `<div class="feedback">
     <p class="verdict">${n>1 ? `${right} of ${n} correct` : right ? '✓ Correct' : '✗ Incorrect'}${wrong.length?' · queued for review':''}</p>
-    <h3>Answer key</h3><ul class="key-list">${key}</ul>
+    <h3>Summary — answer key &amp; official fees</h3>
+    ${summaryTable(q.items, wrong)}
   </div>`;
 
   $('submitBtn').classList.add('hidden');
@@ -417,8 +594,14 @@ function showResults(){
     : pct >= 60 ? 'Good base. Go over the items below once more.'
     : 'Needs revision. Study the answer key, then retry.';
 
-  const missed = [...S.missed.values()].map(i => `
-    <li class="miss"><b>${i.form}</b> — ${i.name}<small>Section/Rule: ${i.sec}</small></li>
+  const missedItems = [...S.missed.values()];
+
+  const missed = missedItems.map(i => `
+    <li class="miss">
+      <b>${i.form}</b> — ${i.name}
+      <small>Section/Rule: ${i.sec}</small>
+      <small>Fee — e-filing: ${i.fee.e} / ${i.fee.o} · physical: ${i.fee.pe} / ${i.fee.po}</small>
+    </li>
   `).join('');
 
   $('results').innerHTML = `<h3>Final result</h3>
